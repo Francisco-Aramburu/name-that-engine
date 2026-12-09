@@ -1,0 +1,57 @@
+# Downloads the original Commons recordings listed in tools/process.sh,
+# keeps only their audio track (stream copy, no re-encode), and publishes them
+# to the `raw-audio` branch. The trimmed game clips in sounds/*.mp3 are built
+# from those files with `tools/process.sh build`.
+name: Fetch source recordings
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - tools/process.sh
+      - .github/workflows/fetch-sounds.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fetch-sounds
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
+      - name: Download originals from Wikimedia Commons
+        run: bash tools/process.sh download
+
+      - name: Keep audio tracks only
+        run: |
+          mkdir -p out
+          for f in sounds/raw/*; do
+            id=$(basename "${f%.*}")
+            ffmpeg -hide_banner -loglevel error -y -i "$f" -vn -map 0:a:0 -c:a copy "out/$id.ogg"
+            ffprobe -v error -show_entries format=duration:stream=codec_name,sample_rate,channels -of compact "out/$id.ogg"
+          done
+          ls -la out
+
+      - name: Publish to raw-audio branch
+        run: |
+          cd out
+          git init -q -b raw-audio
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cat > README.md <<'MD'
+          Audio tracks of the original Wikimedia Commons recordings used by Name That Engine,
+          fetched by .github/workflows/fetch-sounds.yml. Authors and licenses: see sounds/SOURCES.md on main.
+          MD
+          git add -A
+          git commit -q -m "Source recordings (audio only) from Wikimedia Commons"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" raw-audio

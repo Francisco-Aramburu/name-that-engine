@@ -1,0 +1,4 @@
+sounds/raw/
+*.part
+.DS_Store
+node_modules/
