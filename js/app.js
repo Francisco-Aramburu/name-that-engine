@@ -185,15 +185,14 @@
     const n = S.data.meta.questionsPerRound || 10;
     const engs = S.playable;
     // Allocate questions per engine: at least one each, the rest proportional to weight.
+    // Proportional to weight (largest remainder, random tie-break), at least one each.
     const w = engs.map((e) => (diff.weights && diff.weights[e.id]) || 1);
-    const counts = engs.map(() => 1);
-    let left = n - engs.length;
-    while (left > 0) {
-      const total = w.reduce((s, x) => s + x, 0);
-      let r = Math.random() * total, k = 0;
-      while (r > w[k]) { r -= w[k]; k++; }
-      counts[k]++; left--;
-    }
+    const total = w.reduce((s, x) => s + x, 0);
+    const exact = w.map((x) => (n * x) / total);
+    const counts = exact.map((x) => Math.max(1, Math.floor(x)));
+    let left = n - counts.reduce((s, x) => s + x, 0);
+    const order = exact.map((x, k) => ({ k, frac: x - Math.floor(x) + Math.random() * 1e-3 })).sort((a, b) => b.frac - a.frac);
+    for (let i = 0; left > 0; i = (i + 1) % order.length, left--) counts[order[i].k]++;
     let qs = [];
     engs.forEach((eng, k) => {
       const pool = shuffle(poolFor(eng, diff.pool));
@@ -214,8 +213,12 @@
     const full = audio.duration(q.rec.file);
     if (!d.clipSeconds) return { offset: 0, duration: undefined };
     const len = d.clipSeconds;
-    if (!d.randomOffset || !full) return { offset: 0, duration: len };
-    const lo = 0.15, hi = Math.max(lo, full - len - 0.15);
+    // Short slices come from the clip's loud, engine-dominated part (recording.active), never from silence.
+    const [a, b] = Array.isArray(q.rec.active) ? q.rec.active : [0.15, Math.max(0.15, full - 0.15)];
+    const start = Math.max(0, Math.min(a, full - len));
+    if (!d.randomOffset || !full) return { offset: start, duration: len };
+    const lo = start, hi = Math.max(lo, Math.min(b, full) - len);
+    if (b - a < len) return { offset: Math.max(0, Math.min(full - len, (a + b) / 2 - len / 2)), duration: len };
     return { offset: lo + q.r * (hi - lo), duration: len };
   }
 
@@ -231,6 +234,7 @@
     $('#quiz-score').textContent = R.score;
     $('#quiz-progress').style.width = `${(R.idx / R.questions.length) * 100}%`;
     $('#quiz-play-label').textContent = 'Play sound';
+    $('#quiz-play .play-icon').textContent = '▶';
     $('#quiz-play-hint').textContent = R.diff.clipSeconds ? `${R.diff.clipSeconds}-second clip. Replay as often as you like.` : 'Full clip. Replay as often as you like.';
     $('#quiz-newcar').hidden = !(q.rec.role !== 'learn' && R.diffKey !== 'easy');
     $('#feedback').hidden = true;
@@ -356,10 +360,11 @@
       const clip = clipFor(q);
       R.plays++;
       $('#quiz-play-label').textContent = 'Stop';
+      $('#quiz-play .play-icon').textContent = '■';
       activeMeter = 'quiz';
       await audio.play(q.rec.file, clip);
     } catch (err) { showError(err); }
-    finally { activeMeter = null; $('#quiz-play-label').textContent = 'Replay sound'; }
+    finally { activeMeter = null; $('#quiz-play-label').textContent = 'Replay sound'; $('#quiz-play .play-icon').textContent = '▶'; }
   }
 
   // ---------- end ----------

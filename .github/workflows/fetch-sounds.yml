@@ -9,7 +9,6 @@ on:
   push:
     branches: [main]
     paths:
-      - tools/process.sh
       - .github/workflows/fetch-sounds.yml
 
 permissions:
