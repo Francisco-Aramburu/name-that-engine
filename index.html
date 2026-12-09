@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Name That Engine</title>
+  <meta name="claude:search" content="A browser game that teaches you to recognise Formula 1 engine sounds by ear, then quizzes you. Learn mode plays a V10, V8 and V6 turbo hybrid with listening tips and back-to-back comparison; Easy, Medium and Hard quizzes follow with an info card after each answer. Dark asphalt racing look with red and white kerb stripes and a tachometer. An ear-training sound quiz, like a music interval trainer for engines.">
   <meta name="description" content="Learn to recognise Formula 1 engine sounds by ear (V10, V8, V6 turbo hybrid), then test yourself.">
   <meta name="theme-color" content="#121417">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23121417'/%3E%3Cpath d='M12 44a20 20 0 0 1 40 0' fill='none' stroke='%23fff' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M32 44 46 26' stroke='%23ff2d2d' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -72,9 +73,9 @@
           <span class="btn-label">Learn the engines</span>
         </a>
         <div class="difficulty-grid" role="group" aria-label="Choose a difficulty">
-          <a class="btn btn-diff diff-easy" href="#quiz/easy"><span class="btn-label">Easy</span><span class="btn-sub" data-text="difficulties.easy.blurb"></span></a>
-          <a class="btn btn-diff diff-medium" href="#quiz/medium"><span class="btn-label">Medium</span><span class="btn-sub" data-text="difficulties.medium.blurb"></span></a>
-          <a class="btn btn-diff diff-hard" href="#quiz/hard"><span class="btn-label">Hard</span><span class="btn-sub" data-text="difficulties.hard.blurb"></span></a>
+          <a class="btn btn-diff diff-easy" href="#quiz-easy"><span class="btn-label">Easy</span><span class="btn-sub" data-text="difficulties.easy.blurb"></span></a>
+          <a class="btn btn-diff diff-medium" href="#quiz-medium"><span class="btn-label">Medium</span><span class="btn-sub" data-text="difficulties.medium.blurb"></span></a>
+          <a class="btn btn-diff diff-hard" href="#quiz-hard"><span class="btn-label">Hard</span><span class="btn-sub" data-text="difficulties.hard.blurb"></span></a>
         </div>
       </div>
       <p class="fineprint" id="home-note"></p>
@@ -104,7 +105,7 @@
 
       <div class="learn-footer">
         <p>Ready? Start with Easy, where you hear the same cars you just learned.</p>
-        <a class="btn btn-primary" href="#quiz/easy">Start Easy quiz</a>
+        <a class="btn btn-primary" href="#quiz-easy">Start Easy quiz</a>
       </div>
     </section>
 
@@ -160,7 +161,7 @@
         <p class="fineprint" id="end-era"></p>
       </div>
       <div class="end-actions">
-        <a class="btn btn-primary" id="end-again" href="#quiz/easy">Play again</a>
+        <a class="btn btn-primary" id="end-again" href="#quiz-easy">Play again</a>
         <a class="btn btn-ghost" href="#home">Change difficulty</a>
         <a class="btn btn-ghost" href="#learn">Back to Learn</a>
       </div>

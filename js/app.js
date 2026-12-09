@@ -67,7 +67,10 @@
   function route() {
     audio.stop();
     const hash = (location.hash || '#home').slice(1);
-    const [name, arg] = hash.split('/');
+    // Plain #name routes (e.g. #quiz-hard) so they survive hosts that only pass simple hashes.
+    const dash = hash.indexOf('-');
+    const name = dash > 0 ? hash.slice(0, dash) : hash;
+    const arg = dash > 0 ? hash.slice(dash + 1) : '';
     if (name === 'learn') { renderLearn(); show('learn'); store.set('visitedLearn', true); updateHome(); }
     else if (name === 'quiz' && S.data.difficulties[arg]) { startRound(arg); show('quiz'); renderQuestion(); }
     else if (name === 'end' && S.round && S.round.finished) { renderEnd(); show('end'); }
@@ -392,7 +395,7 @@
       const engRight = R.answers.filter((a) => a.engineOk).length;
       eraNote.textContent = `Engines named: ${engRight}/${R.answers.length}. Eras named: ${eraRight}/${R.answers.length}. ${R.diff.eraNote || ''}`;
     } else eraNote.textContent = '';
-    $('#end-again').setAttribute('href', '#quiz/' + R.diffKey);
+    $('#end-again').setAttribute('href', '#quiz-' + R.diffKey);
   }
 
   // ---------- credits ----------
