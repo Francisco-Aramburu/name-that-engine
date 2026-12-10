@@ -57,11 +57,15 @@
 
   // ---------- routing ----------
   const screens = ['home', 'learn', 'quiz', 'end', 'credits'];
+  let firstShow = true;
   function show(name) {
     screens.forEach((s) => { $('#screen-' + s).hidden = s !== name; });
     document.querySelectorAll('.topnav a').forEach((a) => a.setAttribute('aria-current', a.getAttribute('href') === '#' + name ? 'page' : 'false'));
+    // Move focus to the new screen's heading for keyboard/screen-reader users, but not on first load
+    // (embedded/sandboxed frames refuse focus before the user has interacted).
     const title = $('#screen-' + name + ' h1');
-    if (title) title.focus({ preventScroll: true });
+    if (title && !firstShow) title.focus({ preventScroll: true });
+    firstShow = false;
     window.scrollTo(0, 0);
   }
   function route() {
