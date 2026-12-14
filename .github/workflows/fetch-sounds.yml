@@ -1,7 +1,8 @@
-# Downloads the original Commons recordings listed in tools/process.sh,
-# keeps only their audio track (stream copy, no re-encode), and publishes them
-# to the `raw-audio` branch. The trimmed game clips in sounds/*.mp3 are built
-# from those files with `tools/process.sh build`.
+# Fetches the Wikimedia Commons recordings listed in tools/process.sh that are not yet on the
+# `raw-audio` branch and publishes them there, unmodified. (Commons rate-limits shared cloud IPs,
+# so this runs on GitHub's runners; Freesound and Internet Archive files are fetched by
+# tools/process.sh directly.) The game clips in sounds/*.mp3 are built locally with
+# `tools/process.sh from-branch && tools/process.sh build`.
 name: Fetch source recordings
 
 on:
@@ -21,37 +22,26 @@ concurrency:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install ffmpeg
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-
-      - name: Download originals from Wikimedia Commons
-        # Freesound and Internet Archive files are fetched by tools/process.sh directly; only Commons needs the runner.
-        run: bash tools/process.sh download commons
-
-      - name: Keep audio tracks only
+      - name: Start from what raw-audio already has
         run: |
-          mkdir -p out
-          for f in sounds/raw/*; do
-            id=$(basename "${f%.*}")
-            ffmpeg -hide_banner -loglevel error -y -i "$f" -vn -map 0:a:0 -c:a copy "out/$id.ogg"
-            ffprobe -v error -show_entries format=duration:stream=codec_name,sample_rate,channels -of compact "out/$id.ogg"
-          done
-          ls -la out
+          mkdir -p sounds/raw
+          if git fetch --depth 1 origin raw-audio; then git --work-tree=sounds/raw checkout origin/raw-audio -- . && git reset -q; fi
+          ls -la sounds/raw
+
+      - name: Download missing Commons originals
+        run: bash tools/process.sh download commons
 
       - name: Publish to raw-audio branch
         run: |
-          cd out
+          cd sounds/raw
+          rm -f *.part
           git init -q -b raw-audio
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          cat > README.md <<'MD'
-          Audio tracks of the original Wikimedia Commons recordings used by Name That Engine,
-          fetched by .github/workflows/fetch-sounds.yml. Authors and licenses: see sounds/SOURCES.md on main.
-          MD
           git add -A
-          git commit -q -m "Source recordings (audio only) from Wikimedia Commons"
+          git commit -q -m "Source recordings from Wikimedia Commons (unmodified, or audio-only extracts)"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" raw-audio
