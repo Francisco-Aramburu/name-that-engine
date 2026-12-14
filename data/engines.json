@@ -1,15 +1,15 @@
 {
-  "_readme": "All game text lives here; edit freely, no code changes needed. Facts are stored as {\"text\": ..., \"status\": ...}; every fact was checked against sources in December 2026 and marked OK. Set meta.showVerifyBadges to true to show a small badge on any fact whose status is VERIFY. An engine with recordings appears in Learn and in the quiz; an engine with none shows only as a slim placeholder column. Each recording's 'active' range (seconds within the clip) is where Medium/Hard take their short slices; 'highlight' is where Learn's compare buttons start.",
+  "_readme": "All game text lives here; edit freely, no code changes needed. Every fact was checked against sources (December 2026) and marked OK; set meta.showVerifyBadges to true to badge any fact you mark VERIFY. Each recording has its own era (eraId), its license status (credit.status: open / nc / none), and an 'active' range (seconds) where Medium/Hard take short slices. offEra recordings are the 'engine outside its usual era' questions.",
   "meta": {
     "title": "Name That Engine",
     "tagline": "Learn to hear the difference between F1 engines, then prove it.",
     "howToPlay": [
       "Start in Learn: play each engine and read what to listen for. No F1 knowledge needed.",
-      "Then pick a level. You hear a clip and choose the engine. One point per question, ten questions.",
-      "After every answer you learn what you just heard and why that engine sounds the way it does."
+      "Then pick a level. Each round is ten different recordings; name the engine for one point each.",
+      "Easy: full clips, unlimited replays. Medium: 5 seconds, 3 plays. Hard: 3 seconds, 2 plays, and you also name the era."
     ],
     "homeNote": {
-      "text": "Three engines to learn: the V10, the V8 and the V6 turbo hybrid.",
+      "text": "Four engines to learn: V12, V10, V8 and V6 turbo hybrid, with 34 real recordings.",
       "status": "OK"
     },
     "showVerifyBadges": false,
@@ -19,56 +19,86 @@
       "smoothness": "Texture",
       "revRange": "Engine speed",
       "turbo": "Turbo sound"
+    },
+    "licenseLabels": {
+      "open": "Open license",
+      "nc": "Non-commercial",
+      "none": "Not licensed"
+    },
+    "licenseHelp": {
+      "open": {
+        "text": "Shared under a Creative Commons license (or public domain) that allows reuse with credit.",
+        "status": "OK"
+      },
+      "nc": {
+        "text": "Licensed for non-commercial use only.",
+        "status": "OK"
+      },
+      "none": {
+        "text": "No license: used without permission for education. See Credits.",
+        "status": "OK"
+      }
     }
   },
   "difficulties": {
     "easy": {
       "label": "Easy",
-      "blurb": "Full clips of the cars you heard in Learn.",
+      "blurb": "Full clips, replay as often as you like. Ten different recordings each round.",
       "clipSeconds": null,
-      "pool": "learn",
+      "maxPlays": null,
+      "pool": "regular",
+      "preferQuiz": false,
       "randomOffset": false,
       "pickEra": false,
       "weights": {}
     },
     "medium": {
       "label": "Medium",
-      "blurb": "5-second clips of cars you haven't heard yet, with more V10-vs-V8 questions (the closest pair).",
+      "blurb": "5-second clips, 3 plays. More cars you haven't heard, more V10 vs V8, and engines from unexpected years.",
       "clipSeconds": 5,
-      "pool": "quiz-first",
+      "maxPlays": 3,
+      "pool": "all",
+      "preferQuiz": true,
       "randomOffset": true,
       "pickEra": false,
       "weights": {
-        "v10": 1.5,
-        "v8": 1.5
+        "v10": 1.3,
+        "v8": 1.3
       }
     },
     "hard": {
       "label": "Hard",
-      "blurb": "3-second clips from any car. Name the engine and its era: a point needs both.",
+      "blurb": "3-second clips, 2 plays. Name the engine and the rule era; some engines raced outside their usual era.",
       "clipSeconds": 3,
+      "maxPlays": 2,
       "pool": "all",
+      "preferQuiz": false,
       "randomOffset": true,
       "pickEra": true,
+      "offEraBoost": 0.25,
       "weights": {}
     }
   },
   "eras": [
     {
       "id": "early90s",
-      "label": "1989–1995"
+      "label": "1989–1994",
+      "sub": "3.5 litres, no turbo"
     },
     {
       "id": "v10era",
-      "label": "1995–2005"
+      "label": "1995–2005",
+      "sub": "3.0 litres"
     },
     {
       "id": "v8era",
-      "label": "2006–2013"
+      "label": "2006–2013",
+      "sub": "2.4-litre V8 rules"
     },
     {
       "id": "hybrid",
-      "label": "2014–2025"
+      "label": "2014–2025",
+      "sub": "V6 turbo hybrids"
     }
   ],
   "ranks": [
@@ -207,7 +237,7 @@
       "steps": [
         {
           "year": "1989",
-          "inGame": false,
+          "inGame": true,
           "change": {
             "text": "Turbos are banned.",
             "status": "OK"
@@ -219,7 +249,7 @@
         },
         {
           "year": "1995",
-          "inGame": false,
+          "inGame": true,
           "change": {
             "text": "Engines are cut to 3.0 litres.",
             "status": "OK"
@@ -278,16 +308,309 @@
           }
         }
       ]
+    },
+    "mismatch": {
+      "title": {
+        "text": "Engines and eras don't always match",
+        "status": "OK"
+      },
+      "intro": {
+        "text": "The game's eras follow F1's engine rules, but not every car used the main engine of its time. On Hard you name the engine and the era, and these are the tricky ones:",
+        "status": "OK"
+      },
+      "points": [
+        {
+          "text": "1989–1994: no single engine ruled. V8s, V10s and V12s raced side by side; in 1994 Ferrari's V12 faced Ford V8s and Renault V10s.",
+          "status": "OK"
+        },
+        {
+          "text": "1992: Michael Schumacher's first win came in a Benetton with a Ford V8, long before the V8 era.",
+          "status": "OK"
+        },
+        {
+          "text": "1995: Ferrari's V12 raced one last season, in the 3.0-litre era.",
+          "status": "OK"
+        },
+        {
+          "text": "2006: Toro Rosso was allowed a rev-limited V10 while everyone else switched to V8s.",
+          "status": "OK"
+        }
+      ]
     }
   },
   "engines": [
     {
+      "id": "v12",
+      "name": "V12",
+      "shortName": "V12",
+      "eraText": {
+        "text": "Raced in F1 from 1989 to 1995 (3.5 litres until 1994, then 3.0). Ferrari kept it longest; Honda, Lamborghini, Yamaha and Porsche also built F1 V12s.",
+        "status": "OK"
+      },
+      "oneLiner": {
+        "text": "Twelve cylinders: the smoothest, most musical F1 sound, a singing wail rather than a raw shriek.",
+        "status": "OK"
+      },
+      "listenFor": {
+        "pitch": {
+          "text": "High, but more of a singing wail than the V10's shriek.",
+          "status": "OK"
+        },
+        "smoothness": {
+          "text": "Very smooth: twelve small cylinders blur into one continuous note.",
+          "status": "OK"
+        },
+        "revRange": {
+          "text": "High revs, though below the later V10s.",
+          "status": "OK"
+        },
+        "turbo": {
+          "text": "None. No turbo, nothing muffles it.",
+          "status": "OK"
+        }
+      },
+      "hook": {
+        "text": "The last V12 to race and win in F1 was Ferrari's 412 T2 in 1995: Jean Alesi's only win, on his 31st birthday.",
+        "status": "OK"
+      },
+      "recognise": {
+        "text": "High and silky. If it sounds like one smooth, singing note rather than a raw scream, think V12.",
+        "status": "OK"
+      },
+      "whyChanged": {
+        "text": "V12s were powerful but thirsty. After engines were cut to 3.0 litres in 1995, Ferrari switched to a V10 for 1996, and the V12 era ended.",
+        "status": "OK"
+      },
+      "facts": [
+        {
+          "text": "In 1994 Ferrari was the only team still using a V12.",
+          "status": "OK"
+        },
+        {
+          "text": "Gerhard Berger won the 1994 German Grand Prix in a V12 Ferrari: the team's first win since 1990.",
+          "status": "OK"
+        },
+        {
+          "text": "Jean Alesi's only F1 win came in a V12 Ferrari, in Canada in 1995, on his 31st birthday.",
+          "status": "OK"
+        },
+        {
+          "text": "Honda, Lamborghini, Yamaha and Porsche all built V12s for F1 in the early 1990s.",
+          "status": "OK"
+        }
+      ],
+      "fans": [
+        {
+          "text": "Ferrari's last V12, the Tipo 044, was cut from 3.5 to 3.0 litres for the 1995 rules.",
+          "status": "OK"
+        },
+        {
+          "text": "These V12 clips come from a 1995 sound-effects CD, “Formula 1 Sounds – 17,500 RPM”. It is not licensed for reuse (see Credits).",
+          "status": "OK"
+        }
+      ],
+      "famousCars": {
+        "text": "McLaren MP4/6 (Honda, 1991), Ferrari 412 T1 (1994), Ferrari 412 T2 (1995)",
+        "status": "OK"
+      },
+      "cardNote": {
+        "text": "Not licensed: these V12 clips come from a 1995 sound-effects CD (all rights reserved), used here for education only. A licensed 1990s Ferrari F1 recording is sold by Sound Ideas (“Formula 1 and Vintage Race Cars”, about US$75); this project did not buy it.",
+        "status": "OK"
+      },
+      "recordings": [
+        {
+          "id": "v12-cd94-c",
+          "file": "sounds/v12-cd94-c.mp3",
+          "source": "v12-cd94",
+          "role": "learn",
+          "eraId": "early90s",
+          "offEra": false,
+          "car": "Ferrari 412 T1",
+          "year": 1994,
+          "heard": {
+            "text": "A 1994 Ferrari 412 T1 V12 (the only V12 in F1 that year) at speed, from the 1995 sound-effects CD “Formula 1 Sounds – 17,500 RPM”.",
+            "status": "OK"
+          },
+          "description": {
+            "text": "A single, very smooth, high and singing engine note that rises and falls as the driver accelerates and changes gear.",
+            "status": "OK"
+          },
+          "credit": {
+            "title": "“Formula 1 Sounds – 17,500 RPM” (1995 CD), track 1 “F1 V12”",
+            "author": "SoundsRight Productions / World Of Sounds",
+            "authorUrl": null,
+            "sourceUrl": "https://archive.org/details/formula-1-sounds-17.500-rpm-1995-geluidseffecten",
+            "license": "None (all rights reserved)",
+            "licenseUrl": null,
+            "status": "none"
+          },
+          "active": [
+            0.0,
+            9.0
+          ],
+          "highlight": 0.0,
+          "sourceWindow": "174–183 s of the original",
+          "about": {
+            "text": "In 1994 Ferrari was the only team in F1 still using a V12.",
+            "status": "OK"
+          }
+        },
+        {
+          "id": "v12-cd94-a",
+          "file": "sounds/v12-cd94-a.mp3",
+          "source": "v12-cd94",
+          "role": "quiz",
+          "eraId": "early90s",
+          "offEra": false,
+          "car": "Ferrari 412 T1",
+          "year": 1994,
+          "heard": {
+            "text": "A 1994 Ferrari 412 T1 V12 on the move, from the same 1995 sound-effects CD.",
+            "status": "OK"
+          },
+          "description": {
+            "text": "A smooth, singing high note that climbs, drops at each gear change and climbs again.",
+            "status": "OK"
+          },
+          "credit": {
+            "title": "“Formula 1 Sounds – 17,500 RPM” (1995 CD), track 1 “F1 V12”",
+            "author": "SoundsRight Productions / World Of Sounds",
+            "authorUrl": null,
+            "sourceUrl": "https://archive.org/details/formula-1-sounds-17.500-rpm-1995-geluidseffecten",
+            "license": "None (all rights reserved)",
+            "licenseUrl": null,
+            "status": "none"
+          },
+          "active": [
+            0.0,
+            9.0
+          ],
+          "highlight": 0.0,
+          "sourceWindow": "24–33 s of the original",
+          "about": {
+            "text": "Gerhard Berger won the 1994 German Grand Prix in this model: Ferrari's first win since 1990.",
+            "status": "OK"
+          }
+        },
+        {
+          "id": "v12-cd94-b",
+          "file": "sounds/v12-cd94-b.mp3",
+          "source": "v12-cd94",
+          "role": "quiz",
+          "eraId": "early90s",
+          "offEra": false,
+          "car": "Ferrari 412 T1",
+          "year": 1994,
+          "heard": {
+            "text": "Another stretch of the 1994 Ferrari 412 T1 V12 recording from the 1995 sound-effects CD.",
+            "status": "OK"
+          },
+          "description": {
+            "text": "A creamy, high wail with a regular rise-and-fall rhythm as the gears change.",
+            "status": "OK"
+          },
+          "credit": {
+            "title": "“Formula 1 Sounds – 17,500 RPM” (1995 CD), track 1 “F1 V12”",
+            "author": "SoundsRight Productions / World Of Sounds",
+            "authorUrl": null,
+            "sourceUrl": "https://archive.org/details/formula-1-sounds-17.500-rpm-1995-geluidseffecten",
+            "license": "None (all rights reserved)",
+            "licenseUrl": null,
+            "status": "none"
+          },
+          "active": [
+            0.0,
+            9.0
+          ],
+          "highlight": 0.0,
+          "sourceWindow": "111–120 s of the original",
+          "about": {
+            "text": "The next year's version, the 412 T2, was the last V12 car to race and win in F1.",
+            "status": "OK"
+          }
+        },
+        {
+          "id": "v12-cd94-d",
+          "file": "sounds/v12-cd94-d.mp3",
+          "source": "v12-cd94",
+          "role": "quiz",
+          "eraId": "early90s",
+          "offEra": false,
+          "car": "Ferrari 412 T1",
+          "year": 1994,
+          "heard": {
+            "text": "A later stretch of the 1994 Ferrari 412 T1 V12 recording from the 1995 sound-effects CD.",
+            "status": "OK"
+          },
+          "description": {
+            "text": "A smooth high engine note that swells and fades, softer than the clips at full speed.",
+            "status": "OK"
+          },
+          "credit": {
+            "title": "“Formula 1 Sounds – 17,500 RPM” (1995 CD), track 1 “F1 V12”",
+            "author": "SoundsRight Productions / World Of Sounds",
+            "authorUrl": null,
+            "sourceUrl": "https://archive.org/details/formula-1-sounds-17.500-rpm-1995-geluidseffecten",
+            "license": "None (all rights reserved)",
+            "licenseUrl": null,
+            "status": "none"
+          },
+          "active": [
+            0.0,
+            9.0
+          ],
+          "highlight": 0.0,
+          "sourceWindow": "270–279 s of the original",
+          "about": {
+            "text": "Ferrari switched from the V12 to a V10 for 1996.",
+            "status": "OK"
+          }
+        },
+        {
+          "id": "v12-cd94-rev",
+          "file": "sounds/v12-cd94-rev.mp3",
+          "source": "v12-cd94",
+          "role": "quiz",
+          "eraId": "early90s",
+          "offEra": false,
+          "car": "Ferrari 412 T1",
+          "year": 1994,
+          "heard": {
+            "text": "The 1994 Ferrari 412 T1 V12 holding a steady engine note, from the end of the CD's V12 recording.",
+            "status": "OK"
+          },
+          "description": {
+            "text": "A steady, smooth, humming note that hardly changes pitch.",
+            "status": "OK"
+          },
+          "credit": {
+            "title": "“Formula 1 Sounds – 17,500 RPM” (1995 CD), track 1 “F1 V12”",
+            "author": "SoundsRight Productions / World Of Sounds",
+            "authorUrl": null,
+            "sourceUrl": "https://archive.org/details/formula-1-sounds-17.500-rpm-1995-geluidseffecten",
+            "license": "None (all rights reserved)",
+            "licenseUrl": null,
+            "status": "none"
+          },
+          "active": [
+            0.0,
+            9.0
+          ],
+          "highlight": 0.0,
+          "sourceWindow": "405–414 s of the original",
+          "about": {
+            "text": "In 1994 Ferrari was the only team in F1 still using a V12.",
+            "status": "OK"
+          }
+        }
+      ]
+    },
+    {
       "id": "v10",
       "name": "V10",
       "shortName": "V10",
-      "eraId": "v10era",
       "eraText": {
-        "text": "Raced in F1 from 1989; 3.0 litres from 1995, and the only engine allowed from 2000 to 2005. No turbo.",
+        "text": "Raced in F1 from 1989; the main engine from 1995 (3.0 litres) and the only one allowed from 2000 to 2005. No turbo.",
         "status": "OK"
       },
       "oneLiner": {
@@ -296,7 +619,7 @@
       },
       "listenFor": {
         "pitch": {
-          "text": "The highest of the three: a piercing scream.",
+          "text": "The highest and most piercing: a scream.",
           "status": "OK"
         },
         "smoothness": {
@@ -317,34 +640,65 @@
         "status": "OK"
       },
       "recognise": {
-        "text": "The highest, most piercing scream of the three. If it sounds like a shriek rather than a buzz, think V10.",
+        "text": "The highest, most piercing scream. Rawer than the silky V12, higher than the buzzier V8.",
         "status": "OK"
       },
       "whyChanged": {
         "text": "In 2006 the rules replaced the V10 with smaller V8s, to cut power and slow the cars down.",
         "status": "OK"
       },
-      "funFact": {
-        "text": "In 2004 the Ferrari F2004, with a V10, won 15 of the 18 races.",
-        "status": "OK"
-      },
+      "facts": [
+        {
+          "text": "In 2004 the Ferrari F2004, with a V10, won 15 of the 18 races.",
+          "status": "OK"
+        },
+        {
+          "text": "Fernando Alonso won the 2005 title with a Renault V10, the youngest champion at the time.",
+          "status": "OK"
+        },
+        {
+          "text": "From 2000 to 2005 the V10 was the only engine allowed.",
+          "status": "OK"
+        },
+        {
+          "text": "Michael Schumacher won five titles in a row (2000–2004) with Ferrari V10s.",
+          "status": "OK"
+        }
+      ],
+      "fans": [
+        {
+          "text": "Damon Hill won the 1996 title in the Williams FW18 you hear in Learn; its engine was the Renault RS8 V10.",
+          "status": "OK"
+        },
+        {
+          "text": "In 2006 Toro Rosso kept a V10, limited to about 16,700 rpm, while everyone else switched to V8s.",
+          "status": "OK"
+        },
+        {
+          "text": "The 2005 Red Bull RB1 was the team's first car: a renamed Jaguar.",
+          "status": "OK"
+        }
+      ],
       "famousCars": {
         "text": "Williams FW18 (1996), Ferrari F2004 (2004), Renault R25 (2005)",
-        "status": "OK"
-      },
-      "forTheFans": {
-        "text": "Damon Hill won the 1996 title with the Williams FW18 you hear in Learn. Its engine was the Renault RS8 V10.",
         "status": "OK"
       },
       "recordings": [
         {
           "id": "v10-fw18",
           "file": "sounds/v10-fw18.mp3",
+          "source": "v10-fw18",
           "role": "learn",
-          "car": "Williams-Renault FW18",
+          "eraId": "v10era",
+          "offEra": false,
+          "car": "Williams FW18",
           "year": 1996,
+          "heard": {
+            "text": "A 1996 Williams FW18 with a Renault V10 launching up the hill at the Goodwood Festival of Speed in England (2010). Demo speed, not race speed.",
+            "status": "OK"
+          },
           "description": {
-            "text": "Engine ticking over at the start line, then a hard launch: the note leaps up into a high sharp, piercing shriek for a few seconds, then fades as the car drives away up the hill.",
+            "text": "Engine ticking over at the start line, then a hard launch: the note leaps to a sharp, piercing shriek for a few seconds, then fades as the car drives away.",
             "status": "OK"
           },
           "credit": {
@@ -353,25 +707,33 @@
             "authorUrl": "https://commons.wikimedia.org/wiki/User:Edvvc",
             "sourceUrl": "https://commons.wikimedia.org/wiki/File:Williams-Renault_FW18_(1996).ogg",
             "license": "CC BY-SA 3.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "status": "open"
           },
           "active": [
-            1.0,
+            1.25,
             6.0
           ],
-          "highlight": 1.0,
-          "sourceWindow": "1.5-10.5 s of the original",
-          "heard": {
-            "text": "A 1996 Williams FW18 with a Renault V10 (the model Damon Hill won the 1996 title with), launching up the hill at the Goodwood Festival of Speed in England (2010). Demo speed, not race speed.",
+          "highlight": 1.25,
+          "sourceWindow": "1.5–10.5 s of the original",
+          "about": {
+            "text": "Damon Hill won the 1996 title in this model, the first son of a world champion to win it.",
             "status": "OK"
           }
         },
         {
           "id": "v10-rb1",
           "file": "sounds/v10-rb1.mp3",
+          "source": "v10-rb1",
           "role": "quiz",
-          "car": "Red Bull-Cosworth RB1",
+          "eraId": "v10era",
+          "offEra": false,
+          "car": "Red Bull RB1",
           "year": 2005,
+          "heard": {
+            "text": "A 2005 Red Bull RB1 with a Cosworth V10, driven by Mark Webber at the Goodwood Festival of Speed in England (2010).",
+            "status": "OK"
+          },
           "description": {
             "text": "Revving at the start line, then a launch: a piercing, very high howl that hangs at the top for several seconds before fading away.",
             "status": "OK"
@@ -382,74 +744,343 @@
             "authorUrl": "https://commons.wikimedia.org/wiki/User:Edvvc",
             "sourceUrl": "https://commons.wikimedia.org/wiki/File:Red_Bull-Cosworth_RB1_(2005).ogg",
             "license": "CC BY-SA 3.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "status": "open"
           },
           "active": [
-            1.0,
-            8.0
+            4.0,
+            7.75
           ],
-          "highlight": 1.0,
-          "sourceWindow": "13.5-22.5 s of the original",
-          "heard": {
-            "text": "A 2005 Red Bull RB1 with a Cosworth V10, Red Bull's very first F1 car, driven by Mark Webber at the Goodwood Festival of Speed in England (2010). Demo speed, not race speed.",
+          "highlight": 4.0,
+          "sourceWindow": "13.5–22.5 s of the original",
+          "about": {
+            "text": "The RB1 was Red Bull's very first F1 car: a renamed Jaguar, after Red Bull bought the Jaguar team.",
             "status": "OK"
           }
         },
         {
           "id": "v10-suzuka03-ferrari",
           "file": "sounds/v10-suzuka03-ferrari.mp3",
+          "source": "v10-suzuka03-ferrari",
           "role": "quiz",
+          "eraId": "v10era",
+          "offEra": false,
           "car": "Ferrari F2003-GA",
           "year": 2003,
-          "active": [
-            0.8,
-            4.0
-          ],
-          "highlight": 0.8,
-          "sourceWindow": "the full recording (Freesound high-quality preview)",
+          "heard": {
+            "text": "Michael Schumacher's 2003 Ferrari F2003-GA on the back straight at Suzuka, Japan, during the 2003 Japanese Grand Prix weekend, at full speed.",
+            "status": "OK"
+          },
+          "description": {
+            "text": "One car approaching fast on a long straight: a high, piercing scream that drops in pitch as it rushes past (the Doppler effect), then fades.",
+            "status": "OK"
+          },
           "credit": {
             "title": "MSchFerr.aif",
             "author": "Heigh-hoo",
             "authorUrl": "https://freesound.org/people/Heigh-hoo/",
             "sourceUrl": "https://freesound.org/people/Heigh-hoo/sounds/14830/",
-            "license": "CC0 1.0",
-            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+            "license": "CC0 1.0 (public domain)",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "status": "open"
           },
-          "heard": {
-            "text": "Michael Schumacher's 2003 Ferrari F2003-GA (Ferrari V10) on the back straight at Suzuka, Japan, in 2003, at full speed.",
-            "status": "OK"
-          },
-          "description": {
-            "text": "One car approaching fast on a long straight: a high, piercing scream that drops in pitch as it rushes past (the Doppler effect), then fades away.",
+          "active": [
+            1.75,
+            2.75
+          ],
+          "highlight": 1.75,
+          "sourceWindow": "0–5.7 s of the original",
+          "about": {
+            "text": "Schumacher won his sixth title in 2003, beating Kimi Räikkönen by two points.",
             "status": "OK"
           }
         },
         {
           "id": "v10-suzuka03-mclaren",
           "file": "sounds/v10-suzuka03-mclaren.mp3",
+          "source": "v10-suzuka03-mclaren",
           "role": "quiz",
+          "eraId": "v10era",
+          "offEra": false,
           "car": "McLaren MP4-17D",
           "year": 2003,
-          "active": [
-            0.4,
-            3.2
-          ],
-          "highlight": 0.4,
-          "sourceWindow": "the full recording (Freesound high-quality preview)",
+          "heard": {
+            "text": "Kimi Räikkönen's 2003 McLaren MP4-17D on the back straight at Suzuka, Japan, during the 2003 Japanese Grand Prix weekend, at full speed.",
+            "status": "OK"
+          },
+          "description": {
+            "text": "One car approaching fast on a long straight: a high, piercing scream that drops in pitch as it rushes past (the Doppler effect), then fades.",
+            "status": "OK"
+          },
           "credit": {
             "title": "KimiMcl.aif",
             "author": "Heigh-hoo",
             "authorUrl": "https://freesound.org/people/Heigh-hoo/",
             "sourceUrl": "https://freesound.org/people/Heigh-hoo/sounds/14829/",
-            "license": "CC0 1.0",
-            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+            "license": "CC0 1.0 (public domain)",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "status": "open"
           },
+          "active": [
+            1.0,
+            2.75
+          ],
+          "highlight": 1.0,
+          "sourceWindow": "0–4.4 s of the original",
+          "about": {
+            "text": "Räikkönen finished the 2003 season second, just two points behind Schumacher.",
+            "status": "OK"
+          }
+        },
+        {
+          "id": "v10-suzuka03-bar",
+          "file": "sounds/v10-suzuka03-bar.mp3",
+          "source": "v10-suzuka03-bar",
+          "role": "quiz",
+          "eraId": "v10era",
+          "offEra": false,
+          "car": "BAR 005 (Honda)",
+          "year": 2003,
           "heard": {
-            "text": "Kimi Räikkönen's 2003 McLaren MP4-17D (Mercedes V10) on the back straight at Suzuka, Japan, in 2003, at full speed.",
+            "text": "Takuma Sato's 2003 BAR 005 (Honda) on the back straight at Suzuka, Japan, during the 2003 Japanese Grand Prix weekend, at full speed.",
             "status": "OK"
           },
           "description": {
-            "text": "One car flying past on a long straight: a sharp, very high scream that drops in pitch as it passes (the Doppler effect) and fades quickly.",
+            "text": "One car approaching fast on a long straight: a high, piercing scream that drops in pitch as it rushes past (the Doppler effect), then fades.",
+            "status": "OK"
+          },
+          "credit": {
+            "title": "SatoBar.aif",
+            "author": "Heigh-hoo",
+            "authorUrl": "https://freesound.org/people/Heigh-hoo/",
+            "sourceUrl": "https://freesound.org/people/Heigh-hoo/sounds/14832/",
+            "license": "CC0 1.0 (public domain)",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "status": "open"
+          },
+          "active": [
+            0.5,
+            2.0
+          ],
+          "highlight": 0.5,
+          "sourceWindow": "0–4.4 s of the original",
+          "about": {
+            "text": "Sato stood in for Jacques Villeneuve at this race and finished sixth.",
+            "status": "OK"
+          }
+        },
+        {
+          "id": "v10-suzuka03-minardi",
+          "file": "sounds/v10-suzuka03-minardi.mp3",
+          "source": "v10-suzuka03-minardi",
+          "role": "quiz",
+          "eraId": "v10era",
+          "offEra": false,
+          "car": "Minardi PS03 (Cosworth)",
+          "year": 2003,
+          "heard": {
+            "text": "Jos Verstappen's 2003 Minardi PS03 (Cosworth) on the back straight at Suzuka, Japan, during the 2003 Japanese Grand Prix weekend, at full speed.",
+            "status": "OK"
+          },
+          "description": {
+            "text": "One car approaching fast on a long straight: a high, piercing scream that drops in pitch as it rushes past (the Doppler effect), then fades.",
+            "status": "OK"
+          },
+          "credit": {
+            "title": "JosVtpMin.aif",
+            "author": "Heigh-hoo",
+            "authorUrl": "https://freesound.org/people/Heigh-hoo/",
+            "sourceUrl": "https://freesound.org/people/Heigh-hoo/sounds/14828/",
+            "license": "CC0 1.0 (public domain)",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "status": "open"
+          },
+          "active": [
+            1.5,
+            2.5
+          ],
+          "highlight": 1.5,
+          "sourceWindow": "0–5.4 s of the original",
+          "about": {
+            "text": "Jos Verstappen, Max Verstappen's father, drove for Minardi in 2003.",
+            "status": "OK"
+          }
+        },
+        {
+          "id": "v10-suzuka03-practice-a",
+          "file": "sounds/v10-suzuka03-practice-a.mp3",
+          "source": "v10-suzuka03-practice",
+          "role": "quiz",
+          "eraId": "v10era",
+          "offEra": false,
+          "car": "2003 F1 car (practice)",
+          "year": 2003,
+          "heard": {
+            "text": "One of several 2003 F1 cars passing the back straight at Suzuka during practice for the 2003 Japanese Grand Prix.",
+            "status": "OK"
+          },
+          "description": {
+            "text": "A single car flying past: a high, raw scream with a quick drop in pitch as it passes.",
+            "status": "OK"
+          },
+          "credit": {
+            "title": "backstraight.aif",
+            "author": "Heigh-hoo",
+            "authorUrl": "https://freesound.org/people/Heigh-hoo/",
+            "sourceUrl": "https://freesound.org/people/Heigh-hoo/sounds/14833/",
+            "license": "CC0 1.0 (public domain)",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "status": "open"
+          },
+          "active": [
+            2.0,
+            3.0
+          ],
+          "highlight": 2.0,
+          "sourceWindow": "7.5–13 s of the original"
+        },
+        {
+          "id": "v10-suzuka03-practice-b",
+          "file": "sounds/v10-suzuka03-practice-b.mp3",
+          "source": "v10-suzuka03-practice",
+          "role": "quiz",
+          "eraId": "v10era",
+          "offEra": false,
+          "car": "2003 F1 car (practice)",
+          "year": 2003,
+          "heard": {
+            "text": "Another 2003 F1 car passing the same spot at Suzuka during practice.",
+            "status": "OK"
+          },
+          "description": {
+            "text": "A high, edgy shriek that rushes in and drops away as the car passes.",
+            "status": "OK"
+          },
+          "credit": {
+            "title": "backstraight.aif",
+            "author": "Heigh-hoo",
+            "authorUrl": "https://freesound.org/people/Heigh-hoo/",
+            "sourceUrl": "https://freesound.org/people/Heigh-hoo/sounds/14833/",
+            "license": "CC0 1.0 (public domain)",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "status": "open"
+          },
+          "active": [
+            1.75,
+            3.0
+          ],
+          "highlight": 1.75,
+          "sourceWindow": "17.5–23 s of the original"
+        },
+        {
+          "id": "v10-str1-2006",
+          "file": "sounds/v10-str1-2006.mp3",
+          "source": "v10-str1-2006",
+          "role": "quiz",
+          "eraId": "v8era",
+          "offEra": true,
+          "car": "Toro Rosso STR1",
+          "year": 2006,
+          "heard": {
+            "text": "A 2006 Toro Rosso STR1 with a rev-limited Cosworth V10, doing a burnout driven by David Coulthard at the Goodwood Festival of Speed in England (2009).",
+            "status": "OK"
+          },
+          "description": {
+            "text": "A short, very loud burst of high, rasping engine noise with tyre squeal, then quiet.",
+            "status": "OK"
+          },
+          "credit": {
+            "title": "Red-Bull-Cosworth-STR1-2006-David-Coulthard.ogg",
+            "author": "Edvvc",
+            "authorUrl": "https://commons.wikimedia.org/wiki/User:Edvvc",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Red-Bull-Cosworth-STR1-2006-David-Coulthard.ogg",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "status": "open"
+          },
+          "active": [
+            3.0,
+            5.75
+          ],
+          "highlight": 3.0,
+          "sourceWindow": "15–24 s of the original",
+          "offEraNote": {
+            "text": "A V10 in the V8 era: in 2006 Toro Rosso was allowed to keep a V10, limited to about 16,700 rpm, because it had no V8.",
+            "status": "OK"
+          },
+          "gain": 0.7
+        },
+        {
+          "id": "v10-cd94-a",
+          "file": "sounds/v10-cd94-a.mp3",
+          "source": "v10-cd94",
+          "role": "quiz",
+          "eraId": "early90s",
+          "offEra": true,
+          "car": "1994 F1 car (V10)",
+          "year": 1994,
+          "heard": {
+            "text": "A 1994 F1 V10 from the 1995 sound-effects CD “Formula 1 Sounds – 17,500 RPM”. The CD doesn't say which team.",
+            "status": "OK"
+          },
+          "description": {
+            "text": "Raw, high engine notes rising and falling as a car revs and passes.",
+            "status": "OK"
+          },
+          "credit": {
+            "title": "“Formula 1 Sounds – 17,500 RPM” (1995 CD), track 3 “F1 V10”",
+            "author": "SoundsRight Productions / World Of Sounds",
+            "authorUrl": null,
+            "sourceUrl": "https://archive.org/details/formula-1-sounds-17.500-rpm-1995-geluidseffecten",
+            "license": "None (all rights reserved)",
+            "licenseUrl": null,
+            "status": "none"
+          },
+          "active": [
+            0.0,
+            9.0
+          ],
+          "highlight": 0.0,
+          "sourceWindow": "3–12 s of the original",
+          "offEraNote": {
+            "text": "A V10 before the V10 era: in 1994 V10s raced alongside Ford V8s and Ferrari's V12.",
+            "status": "OK"
+          }
+        },
+        {
+          "id": "v10-cd94-b",
+          "file": "sounds/v10-cd94-b.mp3",
+          "source": "v10-cd94",
+          "role": "quiz",
+          "eraId": "early90s",
+          "offEra": true,
+          "car": "1994 F1 car (V10)",
+          "year": 1994,
+          "heard": {
+            "text": "Another 1994 F1 V10 moment from the same 1995 sound-effects CD.",
+            "status": "OK"
+          },
+          "description": {
+            "text": "A sharp, high engine note that swells, peaks and fades.",
+            "status": "OK"
+          },
+          "credit": {
+            "title": "“Formula 1 Sounds – 17,500 RPM” (1995 CD), track 3 “F1 V10”",
+            "author": "SoundsRight Productions / World Of Sounds",
+            "authorUrl": null,
+            "sourceUrl": "https://archive.org/details/formula-1-sounds-17.500-rpm-1995-geluidseffecten",
+            "license": "None (all rights reserved)",
+            "licenseUrl": null,
+            "status": "none"
+          },
+          "active": [
+            0.0,
+            8.75
+          ],
+          "highlight": 0.0,
+          "sourceWindow": "186–195 s of the original",
+          "offEraNote": {
+            "text": "A V10 before the V10 era: in 1994 V10s raced alongside Ford V8s and Ferrari's V12.",
             "status": "OK"
           }
         }
@@ -459,9 +1090,8 @@
       "id": "v8",
       "name": "V8",
       "shortName": "V8",
-      "eraId": "v8era",
       "eraText": {
-        "text": "2006 to 2013: 2.4-litre V8s, no turbo. Revs were capped at 19,000 rpm from 2007, and later at 18,000.",
+        "text": "The main F1 engine from 2006 to 2013: 2.4 litres, no turbo, revs capped at 19,000 rpm from 2007 and later 18,000. Earlier, bigger V8s also raced in the early 1990s.",
         "status": "OK"
       },
       "oneLiner": {
@@ -498,27 +1128,58 @@
         "text": "In 2014 F1 switched to smaller turbo hybrid engines, to make the sport more fuel-efficient and more relevant to road cars.",
         "status": "OK"
       },
-      "funFact": {
-        "text": "Brawn GP won both world championships in 2009, the only season the team ever raced.",
-        "status": "OK"
-      },
+      "facts": [
+        {
+          "text": "Brawn GP won both world championships in 2009, the only season the team ever raced.",
+          "status": "OK"
+        },
+        {
+          "text": "Lewis Hamilton won his first title in 2008 with a Mercedes V8, the youngest champion at the time.",
+          "status": "OK"
+        },
+        {
+          "text": "Red Bull's first win came in China in 2009: a 1-2 with a Renault V8.",
+          "status": "OK"
+        },
+        {
+          "text": "Sebastian Vettel won four titles in a row (2010–2013) with Renault V8 power.",
+          "status": "OK"
+        }
+      ],
+      "fans": [
+        {
+          "text": "The Williams FW32 you hear in Learn (2010) marked Cosworth's return to F1 as an engine maker after three years away.",
+          "status": "OK"
+        },
+        {
+          "text": "From 2007 the engine designs were frozen and the revs capped, to save money.",
+          "status": "OK"
+        },
+        {
+          "text": "Michael Schumacher's first win (Spa, 1992) came in a Benetton with a Ford V8, years before the V8 era.",
+          "status": "OK"
+        }
+      ],
       "famousCars": {
         "text": "McLaren MP4-23 (2008), Brawn BGP 001 (2009), Red Bull RB9 (2013)",
-        "status": "OK"
-      },
-      "forTheFans": {
-        "text": "The Williams FW32 you hear in Learn (2010) marked Cosworth's return to F1 as an engine maker after three years away.",
         "status": "OK"
       },
       "recordings": [
         {
           "id": "v8-fw32",
           "file": "sounds/v8-fw32.mp3",
+          "source": "v8-fw32",
           "role": "learn",
-          "car": "Williams-Cosworth FW32",
+          "eraId": "v8era",
+          "offEra": false,
+          "car": "Williams FW32",
           "year": 2010,
+          "heard": {
+            "text": "A 2010 Williams FW32 with a Cosworth V8, driven by test driver Sam Bird, launching up the hill at the Goodwood Festival of Speed in England (2010). Demo speed, not race speed.",
+            "status": "OK"
+          },
           "description": {
-            "text": "A short idle, then a long full-throttle pull: a high, gritty, buzzing note climbing through the gears for about seven seconds before it fades.",
+            "text": "Engine ticking over at the start line, then a hard launch into a high, buzzing wail that fades as the car drives away.",
             "status": "OK"
           },
           "credit": {
@@ -527,27 +1188,35 @@
             "authorUrl": "https://commons.wikimedia.org/wiki/User:Edvvc",
             "sourceUrl": "https://commons.wikimedia.org/wiki/File:Williams-Cosworth_FW32_(2010).ogg",
             "license": "CC BY-SA 3.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "status": "open"
           },
           "active": [
-            1.0,
-            8.5
+            0.5,
+            8.75
           ],
-          "highlight": 1.0,
-          "sourceWindow": "12-21 s of the original",
-          "heard": {
-            "text": "A 2010 Williams FW32 with a Cosworth V8, driven by test driver Sam Bird, launching up the hill at the Goodwood Festival of Speed in England (2010). Demo speed, not race speed.",
+          "highlight": 0.5,
+          "sourceWindow": "12–21 s of the original",
+          "about": {
+            "text": "Cosworth's comeback engine: the company returned to F1 in 2010 after three years away.",
             "status": "OK"
           }
         },
         {
           "id": "v8-f60",
           "file": "sounds/v8-f60.mp3",
+          "source": "v8-f60",
           "role": "quiz",
+          "eraId": "v8era",
+          "offEra": false,
           "car": "Ferrari F60",
           "year": 2009,
+          "heard": {
+            "text": "A 2009 Ferrari F60 with a Ferrari V8, launching up the hill at the Goodwood Festival of Speed in England (2010). Demo speed, not race speed.",
+            "status": "OK"
+          },
           "description": {
-            "text": "Engine ticking over at the start line, then a hard launch: the note leaps up into a high hard, buzzing wail for a few seconds, then fades as the car drives away up the hill.",
+            "text": "Engine ticking over at the start line, then a hard launch into a high, buzzing wail that fades as the car drives away.",
             "status": "OK"
           },
           "credit": {
@@ -556,27 +1225,31 @@
             "authorUrl": "https://commons.wikimedia.org/wiki/User:Edvvc",
             "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ferrari_F60_(2009).ogg",
             "license": "CC BY-SA 3.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "status": "open"
           },
           "active": [
-            1.0,
-            7.0
+            1.5,
+            6.0
           ],
-          "highlight": 1.0,
-          "sourceWindow": "2.5-11.5 s of the original",
-          "heard": {
-            "text": "A 2009 Ferrari F60 with a Ferrari V8, launching up the hill at the Goodwood Festival of Speed in England (2010). Demo speed, not race speed.",
-            "status": "OK"
-          }
+          "highlight": 1.5,
+          "sourceWindow": "2.5–11.5 s of the original"
         },
         {
           "id": "v8-bgp001",
           "file": "sounds/v8-bgp001.mp3",
+          "source": "v8-bgp001",
           "role": "quiz",
-          "car": "Brawn-Mercedes BGP 001",
+          "eraId": "v8era",
+          "offEra": false,
+          "car": "Brawn BGP 001",
           "year": 2009,
+          "heard": {
+            "text": "A 2009 Brawn BGP 001 with a Mercedes V8, launching up the hill at the Goodwood Festival of Speed in England (2010). Demo speed, not race speed.",
+            "status": "OK"
+          },
           "description": {
-            "text": "A few blips of the throttle at the line, then a launch into a high, buzzing scream that fades as the car pulls away.",
+            "text": "Engine ticking over at the start line, then a hard launch into a high, buzzing wail that fades as the car drives away.",
             "status": "OK"
           },
           "credit": {
@@ -585,27 +1258,35 @@
             "authorUrl": "https://commons.wikimedia.org/wiki/User:Edvvc",
             "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brawn-Mercedes_BGP_001_(2009).ogg",
             "license": "CC BY-SA 3.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "status": "open"
           },
           "active": [
-            2.0,
-            7.0
+            2.5,
+            6.75
           ],
-          "highlight": 2.0,
-          "sourceWindow": "0.5-9.5 s of the original",
-          "heard": {
-            "text": "A 2009 Brawn BGP 001 with a Mercedes V8 (the model that won both 2009 titles), launching up the hill at the Goodwood Festival of Speed in England (2010). Demo speed, not race speed.",
+          "highlight": 2.5,
+          "sourceWindow": "0.5–9.5 s of the original",
+          "about": {
+            "text": "This model won both 2009 titles, in the only season Brawn GP ever raced.",
             "status": "OK"
           }
         },
         {
           "id": "v8-rb5",
           "file": "sounds/v8-rb5.mp3",
+          "source": "v8-rb5",
           "role": "quiz",
-          "car": "Red Bull-Renault RB5",
+          "eraId": "v8era",
+          "offEra": false,
+          "car": "Red Bull RB5",
           "year": 2009,
+          "heard": {
+            "text": "A 2009 Red Bull RB5 with a Renault V8, driven by its designer Adrian Newey, launching up the hill at the Goodwood Festival of Speed in England (2010). Demo speed, not race speed.",
+            "status": "OK"
+          },
           "description": {
-            "text": "Engine ticking over at the start line, then a hard launch: the note leaps up into a high harsh, buzzy scream for a few seconds, then fades as the car drives away up the hill.",
+            "text": "Engine ticking over at the start line, then a hard launch into a high, buzzing wail that fades as the car drives away.",
             "status": "OK"
           },
           "credit": {
@@ -614,27 +1295,35 @@
             "authorUrl": "https://commons.wikimedia.org/wiki/User:Edvvc",
             "sourceUrl": "https://commons.wikimedia.org/wiki/File:Red_Bull-Renault_RB5_(2009).ogg",
             "license": "CC BY-SA 3.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "status": "open"
           },
           "active": [
-            1.0,
-            7.5
+            1.5,
+            6.25
           ],
-          "highlight": 1.0,
-          "sourceWindow": "10-19 s of the original",
-          "heard": {
-            "text": "A 2009 Red Bull RB5 with a Renault V8, driven by its designer Adrian Newey at the Goodwood Festival of Speed in England (2010). Demo speed, not race speed.",
+          "highlight": 1.5,
+          "sourceWindow": "10–19 s of the original",
+          "about": {
+            "text": "The RB5 gave Red Bull its first win: a 1-2 in China in 2009.",
             "status": "OK"
           }
         },
         {
           "id": "v8-mp423",
           "file": "sounds/v8-mp423.mp3",
+          "source": "v8-mp423",
           "role": "quiz",
-          "car": "McLaren-Mercedes MP4-23",
+          "eraId": "v8era",
+          "offEra": false,
+          "car": "McLaren MP4-23",
           "year": 2008,
+          "heard": {
+            "text": "A 2008 McLaren MP4-23 with a Mercedes V8, launching up the hill at the Goodwood Festival of Speed in England (2010). Demo speed, not race speed.",
+            "status": "OK"
+          },
           "description": {
-            "text": "Engine ticking over at the start line, then a hard launch: the note leaps up into a high buzzy, crackling scream (the original recording distorts slightly at its loudest) for a few seconds, then fades as the car drives away up the hill.",
+            "text": "Engine ticking over at the start line, then a hard launch into a high, buzzing wail that fades as the car drives away.",
             "status": "OK"
           },
           "credit": {
@@ -643,16 +1332,202 @@
             "authorUrl": "https://commons.wikimedia.org/wiki/User:Edvvc",
             "sourceUrl": "https://commons.wikimedia.org/wiki/File:McLaren-Mercedes_MP4_23_(2008).ogg",
             "license": "CC BY-SA 3.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "status": "open"
           },
           "active": [
-            0.8,
-            7.5
+            1.25,
+            6.0
           ],
-          "highlight": 0.8,
-          "sourceWindow": "2-11 s of the original",
+          "highlight": 1.25,
+          "sourceWindow": "2–11 s of the original",
+          "about": {
+            "text": "Lewis Hamilton won his first title in this model in 2008, the youngest champion at the time.",
+            "status": "OK"
+          }
+        },
+        {
+          "id": "v8-rb8demo",
+          "file": "sounds/v8-rb8demo.mp3",
+          "source": "v8-rb8demo",
+          "role": "quiz",
+          "eraId": "v8era",
+          "offEra": false,
+          "car": "Red Bull (2012)",
+          "year": 2012,
           "heard": {
-            "text": "A 2008 McLaren MP4-23 with a Mercedes V8 (the model Lewis Hamilton won his first title with), launching up the hill at the Goodwood Festival of Speed in England (2010). Demo speed, not race speed.",
+            "text": "A 2012 Red Bull with a Renault V8 idling at about 6,700 rpm, then launching hard as the revs shoot up to around 17,000 to 18,000 rpm. Demo start at Sydney Motorsport Park, 2013.",
+            "status": "OK"
+          },
+          "description": {
+            "text": "A quiet, steady idle, then an almighty high scream with wheelspin as the car launches and disappears.",
+            "status": "OK"
+          },
+          "credit": {
+            "title": "F-1raceCar-IdleAndRaceStartDemo.wav",
+            "author": "Ears68",
+            "authorUrl": "https://freesound.org/people/Ears68/",
+            "sourceUrl": "https://freesound.org/people/Ears68/sounds/181187/",
+            "license": "CC0 1.0 (public domain)",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "status": "open"
+          },
+          "active": [
+            3.0,
+            9.0
+          ],
+          "highlight": 3.0,
+          "sourceWindow": "3–12 s of the original",
+          "about": {
+            "text": "Red Bull and Sebastian Vettel won both 2012 titles.",
+            "status": "OK"
+          }
+        },
+        {
+          "id": "v8-rb5-rotterdam",
+          "file": "sounds/v8-rb5-rotterdam.mp3",
+          "source": "v8-rb5-rotterdam",
+          "role": "quiz",
+          "eraId": "v8era",
+          "offEra": false,
+          "car": "Red Bull RB5",
+          "year": 2009,
+          "heard": {
+            "text": "David Coulthard driving a 2009 Red Bull (Renault V8) on a demonstration lap through the streets of Rotterdam, 2009.",
+            "status": "OK"
+          },
+          "description": {
+            "text": "A high, buzzing engine revving and pulling away between city buildings, with echoes.",
+            "status": "OK"
+          },
+          "credit": {
+            "title": "BCR F1 Car 07.wav",
+            "author": "LG",
+            "authorUrl": "https://freesound.org/people/LG/",
+            "sourceUrl": "https://freesound.org/people/LG/sounds/77667/",
+            "license": "CC BY 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+            "status": "open"
+          },
+          "active": [
+            0.0,
+            8.75
+          ],
+          "highlight": 0.0,
+          "sourceWindow": "0–9 s of the original"
+        },
+        {
+          "id": "v8-suzuka12-start",
+          "file": "sounds/v8-suzuka12-start.mp3",
+          "source": "v8-suzuka12-start",
+          "role": "quiz",
+          "eraId": "v8era",
+          "offEra": false,
+          "car": "2012 F1 field",
+          "year": 2012,
+          "heard": {
+            "text": "The start of the 2012 Japanese Grand Prix at Suzuka, heard from the grandstand: a whole pack of V8s accelerating at once.",
+            "status": "OK"
+          },
+          "description": {
+            "text": "A wall of high, buzzing engine noise as many cars accelerate together, with crowd noise around it.",
+            "status": "OK"
+          },
+          "credit": {
+            "title": "2012opening_lap.mp3",
+            "author": "Heigh-hoo",
+            "authorUrl": "https://freesound.org/people/Heigh-hoo/",
+            "sourceUrl": "https://freesound.org/people/Heigh-hoo/sounds/167101/",
+            "license": "CC BY 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+            "status": "open"
+          },
+          "active": [
+            0.0,
+            9.0
+          ],
+          "highlight": 0.0,
+          "sourceWindow": "78–87 s of the original"
+        },
+        {
+          "id": "v8-b192-cosworth",
+          "file": "sounds/v8-b192-cosworth.mp3",
+          "source": "v8-b192-cosworth",
+          "role": "quiz",
+          "eraId": "early90s",
+          "offEra": true,
+          "car": "Benetton B192",
+          "year": 1992,
+          "heard": {
+            "text": "A 1992 Benetton B192 with a Ford V8 launching up the hill at the Goodwood Festival of Speed in England (2010).",
+            "status": "OK"
+          },
+          "description": {
+            "text": "A lower, rougher launch than the later V8s, rising into a hard, buzzing note that fades as the car drives away.",
+            "status": "OK"
+          },
+          "credit": {
+            "title": "Benetton-Cosworth B192 (1992).ogg",
+            "author": "Edvvc",
+            "authorUrl": "https://commons.wikimedia.org/wiki/User:Edvvc",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Benetton-Cosworth_B192_(1992).ogg",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "status": "open"
+          },
+          "active": [
+            1.25,
+            6.5
+          ],
+          "highlight": 1.25,
+          "sourceWindow": "0–9 s of the original",
+          "about": {
+            "text": "Michael Schumacher took his first F1 win in a B192, at Spa in 1992.",
+            "status": "OK"
+          },
+          "offEraNote": {
+            "text": "A V8 long before the V8 era: in 1992 Benetton raced a 3.5-litre Ford V8 against V10s and V12s.",
+            "status": "OK"
+          }
+        },
+        {
+          "id": "v8-b192-ford",
+          "file": "sounds/v8-b192-ford.mp3",
+          "source": "v8-b192-ford",
+          "role": "quiz",
+          "eraId": "early90s",
+          "offEra": true,
+          "car": "Benetton B192",
+          "year": 1992,
+          "heard": {
+            "text": "A 1992 Benetton B192 with a Ford V8 revving at the start line and launching at the Goodwood Festival of Speed in England (2009).",
+            "status": "OK"
+          },
+          "description": {
+            "text": "Throttle blips at the start line, then a hard, buzzing launch that fades away.",
+            "status": "OK"
+          },
+          "credit": {
+            "title": "Benetton-Ford B192 (1992).ogg",
+            "author": "Edvvc",
+            "authorUrl": "https://commons.wikimedia.org/wiki/User:Edvvc",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Benetton-Ford_B192_(1992).ogg",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "status": "open"
+          },
+          "active": [
+            0.0,
+            8.75
+          ],
+          "highlight": 0.0,
+          "sourceWindow": "13–22 s of the original",
+          "about": {
+            "text": "Michael Schumacher took his first F1 win in a B192, at Spa in 1992.",
+            "status": "OK"
+          },
+          "offEraNote": {
+            "text": "A V8 long before the V8 era: in 1992 Benetton raced a 3.5-litre Ford V8 against V10s and V12s.",
             "status": "OK"
           }
         }
@@ -662,7 +1537,6 @@
       "id": "v6h",
       "name": "V6 turbo hybrid",
       "shortName": "V6 hybrid",
-      "eraId": "hybrid",
       "eraText": {
         "text": "2014 to 2025: 1.6-litre V6 engines with a turbo, plus a hybrid system that recovers energy from braking and from the exhaust.",
         "status": "OK"
@@ -673,7 +1547,7 @@
       },
       "listenFor": {
         "pitch": {
-          "text": "Clearly the lowest of the three: a growl, not a scream.",
+          "text": "Clearly the lowest: a growl, not a scream.",
           "status": "OK"
         },
         "smoothness": {
@@ -694,34 +1568,61 @@
         "status": "OK"
       },
       "recognise": {
-        "text": "The lowest and most muffled of the three. If it growls instead of screaming, it's the V6 hybrid.",
+        "text": "The lowest and most muffled. If it growls instead of screaming, it's the V6 hybrid.",
         "status": "OK"
       },
       "whyChanged": {
         "text": "From 2026 F1 moves on again: still a V6 turbo, but about half the power comes from electricity, and the fuel must be 100% sustainable.",
         "status": "OK"
       },
-      "funFact": {
-        "text": "The Red Bull RB19 won 21 of the 22 races in 2023, the best win rate of any F1 car.",
-        "status": "OK"
-      },
+      "facts": [
+        {
+          "text": "The Red Bull RB19 won 21 of the 22 races in 2023, the best win rate of any F1 car.",
+          "status": "OK"
+        },
+        {
+          "text": "Mercedes won eight constructors' titles in a row, from 2014 to 2021.",
+          "status": "OK"
+        },
+        {
+          "text": "Lewis Hamilton won six of his seven titles with these hybrid engines.",
+          "status": "OK"
+        },
+        {
+          "text": "Each car may use only 100 kg of fuel in a race.",
+          "status": "OK"
+        }
+      ],
+      "fans": [
+        {
+          "text": "The hybrid system has two motor-generators: one recovers energy when braking, the other sits on the turbo and recovers energy from the hot exhaust. The 2026 rules drop the exhaust one.",
+          "status": "OK"
+        },
+        {
+          "text": "The rules limit fuel flow to 100 kg per hour and revs to 15,000 rpm.",
+          "status": "OK"
+        }
+      ],
       "famousCars": {
         "text": "Mercedes W07 Hybrid (2016), Mercedes W11 (2020), Red Bull RB19 (2023)",
-        "status": "OK"
-      },
-      "forTheFans": {
-        "text": "The hybrid system has two motor-generators: one recovers energy when braking, the other sits on the turbo and recovers energy from the hot exhaust. The 2026 rules drop the exhaust one.",
         "status": "OK"
       },
       "recordings": [
         {
           "id": "v6h-turkey21a",
           "file": "sounds/v6h-turkey21a.mp3",
+          "source": "v6h-turkey21a",
           "role": "learn",
-          "car": "2021 F1 cars (several passing)",
+          "eraId": "hybrid",
+          "offEra": false,
+          "car": "2021 F1 cars",
           "year": 2021,
+          "heard": {
+            "text": "2021 F1 cars (V6 turbo hybrids) between turns 4 and 5 at Istanbul Park during the 2021 Turkish Grand Prix weekend. Real race-weekend speed.",
+            "status": "OK"
+          },
           "description": {
-            "text": "A steady stream of cars at a corner: a lower, deeper, rumbling engine note with turbo whoosh, never as shrill as the older engines. Slightly distorted in places (the recorder was close to the track).",
+            "text": "Cars passing at a circuit: a deep, muffled, growling engine note with turbo whoosh, lower and less piercing than the older engines.",
             "status": "OK"
           },
           "credit": {
@@ -730,27 +1631,97 @@
             "authorUrl": "https://commons.wikimedia.org/wiki/User:SA%C4%B0T71",
             "sourceUrl": "https://commons.wikimedia.org/wiki/File:Formula_1_Turkish_GP_2021.ogg",
             "license": "CC BY-SA 4.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "status": "open"
           },
           "active": [
-            0.2,
-            8.8
+            0.0,
+            9.0
           ],
-          "highlight": 0.2,
-          "sourceWindow": "2-11 s of the original",
+          "highlight": 0.0,
+          "sourceWindow": "2–11 s of the original"
+        },
+        {
+          "id": "v6h-turkey21a-2",
+          "file": "sounds/v6h-turkey21a-2.mp3",
+          "source": "v6h-turkey21a",
+          "role": "quiz",
+          "eraId": "hybrid",
+          "offEra": false,
+          "car": "2021 F1 cars",
+          "year": 2021,
           "heard": {
-            "text": "Several 2021 F1 cars with V6 turbo hybrids, passing between turns 4 and 5 at Istanbul Park during the 2021 Turkish Grand Prix weekend. Real race-weekend speed.",
+            "text": "More 2021 F1 cars at the same corner of Istanbul Park, a little later in the same recording.",
             "status": "OK"
-          }
+          },
+          "description": {
+            "text": "A low, gravelly growl that swells and fades as cars pass one after another.",
+            "status": "OK"
+          },
+          "credit": {
+            "title": "Formula 1 Turkish GP 2021.ogg",
+            "author": "SAİT71",
+            "authorUrl": "https://commons.wikimedia.org/wiki/User:SA%C4%B0T71",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Formula_1_Turkish_GP_2021.ogg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "status": "open"
+          },
+          "active": [
+            0.0,
+            9.0
+          ],
+          "highlight": 0.0,
+          "sourceWindow": "40–49 s of the original"
+        },
+        {
+          "id": "v6h-turkey21a-3",
+          "file": "sounds/v6h-turkey21a-3.mp3",
+          "source": "v6h-turkey21a",
+          "role": "quiz",
+          "eraId": "hybrid",
+          "offEra": false,
+          "car": "2021 F1 cars",
+          "year": 2021,
+          "heard": {
+            "text": "2021 F1 cars at Istanbul Park, near the end of the same recording.",
+            "status": "OK"
+          },
+          "description": {
+            "text": "A rumbling, muffled engine sound with a whoosh, rising and falling as cars go by.",
+            "status": "OK"
+          },
+          "credit": {
+            "title": "Formula 1 Turkish GP 2021.ogg",
+            "author": "SAİT71",
+            "authorUrl": "https://commons.wikimedia.org/wiki/User:SA%C4%B0T71",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Formula_1_Turkish_GP_2021.ogg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "status": "open"
+          },
+          "active": [
+            0.0,
+            9.0
+          ],
+          "highlight": 0.0,
+          "sourceWindow": "80–89 s of the original"
         },
         {
           "id": "v6h-turkey21b",
           "file": "sounds/v6h-turkey21b.mp3",
+          "source": "v6h-turkey21b",
           "role": "quiz",
-          "car": "2021 F1 cars (several passing)",
+          "eraId": "hybrid",
+          "offEra": false,
+          "car": "2021 F1 cars",
           "year": 2021,
+          "heard": {
+            "text": "2021 F1 cars at the same corner of Istanbul Park, from a second recording.",
+            "status": "OK"
+          },
           "description": {
-            "text": "Cars at the same corner: a low, gravelly growl that swells and fades as each car passes. Slightly distorted in places.",
+            "text": "A deep growl with turbo whoosh, lower and duller than a scream.",
             "status": "OK"
           },
           "credit": {
@@ -759,41 +1730,184 @@
             "authorUrl": "https://commons.wikimedia.org/wiki/User:SA%C4%B0T71",
             "sourceUrl": "https://commons.wikimedia.org/wiki/File:Formula_1_Turkish_GP_2021_-_2.ogg",
             "license": "CC BY-SA 4.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "status": "open"
           },
           "active": [
-            0.2,
-            8.8
+            0.0,
+            9.0
           ],
-          "highlight": 0.2,
-          "sourceWindow": "1-10 s of the original",
+          "highlight": 0.0,
+          "sourceWindow": "1–10 s of the original"
+        },
+        {
+          "id": "v6h-turkey21b-2",
+          "file": "sounds/v6h-turkey21b-2.mp3",
+          "source": "v6h-turkey21b",
+          "role": "quiz",
+          "eraId": "hybrid",
+          "offEra": false,
+          "car": "2021 F1 cars",
+          "year": 2021,
           "heard": {
-            "text": "More 2021 F1 cars at the same corner of Istanbul Park, Turkish Grand Prix weekend 2021. Real race-weekend speed.",
+            "text": "More cars later in the second Istanbul Park recording, Turkish Grand Prix weekend 2021.",
+            "status": "OK"
+          },
+          "description": {
+            "text": "A low, rough engine note that rises and falls as each car passes.",
+            "status": "OK"
+          },
+          "credit": {
+            "title": "Formula 1 Turkish GP 2021 - 2.ogg",
+            "author": "SAİT71",
+            "authorUrl": "https://commons.wikimedia.org/wiki/User:SA%C4%B0T71",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Formula_1_Turkish_GP_2021_-_2.ogg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "status": "open"
+          },
+          "active": [
+            0.0,
+            9.0
+          ],
+          "highlight": 0.0,
+          "sourceWindow": "22–31 s of the original"
+        },
+        {
+          "id": "v6h-monza14",
+          "file": "sounds/v6h-monza14.mp3",
+          "source": "v6h-monza14",
+          "role": "quiz",
+          "eraId": "hybrid",
+          "offEra": false,
+          "car": "2014 F1 cars",
+          "year": 2014,
+          "heard": {
+            "text": "F1 cars approaching trackside at Monza during the 2014 Italian Grand Prix weekend, the first year of the V6 turbo hybrids.",
+            "status": "OK"
+          },
+          "description": {
+            "text": "A deep, buzzy growl building as a car approaches, muffled rather than screaming.",
+            "status": "OK"
+          },
+          "credit": {
+            "title": "Monza track side.wav",
+            "author": "wandererscapes",
+            "authorUrl": "https://freesound.org/people/wandererscapes/",
+            "sourceUrl": "https://freesound.org/people/wandererscapes/sounds/410894/",
+            "license": "CC0 1.0 (public domain)",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "status": "open"
+          },
+          "active": [
+            0.25,
+            9.0
+          ],
+          "highlight": 0.25,
+          "sourceWindow": "0.5–9.5 s of the original",
+          "about": {
+            "text": "2014 was the hybrids' first season; Mercedes won that year's constructors' title, the first of eight in a row.",
+            "status": "OK"
+          }
+        },
+        {
+          "id": "v6h-monza14-2",
+          "file": "sounds/v6h-monza14-2.mp3",
+          "source": "v6h-monza14",
+          "role": "quiz",
+          "eraId": "hybrid",
+          "offEra": false,
+          "car": "2014 F1 cars",
+          "year": 2014,
+          "heard": {
+            "text": "More 2014 F1 cars at Monza, Italian Grand Prix weekend, later in the same recording.",
+            "status": "OK"
+          },
+          "description": {
+            "text": "A low, rumbling engine note with a whoosh as cars come past.",
+            "status": "OK"
+          },
+          "credit": {
+            "title": "Monza track side.wav",
+            "author": "wandererscapes",
+            "authorUrl": "https://freesound.org/people/wandererscapes/",
+            "sourceUrl": "https://freesound.org/people/wandererscapes/sounds/410894/",
+            "license": "CC0 1.0 (public domain)",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "status": "open"
+          },
+          "active": [
+            0.0,
+            9.0
+          ],
+          "highlight": 0.0,
+          "sourceWindow": "11–20 s of the original",
+          "about": {
+            "text": "2014 was the hybrids' first season; Mercedes won that year's constructors' title, the first of eight in a row.",
+            "status": "OK"
+          }
+        },
+        {
+          "id": "v6h-russia21-start",
+          "file": "sounds/v6h-russia21-start.mp3",
+          "source": "v6h-russia21-start",
+          "role": "quiz",
+          "eraId": "hybrid",
+          "offEra": false,
+          "car": "2021 F1 cars",
+          "year": 2021,
+          "heard": {
+            "text": "2021 Russian Grand Prix: cars pulling away from the grid to start the formation (warm-up) lap.",
+            "status": "OK"
+          },
+          "description": {
+            "text": "Many cars pulling away slowly: a low, grumbly, muffled engine sound, nothing like a scream.",
+            "status": "OK"
+          },
+          "credit": {
+            "title": "2021 Russian Grand Prix - start for warm-up.webm",
+            "author": "rubin16",
+            "authorUrl": "https://commons.wikimedia.org/wiki/User:Rubin16",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:2021_Russian_Grand_Prix_-_start_for_warm-up.webm",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "status": "open"
+          },
+          "active": [
+            0.0,
+            9.0
+          ],
+          "highlight": 0.0,
+          "sourceWindow": "0.5–9.5 s of the original",
+          "about": {
+            "text": "Before a race the cars do one slow lap to warm their tyres and brakes, then line up for the real start.",
             "status": "OK"
           }
         }
       ]
-    },
-    {
-      "id": "v12",
-      "name": "V12",
-      "shortName": "V12",
-      "eraId": "early90s",
-      "eraLabel": {
-        "text": "1989–1995",
-        "status": "OK"
-      },
-      "placeholderNote": {
-        "text": "No licensed recording found, so the V12 isn't in this game.",
-        "status": "OK"
-      },
-      "recordings": []
     }
   ],
   "credits": {
-    "intro": "Every sound in this game is a real recording shared under a Creative Commons license (or placed in the public domain). Thank you to the recordists.",
-    "changes": "Changes made to every clip: trimmed, loudness-normalised (EBU R128, -16 LUFS) and re-encoded to MP3. Clips adapted from CC BY-SA recordings are shared under that same license; the two CC0 recordings are in the public domain.",
-    "missing": "Why there's no V12: this game only uses recordings whose license allows reuse, and no such recording of a 1989–1995 F1 V12 could be found.",
+    "intro": "Every sound in this game is a real recording. Most are shared under open licenses; the V12 clips and the 1994 V10 clips are not licensed (explained below).",
+    "whyTitle": {
+      "text": "Why licenses matter",
+      "status": "OK"
+    },
+    "why": [
+      {
+        "text": "Sound recordings are protected by copyright. A license is the owner's permission to reuse a recording and says how: Creative Commons licenses such as CC BY-SA or CC0 let anyone copy and adapt a recording, as long as they follow the terms, such as crediting the recordist.",
+        "status": "OK"
+      },
+      {
+        "text": "Using a recording without a license is not automatically illegal: in the US, short excerpts used for teaching can qualify as fair use. But fair use is a defense judged case by case, not a permission, so an unlicensed clip on a public website remains a risk the rights holder could challenge.",
+        "status": "OK"
+      },
+      {
+        "text": "This game uses licensed recordings wherever they exist. No licensed recording of a 1989–1995 F1 V12 could be found, so the V12 clips (and two 1994 V10 clips) come from a 1995 sound-effects CD marked “all rights reserved”: used for education, credited, and removable on request. The legitimate alternative is a paid license: Sound Ideas sells a “Formula 1 and Vintage Race Cars” library that includes 1990s Ferrari F1 engines (about US$75). This project did not buy it.",
+        "status": "OK"
+      }
+    ],
+    "changes": "Changes to licensed clips: trimmed, loudness-normalised (EBU R128, -16 LUFS) and re-encoded to MP3. Clips adapted from CC BY-SA recordings are shared under that same license; CC0 recordings are public domain.",
     "graphics": "All graphics are original (CSS and inline SVG); no team logos, liveries or trademarks are used. Formula 1 and F1 are trademarks of Formula One Licensing B.V.",
     "code": "Game code: MIT License."
   }

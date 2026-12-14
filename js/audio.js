@@ -69,9 +69,10 @@
       const src = this.ctx.createBufferSource();
       src.buffer = buf;
       const gain = this.ctx.createGain();
+      const level = opts.gain > 0 ? opts.gain : 1; // per-recording playback volume (file itself left untouched)
       gain.gain.setValueAtTime(0, t0);
-      gain.gain.linearRampToValueAtTime(1, t0 + FADE);
-      gain.gain.setValueAtTime(1, t0 + Math.max(FADE, dur - FADE));
+      gain.gain.linearRampToValueAtTime(level, t0 + FADE);
+      gain.gain.setValueAtTime(level, t0 + Math.max(FADE, dur - FADE));
       gain.gain.linearRampToValueAtTime(0, t0 + dur);
       src.connect(gain).connect(this.master);
 

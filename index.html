@@ -24,7 +24,7 @@
     <nav class="topnav" aria-label="Main">
       <a href="#learn">Learn</a>
       <a href="#credits">Credits</a>
-      <button type="button" id="text-mode-toggle" class="chip" aria-pressed="false" title="Show written descriptions of every sound">
+      <button type="button" id="text-mode-toggle" class="chip" aria-pressed="false" title="For players who can't hear the audio: shows a written description of every sound">
         <span aria-hidden="true">Aa</span> Text mode
       </button>
     </nav>
@@ -96,7 +96,7 @@
         </div>
         <div class="compare-actions">
           <button type="button" class="btn btn-primary" id="cmp-play">▶ Play A, then B</button>
-          <button type="button" class="btn btn-ghost" id="play-ladder">▶ Play all, high → low</button>
+          <button type="button" class="btn btn-ghost" id="play-ladder">▶ Play all, oldest → newest</button>
           <button type="button" class="btn btn-ghost" id="learn-stop">■ Stop</button>
         </div>
         <p class="now-playing" id="learn-now" aria-live="polite"></p>
@@ -106,6 +106,7 @@
 
       <section class="panel explainer" id="learn-turbo" aria-label="Turbo or not"></section>
       <section class="panel explainer" id="learn-timeline" aria-label="Why F1 kept changing engines"></section>
+      <section class="panel explainer" id="learn-mismatch" aria-label="Engines and eras don't always match"></section>
 
       <div class="learn-footer">
         <p>Ready? Start with Easy, where you hear the same cars you just learned.</p>
@@ -175,8 +176,14 @@
     <section id="screen-credits" class="screen" aria-labelledby="credits-title" hidden>
       <h1 id="credits-title" tabindex="-1" class="screen-title">Credits</h1>
       <p class="lede" data-text="credits.intro"></p>
-      <ul id="credit-list" class="credit-list"></ul>
-      <p class="panel missing-credit" id="credits-missing"></p>
+      <p class="fineprint" id="credit-summary"></p>
+      <div class="scroll">
+        <table class="credit-table stack">
+          <thead><tr><th scope="col">Engine</th><th scope="col">What you hear</th><th scope="col">Source</th><th scope="col">License</th></tr></thead>
+          <tbody id="credit-rows"></tbody>
+        </table>
+      </div>
+      <section class="panel" id="credits-why"></section>
       <div class="panel">
         <p data-text="credits.changes"></p>
         <p data-text="credits.graphics"></p>

@@ -33,7 +33,6 @@ v8-fw32|https://upload.wikimedia.org/wikipedia/commons/f/f5/Williams-Cosworth_FW
 v8-mp423|https://upload.wikimedia.org/wikipedia/commons/c/cf/McLaren-Mercedes_MP4_23_%282008%29.ogg
 v8-b192-cosworth|https://upload.wikimedia.org/wikipedia/commons/4/4d/Benetton-Cosworth_B192_%281992%29.ogg
 v8-b192-ford|https://upload.wikimedia.org/wikipedia/commons/5/5b/Benetton-Ford_B192_%281992%29.ogg
-v8-r29-garage|https://upload.wikimedia.org/wikipedia/commons/e/e9/Alonsos_car_tested_in_garage.ogv
 v6h-turkey21a|https://upload.wikimedia.org/wikipedia/commons/0/0e/Formula_1_Turkish_GP_2021.ogg
 v6h-turkey21b|https://upload.wikimedia.org/wikipedia/commons/c/c1/Formula_1_Turkish_GP_2021_-_2.ogg
 v6h-russia21-start|https://upload.wikimedia.org/wikipedia/commons/1/1e/2021_Russian_Grand_Prix_-_start_for_warm-up.webm
@@ -53,17 +52,40 @@ EOF
 
 # clip id | source key | start (s) | duration (s)
 CLIPS=$(cat <<'EOF'
+v12-cd94-a|v12-cd94|24|9
+v12-cd94-b|v12-cd94|111|9
+v12-cd94-c|v12-cd94|174|9
+v12-cd94-d|v12-cd94|270|9
+v12-cd94-rev|v12-cd94|405|9
 v10-fw18|v10-fw18|1.5|9
 v10-rb1|v10-rb1|13.5|9
+v10-suzuka03-ferrari|v10-suzuka03-ferrari|0|5.7
+v10-suzuka03-mclaren|v10-suzuka03-mclaren|0|4.4
+v10-suzuka03-bar|v10-suzuka03-bar|0|4.4
+v10-suzuka03-minardi|v10-suzuka03-minardi|0|5.4
+v10-suzuka03-practice-a|v10-suzuka03-practice|7.5|5.5
+v10-suzuka03-practice-b|v10-suzuka03-practice|17.5|5.5
+v10-str1-2006|v10-str1-2006|15|9
+v10-cd94-a|v10-cd94|3|9
+v10-cd94-b|v10-cd94|186|9
+v8-fw32|v8-fw32|12.0|9
 v8-f60|v8-f60|2.5|9
 v8-bgp001|v8-bgp001|0.5|9
 v8-rb5|v8-rb5|10.0|9
-v8-fw32|v8-fw32|12.0|9
 v8-mp423|v8-mp423|2.0|9
+v8-rb8demo|v8-rb8demo|3|9
+v8-rb5-rotterdam|v8-rb5-rotterdam|0|9
+v8-suzuka12-start|v8-suzuka12-start|78|9
+v8-b192-cosworth|v8-b192-cosworth|0|9
+v8-b192-ford|v8-b192-ford|13|9
 v6h-turkey21a|v6h-turkey21a|2.0|9
+v6h-turkey21a-2|v6h-turkey21a|40|9
+v6h-turkey21a-3|v6h-turkey21a|80|9
 v6h-turkey21b|v6h-turkey21b|1.0|9
-v10-suzuka03-ferrari|v10-suzuka03-ferrari|0|5.7
-v10-suzuka03-mclaren|v10-suzuka03-mclaren|0|4.4
+v6h-turkey21b-2|v6h-turkey21b|22|9
+v6h-monza14|v6h-monza14|0.5|9
+v6h-monza14-2|v6h-monza14|11|9
+v6h-russia21-start|v6h-russia21-start|0.5|9
 EOF
 )
 

@@ -25,9 +25,9 @@
 
   const S = {
     data: null,
-    engines: [],      // all engines from JSON
+    engines: [],      // all engines from JSON, in display order
     playable: [],     // engines with at least one recording
-    textMode: store.get('textMode', false),
+    textMode: store.get('textMode2', false), // new key: Text mode starts off for everyone
     round: null
   };
 
@@ -43,16 +43,20 @@
   const getPath = (obj, path) => path.split('.').reduce((o, k) => (o ? o[k] : undefined), obj);
   const engineById = (id) => S.engines.find((e) => e.id === id);
   const eraById = (id) => S.data.eras.find((e) => e.id === id);
-  const rand = (a, b) => a + Math.random() * (b - a);
   function shuffle(arr) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
   function announce(msg) { const el = $('#sr-live'); el.textContent = ''; setTimeout(() => { el.textContent = msg; }, 30); }
   function learnRec(eng) { return eng.recordings.find((r) => r.role === 'learn') || eng.recordings[0]; }
+  function licenseTag(rec) {
+    const st = (rec.credit && rec.credit.status) || 'open';
+    const label = (S.data.meta.licenseLabels || {})[st] || st;
+    return h('span', { class: 'lic lic-' + st, title: factText((S.data.meta.licenseHelp || {})[st]) }, label);
+  }
   function credit(rec) {
     const c = rec.credit;
     return h('span', { class: 'credit-line' },
-      'Recording: ', h('a', { href: c.sourceUrl, target: '_blank', rel: 'noopener' }, c.title), ' by ',
-      h('a', { href: c.authorUrl, target: '_blank', rel: 'noopener' }, c.author), ', ',
-      h('a', { href: c.licenseUrl, target: '_blank', rel: 'noopener' }, c.license));
+      licenseTag(rec), ' Recording: ', h('a', { href: c.sourceUrl, target: '_blank', rel: 'noopener' }, c.title), ' by ',
+      c.authorUrl ? h('a', { href: c.authorUrl, target: '_blank', rel: 'noopener' }, c.author) : c.author, ', ',
+      c.licenseUrl ? h('a', { href: c.licenseUrl, target: '_blank', rel: 'noopener' }, c.license) : c.license);
   }
 
   // ---------- routing ----------
@@ -106,7 +110,6 @@
     const L = S.data.learn || {};
     const labels = S.data.meta.listenLabels || {};
 
-    // Engine words, explained (collapsible, near the top)
     const gl = $('#learn-glossary');
     gl.textContent = '';
     if (L.glossary) {
@@ -136,24 +139,14 @@
         h('details', { class: 'desc-details', open: S.textMode || null },
           h('summary', null, 'Describe this sound in words'),
           fact(rec.description, 'p')),
+        eng.cardNote ? fact(eng.cardNote, 'p', 'card-note') : null,
         h('p', { class: 'fineprint' }, credit(rec)),
-        others > 0 ? h('p', { class: 'fineprint other-cars' }, `The quiz also has ${others} other ${eng.shortName} recording${others > 1 ? 's' : ''} you haven't heard here.`) : null
+        others > 0 ? h('p', { class: 'fineprint other-cars' }, `The quiz has ${others} more ${eng.shortName} recording${others > 1 ? 's' : ''} you haven't heard here.`) : null
       );
       card.style.setProperty('--i', i);
       wrap.append(card);
     });
-    // Engines with no usable recording get a slim, greyed column: named, but not taught or tested.
-    S.engines.filter((e) => !(e.recordings && e.recordings.length)).forEach((eng, i) => {
-      const card = h('article', { class: 'card card-placeholder', 'aria-labelledby': `card-${eng.id}` },
-        h('div', { class: 'card-badge muted', 'aria-hidden': 'true' }, eng.shortName),
-        h('h2', { id: `card-${eng.id}`, class: 'card-title' }, eng.name),
-        h('p', { class: 'card-era' }, factText(eng.eraLabel)),
-        h('p', { class: 'missing-note' }, factText(eng.placeholderNote)));
-      card.style.setProperty('--i', S.playable.length + i);
-      wrap.append(card);
-    });
 
-    // Turbo or not? + Why F1 kept changing engines
     const tb = $('#learn-turbo');
     tb.textContent = '';
     if (L.turbo) {
@@ -170,8 +163,13 @@
             h('span', { class: 'tl-year' }, st.year),
             h('div', null, h('p', { class: 'tl-change' }, factText(st.change)), fact(st.why, 'p', 'tl-why'))))));
     }
+    const mm = $('#learn-mismatch');
+    mm.textContent = '';
+    if (L.mismatch) {
+      mm.append(h('h2', null, factText(L.mismatch.title)), fact(L.mismatch.intro, 'p', 'lede'),
+        h('ul', { class: 'mismatch-list' }, (L.mismatch.points || []).map((pt) => h('li', null, fact(pt)))));
+    }
 
-    // compare selects
     const a = $('#cmp-a'), b = $('#cmp-b');
     [a, b].forEach((sel) => { sel.textContent = ''; S.playable.forEach((e) => sel.append(h('option', { value: e.id }, e.name))); });
     a.value = S.playable[0] ? S.playable[0].id : '';
@@ -211,38 +209,47 @@
   }
 
   // ---------- quiz ----------
-  function poolFor(eng, pool) {
-    const learn = eng.recordings.filter((r) => r.role === 'learn');
-    const quiz = eng.recordings.filter((r) => r.role !== 'learn');
-    if (pool === 'learn') return learn.length ? learn : eng.recordings;
-    if (pool === 'quiz-first') return quiz.length ? quiz : eng.recordings;
-    return eng.recordings;
+  // Recordings available to a level: "regular" leaves out the off-era trick recordings.
+  function poolFor(eng, diff) {
+    const recs = eng.recordings.filter((r) => diff.pool !== 'regular' || !r.offEra);
+    return recs;
+  }
+  // Order a pool for drawing: different sources first; Medium prefers cars not in Learn; Hard prefers off-era ones.
+  function orderPool(recs, diff) {
+    const score = (r) => Math.random()
+      + (diff.preferQuiz && r.role !== 'learn' ? 1 : 0)
+      + (diff.offEraBoost && r.offEra ? diff.offEraBoost : 0);
+    const sorted = recs.map((r) => ({ r, s: score(r) })).sort((a, b) => b.s - a.s).map((x) => x.r);
+    const seen = new Set(), first = [], later = [];
+    sorted.forEach((r) => { const src = r.source || r.id; (seen.has(src) ? later : first).push(r); seen.add(src); });
+    return first.concat(later);
   }
 
   function startRound(diffKey) {
     const diff = S.data.difficulties[diffKey];
-    const n = S.data.meta.questionsPerRound || 10;
     const engs = S.playable;
-    // Allocate questions per engine: at least one each, the rest proportional to weight.
-    // Proportional to weight (largest remainder, random tie-break), at least one each.
+    const pools = engs.map((e) => orderPool(poolFor(e, diff), diff));
+    const total = pools.reduce((s, p) => s + p.length, 0);
+    const n = Math.min(S.data.meta.questionsPerRound || 10, total);
+    // Spread questions across engines by weight, never more than an engine has distinct recordings (no repeats).
     const w = engs.map((e) => (diff.weights && diff.weights[e.id]) || 1);
-    const total = w.reduce((s, x) => s + x, 0);
-    const exact = w.map((x) => (n * x) / total);
-    const counts = exact.map((x) => Math.max(1, Math.floor(x)));
-    let left = n - counts.reduce((s, x) => s + x, 0);
-    const order = exact.map((x, k) => ({ k, frac: x - Math.floor(x) + Math.random() * 1e-3 })).sort((a, b) => b.frac - a.frac);
-    for (let i = 0; left > 0; i = (i + 1) % order.length, left--) counts[order[i].k]++;
+    const counts = engs.map(() => 0);
+    for (let q = 0; q < n; q++) {
+      let best = -1, bestScore = -1;
+      engs.forEach((e, k) => {
+        if (counts[k] >= pools[k].length) return;
+        const sc = w[k] / (counts[k] + 1) + Math.random() * 1e-3;
+        if (sc > bestScore) { bestScore = sc; best = k; }
+      });
+      counts[best]++;
+    }
     let qs = [];
-    engs.forEach((eng, k) => {
-      const pool = shuffle(poolFor(eng, diff.pool));
-      for (let j = 0; j < counts[k]; j++) qs.push({ engineId: eng.id, rec: pool[j % pool.length], r: Math.random() });
-    });
-    // Shuffle, avoiding the same engine three times in a row.
-    for (let tries = 0; tries < 50; tries++) {
+    engs.forEach((eng, k) => { for (let j = 0; j < counts[k]; j++) qs.push({ engineId: eng.id, rec: pools[k][j], r: Math.random() }); });
+    for (let tries = 0; tries < 60; tries++) {
       qs = shuffle(qs);
       if (!qs.some((q, i) => i > 1 && q.engineId === qs[i - 1].engineId && q.engineId === qs[i - 2].engineId)) break;
     }
-    S.round = { diffKey, diff, questions: qs, idx: 0, score: 0, max: n, answers: [], stage: 'engine', pending: null, finished: false, plays: 0 };
+    S.round = { diffKey, diff, questions: qs, idx: 0, score: 0, max: qs.length, answers: [], stage: 'engine', pending: null, finished: false, playsLeft: null, factsUsed: {} };
     audio.unlock();
     preloadAll();
   }
@@ -256,9 +263,24 @@
     const [a, b] = Array.isArray(q.rec.active) ? q.rec.active : [0.15, Math.max(0.15, full - 0.15)];
     const start = Math.max(0, Math.min(a, full - len));
     if (!d.randomOffset || !full) return { offset: start, duration: len };
-    const lo = start, hi = Math.max(lo, Math.min(b, full) - len);
     if (b - a < len) return { offset: Math.max(0, Math.min(full - len, (a + b) / 2 - len / 2)), duration: len };
+    const lo = start, hi = Math.max(lo, Math.min(b, full) - len);
     return { offset: lo + q.r * (hi - lo), duration: len };
+  }
+
+  function playLabel() {
+    const R = S.round;
+    const first = R.stage !== 'feedback' && R.playsLeft === R.diff.maxPlays;
+    const base = first ? 'Play sound' : 'Replay';
+    if (R.stage === 'feedback' || !R.diff.maxPlays) return base;
+    return R.playsLeft > 0 ? `${base} (${R.playsLeft} left)` : 'No plays left';
+  }
+  function updatePlayButton() {
+    const R = S.round;
+    const btn = $('#quiz-play');
+    const out = R.diff.maxPlays && R.stage !== 'feedback' && R.playsLeft <= 0 && !audio.playing;
+    btn.disabled = !!out;
+    if (!audio.playing) { $('#quiz-play-label').textContent = playLabel(); $('#quiz-play .play-icon').textContent = '▶'; }
   }
 
   function renderQuestion() {
@@ -266,21 +288,23 @@
     const q = R.questions[R.idx];
     R.stage = 'engine';
     R.pending = null;
-    R.plays = 0;
+    R.playsLeft = R.diff.maxPlays || null;
     $('#quiz-diff').textContent = R.diff.label;
     $('#quiz-num').textContent = R.idx + 1;
     $('#quiz-total').textContent = R.questions.length;
     $('#quiz-score').textContent = R.score;
     $('#quiz-progress').style.width = `${(R.idx / R.questions.length) * 100}%`;
-    $('#quiz-play-label').textContent = 'Play sound';
-    $('#quiz-play .play-icon').textContent = '▶';
-    $('#quiz-play-hint').textContent = R.diff.clipSeconds ? `${R.diff.clipSeconds}-second clip. Replay as often as you like.` : 'Full clip. Replay as often as you like.';
+    const len = R.diff.clipSeconds ? `${R.diff.clipSeconds}-second clip` : 'Full clip';
+    const plays = R.diff.maxPlays ? `you can play it ${R.diff.maxPlays} times` : 'replay as often as you like';
+    $('#quiz-play-hint').textContent = `${len}; ${plays}.`;
     $('#quiz-newcar').hidden = !(q.rec.role !== 'learn' && R.diffKey !== 'easy');
     $('#feedback').hidden = true;
     $('#feedback').textContent = '';
     renderEngineChoices();
     renderDesc();
-    $('#keys-hint').textContent = `Keys: P = play/replay · 1–${S.playable.length} = answer · N = next`;
+    updatePlayButton();
+    const nEra = R.diff.pickEra ? S.data.eras.length : 0;
+    $('#keys-hint').textContent = `Keys: P = play · 1–${Math.max(S.playable.length, nEra)} = answer · N = next`;
   }
 
   function renderDesc() {
@@ -288,7 +312,7 @@
     const q = S.round && S.round.questions[S.round.idx];
     box.hidden = !S.textMode || !q;
     box.textContent = '';
-    if (S.textMode && q) box.append(h('strong', null, 'What it sounds like: '), fact(q.rec.description));
+    if (S.textMode && q) box.append(h('strong', null, 'Text mode, what it sounds like: '), fact(q.rec.description));
   }
 
   function renderEngineChoices() {
@@ -304,10 +328,11 @@
   function renderEraChoices() {
     const grid = $('#answer-buttons');
     grid.textContent = '';
-    $('#answers-q').textContent = 'And which era?';
-    S.eras.forEach((era, i) => {
+    $('#answers-q').textContent = 'And which rule era?';
+    S.data.eras.forEach((era, i) => {
       grid.append(h('button', { type: 'button', class: 'btn btn-answer btn-era', 'data-era': era.id, onclick: () => chooseEra(era.id) },
-        h('span', { class: 'key', 'aria-hidden': 'true' }, String(i + 1)), h('span', null, era.label)));
+        h('span', { class: 'key', 'aria-hidden': 'true' }, String(i + 1)),
+        h('span', null, era.label, h('small', { class: 'era-sub' }, era.sub || ''))));
     });
     grid.querySelector('button').focus();
     announce('Now pick the era.');
@@ -327,12 +352,23 @@
     finishQuestion();
   }
 
+  // A different fun fact / fan detail each time an engine comes up in a round.
+  function nextFrom(eng, key) {
+    const R = S.round;
+    const pool = eng[key] || [];
+    if (!pool.length) return null;
+    const used = R.factsUsed[eng.id + key] || (R.factsUsed[eng.id + key] = shuffle(pool.map((_, i) => i)));
+    const i = used.shift();
+    if (!used.length) R.factsUsed[eng.id + key] = shuffle(pool.map((_, j) => j));
+    return pool[i];
+  }
+
   function finishQuestion() {
     const R = S.round;
     const q = R.questions[R.idx];
     const eng = engineById(q.engineId);
     const engineOk = R.pending.engineId === q.engineId;
-    const eraOk = R.diff.pickEra ? R.pending.eraId === eng.eraId : null;
+    const eraOk = R.diff.pickEra ? R.pending.eraId === q.rec.eraId : null;
     // One point per question. On Hard the point needs both the engine and its era.
     const point = engineOk && (eraOk === null || eraOk);
     R.score += point ? 1 : 0;
@@ -340,11 +376,11 @@
     R.stage = 'feedback';
     $('#quiz-score').textContent = R.score;
     $('#quiz-progress').style.width = `${((R.idx + 1) / R.questions.length) * 100}%`;
+    updatePlayButton();
 
-    // Lock answer buttons and colour them.
     const grid = $('#answer-buttons');
     grid.textContent = '';
-    $('#answers-q').textContent = engineOk ? 'Correct!' : 'Not quite.';
+    $('#answers-q').textContent = point ? 'Correct!' : 'Not quite.';
     S.playable.forEach((e) => {
       const cls = e.id === q.engineId ? ' is-correct' : (e.id === R.pending.engineId ? ' is-wrong' : '');
       grid.append(h('button', { type: 'button', class: 'btn btn-answer' + cls, disabled: true }, h('span', null, e.name), cls === ' is-correct' ? h('span', { class: 'mark' }, ' ✓') : (cls ? h('span', { class: 'mark' }, ' ✗') : null)));
@@ -352,14 +388,16 @@
 
     const fb = $('#feedback');
     fb.textContent = '';
-    fb.className = 'feedback ' + (engineOk ? 'ok' : 'bad');
-    const era = eraById(eng.eraId);
+    fb.className = 'feedback ' + (point ? 'ok' : 'bad');
+    const era = eraById(q.rec.eraId);
     const verdict = engineOk
-      ? `Yes, that was the ${eng.name}.`
-      : `It was the ${eng.name}. You picked the ${engineById(R.pending.engineId).name}.`;
+      ? `Yes, that was a ${eng.name}.`
+      : `It was a ${eng.name}. You picked ${engineById(R.pending.engineId).name}.`;
     const eraVerdict = R.diff.pickEra
-      ? (eraOk ? ` Era ${era.label}: correct.` : ` Era: it raced ${era.label}; you said ${eraById(R.pending.eraId).label}.`)
+      ? (eraOk ? ` Era ${era.label}: correct.` : ` Era: this one is from ${era.label}; you said ${eraById(R.pending.eraId).label}.`)
       : '';
+    const funFact = nextFrom(eng, 'facts');
+    const fanFact = nextFrom(eng, 'fans');
     fb.append(
       h('p', { class: 'fb-verdict' }, h('span', { class: 'fb-icon', 'aria-hidden': 'true' }, point ? '✓' : '✗'),
         h('span', null, verdict + eraVerdict + ' ', h('span', { class: 'fb-points' }, point ? '+1 point' : '0 points'))),
@@ -367,18 +405,20 @@
         h('section', { class: 'heard' },
           h('h3', null, 'What you just heard'),
           fact(q.rec.heard, 'p', 'heard-text'),
+          q.rec.about ? fact(q.rec.about, 'p', 'about-car') : null,
+          q.rec.offEra ? h('p', { class: 'offera-note' }, h('strong', null, 'Off-era engine: '), factText(q.rec.offEraNote)) : null,
           h('p', { class: 'fineprint' }, credit(q.rec))),
         h('header', { class: 'info-head' },
           h('div', { class: 'card-badge', 'aria-hidden': 'true' }, eng.shortName),
-          h('h2', null, `The ${eng.name} era`)),
+          h('h2', null, `About the ${eng.name}`)),
         fact(eng.eraText, 'p', 'card-era'),
         fact(eng.hook, 'p', 'info-hook'),
         h('dl', { class: 'info-list' },
           h('dt', null, 'Recognise it next time'), h('dd', null, fact(eng.recognise)),
           h('dt', null, 'Why F1 moved on'), h('dd', null, fact(eng.whyChanged)),
-          h('dt', null, 'Fun fact'), h('dd', null, fact(eng.funFact)),
-          h('dt', null, 'Other famous cars from this era'), h('dd', null, fact(eng.famousCars))),
-        h('details', { class: 'fans' }, h('summary', null, 'For the fans'), fact(eng.forTheFans, 'p'))
+          funFact ? [h('dt', null, 'Fun fact'), h('dd', null, fact(funFact))] : null,
+          h('dt', null, 'Other famous cars'), h('dd', null, fact(eng.famousCars))),
+        fanFact ? h('details', { class: 'fans' }, h('summary', null, 'For the fans'), fact(fanFact, 'p')) : null
       ),
       h('div', { class: 'fb-actions' },
         h('button', { type: 'button', class: 'btn btn-ghost', onclick: () => replay() }, '↻ Hear it again'),
@@ -401,17 +441,20 @@
     const R = S.round;
     const q = R.questions[R.idx];
     if (audio.playing) { audio.stop(); return; }
+    const limited = R.diff.maxPlays && R.stage !== 'feedback';
+    if (limited && R.playsLeft <= 0) return;
     try { audio.unlock(); } catch (e) { showError(e); return; } // inside the tap/click itself, before any await
     try {
       await audio.load(q.rec.file);
       const clip = clipFor(q);
-      R.plays++;
+      if (limited) R.playsLeft--;
       $('#quiz-play-label').textContent = 'Stop';
       $('#quiz-play .play-icon').textContent = '■';
+      $('#quiz-play').disabled = false;
       activeMeter = 'quiz';
-      await audio.play(q.rec.file, clip);
+      await audio.play(q.rec.file, { ...clip, gain: q.rec.gain });
     } catch (err) { showError(err); }
-    finally { activeMeter = null; $('#quiz-play-label').textContent = 'Replay sound'; $('#quiz-play .play-icon').textContent = '▶'; }
+    finally { activeMeter = null; updatePlayButton(); }
   }
 
   // ---------- end ----------
@@ -427,6 +470,7 @@
     tb.textContent = '';
     S.playable.forEach((eng) => {
       const asked = R.answers.filter((a) => a.engineId === eng.id);
+      if (!asked.length) return;
       const right = asked.filter((a) => a.engineOk).length;
       const wrongs = {};
       asked.filter((a) => !a.engineOk).forEach((a) => { wrongs[a.chosen] = (wrongs[a.chosen] || 0) + 1; });
@@ -447,18 +491,24 @@
   function renderCredits() {
     if (creditsBuilt) return;
     creditsBuilt = true;
-    const ul = $('#credit-list');
-    const note = $('#credits-missing');
-    if (note) note.textContent = factText(S.data.credits.missing);
+    const C = S.data.credits;
+    const why = $('#credits-why');
+    why.textContent = '';
+    why.append(h('h2', null, factText(C.whyTitle)), ...(C.why || []).map((p) => fact(p, 'p')));
+    const tbody = $('#credit-rows');
+    tbody.textContent = '';
+    const counts = {};
     S.engines.forEach((eng) => eng.recordings.forEach((rec) => {
       const c = rec.credit;
-      ul.append(h('li', { class: 'credit-item' },
-        h('span', { class: 'card-badge small', 'aria-hidden': 'true' }, eng.shortName),
-        h('div', null,
-          h('p', { class: 'credit-title' }, h('a', { href: c.sourceUrl, target: '_blank', rel: 'noopener' }, c.title)),
-          h('p', null, 'By ', h('a', { href: c.authorUrl, target: '_blank', rel: 'noopener' }, c.author), ' · License: ', h('a', { href: c.licenseUrl, target: '_blank', rel: 'noopener' }, c.license)),
-          h('p', { class: 'fineprint' }, `${factText(rec.heard)} Used as ${eng.name}${rec.role === 'learn' ? ' (Learn and quiz)' : ' (quiz only)'}.`))));
+      counts[c.status] = (counts[c.status] || 0) + 1;
+      tbody.append(h('tr', null,
+        h('td', { 'data-l': 'Engine' }, eng.shortName),
+        h('td', { 'data-l': 'What you hear' }, `${rec.car} (${rec.year})`, h('br'), h('small', null, eraById(rec.eraId).label + (rec.offEra ? ' · off-era' : ''))),
+        h('td', { 'data-l': 'Source' }, h('a', { href: c.sourceUrl, target: '_blank', rel: 'noopener' }, c.title), h('br'), h('small', null, 'by ', c.authorUrl ? h('a', { href: c.authorUrl, target: '_blank', rel: 'noopener' }, c.author) : c.author)),
+        h('td', { 'data-l': 'License' }, c.licenseUrl ? h('a', { href: c.licenseUrl, target: '_blank', rel: 'noopener' }, c.license) : c.license, h('br'), licenseTag(rec))));
     }));
+    const labels = S.data.meta.licenseLabels || {};
+    $('#credit-summary').textContent = Object.entries(counts).map(([k, v]) => `${v} ${labels[k] || k}`).join(' · ');
   }
 
   // ---------- meters & tach ----------
@@ -515,14 +565,13 @@
     window.addEventListener('hashchange', route);
 
     $('#text-mode-toggle').addEventListener('click', () => {
-      S.textMode = !S.textMode; store.set('textMode', S.textMode); applyTextMode();
+      S.textMode = !S.textMode; store.set('textMode2', S.textMode); applyTextMode();
       document.querySelectorAll('.desc-details').forEach((d) => { d.open = S.textMode; });
-      announce(S.textMode ? 'Text mode on: written descriptions of every sound are shown.' : 'Text mode off.');
+      announce(S.textMode ? 'Text mode on, for players who cannot hear the audio: a written description of each sound is shown.' : 'Text mode off.');
     });
 
     $('#quiz-play').addEventListener('click', () => replay());
 
-    // Learn: per-card play buttons (event delegation)
     $('#engine-cards').addEventListener('click', (e) => {
       const btn = e.target.closest('[data-rec]');
       if (!btn) return;
@@ -551,12 +600,10 @@
     });
     $('#learn-stop').addEventListener('click', () => { seqToken++; audio.stop(); setLearnNow(''); });
 
-    // Global unlock on first interaction (needed for iOS)
     const unlockOnce = () => { try { audio.unlock(); } catch (e) { showError(e); } };
     // touchend/click/keydown count as a user gesture on iPhone; pointerdown from a finger does not.
     ['touchend', 'click', 'keydown'].forEach((ev) => window.addEventListener(ev, unlockOnce, { once: true, capture: true }));
 
-    // Keyboard shortcuts in the quiz
     document.addEventListener('keydown', (e) => {
       if ($('#screen-quiz').hidden || !S.round || e.altKey || e.ctrlKey || e.metaKey) return;
       const tag = (e.target && e.target.tagName) || '';
@@ -567,7 +614,7 @@
       else if (/^[1-9]$/.test(k)) {
         const i = Number(k) - 1;
         if (R.stage === 'engine' && S.playable[i]) { e.preventDefault(); chooseEngine(S.playable[i].id); }
-        else if (R.stage === 'era' && S.eras[i]) { e.preventDefault(); chooseEra(S.eras[i].id); }
+        else if (R.stage === 'era' && S.data.eras[i]) { e.preventDefault(); chooseEra(S.data.eras[i].id); }
       } else if (k === 'n' && R.stage === 'feedback') { e.preventDefault(); next(); }
     });
   }
@@ -585,7 +632,6 @@
     }
     S.engines = S.data.engines;
     S.playable = S.engines.filter((e) => e.recordings && e.recordings.length);
-    S.eras = S.data.eras.filter((era) => S.playable.some((e) => e.eraId === era.id));
 
     document.querySelectorAll('[data-text]').forEach((el) => { el.textContent = factText(getPath(S.data, el.getAttribute('data-text'))); });
     const ol = $('#how-to-play');
@@ -596,6 +642,9 @@
     applyTextMode();
     route();
   }
+
+  // Read-only hook for automated tests: the recording ids in the current round.
+  window.__nteRound = () => (S.round ? S.round.questions.map((q) => q.rec.id) : []);
 
   boot();
 })();

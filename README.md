@@ -5,23 +5,25 @@ Learn mode first (what to listen for, compare engines back to back), then Easy /
 
 **Play:** https://francisco-aramburu.github.io/name-that-engine/
 
-Engines in the game:
+Engines in the game: **V12, V10, V8 and V6 turbo hybrid**, with 34 real recordings (full list, eras and licenses in [`sounds/SOURCES.md`](sounds/SOURCES.md)).
 
-| Engine | Era | Recordings |
-|---|---|---|
-| V10 | 1995–2005 | Williams FW18 (1996), Red Bull RB1 (2005), Ferrari F2003-GA and McLaren MP4-17D at Suzuka (2003) |
-| V8 | 2006–2013 | Williams FW32, Ferrari F60, Brawn BGP 001, Red Bull RB5, McLaren MP4-23 |
-| V6 turbo hybrid | 2014–2025 | 2021 Turkish Grand Prix, trackside |
+| Engine | Clips | Open license | Not licensed |
+|---|---|---|---|
+| V12 | 5 | 0 | 5 |
+| V10 | 11 | 9 | 2 |
+| V8 | 10 | 10 | 0 |
+| V6 turbo hybrid | 8 | 8 | 0 |
 
-There is no V12: the game only uses licensed recordings, and no freely licensed recording of a 1989–1995 F1 V12 could be found (details in [`sounds/SOURCES.md`](sounds/SOURCES.md)).
+The V12 and two 1994 V10 clips are **not licensed**: no freely licensed F1 V12 recording exists, so they come from a 1995 sound-effects CD, used for education and removable on request. See *Why licenses matter* on the in-game Credits page.
 
 ## How it works
 
 - **Learn:** one card per engine with its clip and what to listen for, plus plain-language explainers: six engine words, how to tell a turbo by ear, and why F1 kept changing engines (1989–2026). *Compare A then B* and *Play all, high to low* let you hear the differences back to back.
-- **Easy:** full clips of the same cars you heard in Learn.
-- **Medium:** 5-second slices from cars you have *not* heard in Learn, with more V10-vs-V8 questions (the closest pair).
-- **Hard:** 3-second slices from any car; name the engine and its era. One point per question (both must be right), ten questions on every level.
-- **Accessibility:** everything works by keyboard (P play, 1–3 answer, N next). *Text mode* shows a written description of every sound for players who can't hear the audio.
+- **Every round:** ten *different* recordings (no repeats), one point per question.
+- **Easy:** full clips, unlimited replays.
+- **Medium:** 5-second slices, 3 plays, more cars you haven't heard in Learn, more V10-vs-V8 questions, and some engines from unexpected years.
+- **Hard:** 3-second slices, 2 plays; name the engine **and** the rule era (1989–94, 1995–2005, 2006–13, 2014–25). Some engines raced outside their usual era (a 1992 V8, a 1994 V10, a 2006 V10), so the engine alone doesn't give away the era.
+- **Accessibility:** everything works by keyboard (P play, 1–4 answer, N next). *Text mode* shows a written description of every sound for players who can't hear the audio.
 
 ## Editing the content
 
