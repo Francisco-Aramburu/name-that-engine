@@ -29,7 +29,8 @@ jobs:
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
 
       - name: Download originals from Wikimedia Commons
-        run: bash tools/process.sh download
+        # Freesound and Internet Archive files are fetched by tools/process.sh directly; only Commons needs the runner.
+        run: bash tools/process.sh download commons
 
       - name: Keep audio tracks only
         run: |
