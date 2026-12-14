@@ -61,12 +61,12 @@
 ## Licensing
 
 - **Open license (27 clips):** Wikimedia Commons (CC BY-SA 3.0 / 4.0) and Freesound (CC0, CC BY 3.0, CC BY 4.0).
-- **Not licensed (5 clips, all V12):** from the 1995 sound-effects CD *Formula 1 Sounds – 17,500 RPM* (World Of Sounds / SoundsRight Productions; the back cover says "All rights reserved"), digitised on the Internet Archive without a license. Identification: the CD's English back cover lists track 1 as "F1 V12" and tracks 1–3 as "F1 sounds of '94"; in 1994 Ferrari was the only team using a V12, so track 1 is a Ferrari 412 T1. (The Dutch text on the Internet Archive page is only the uploader's description of the CD.) Used without permission for a non-commercial educational project; credited; will be removed on request.
-- **Paid alternative (not purchased):** Sound Ideas, *Formula 1 and Vintage Race Cars Sound Effects* (royalty-free license, about US$75), which lists 1990s Ferrari F1 engine sounds.
+- **Not licensed (5 clips, all V12):** I took these from the 1995 sound-effects CD *Formula 1 Sounds – 17,500 RPM* (World Of Sounds / SoundsRight Productions; the back cover says "All rights reserved"), digitised on the Internet Archive without a license. I identified them from the CD's English back cover, which lists track 1 as "F1 V12" and tracks 1–3 as "F1 sounds of '94"; in 1994 Ferrari was the only team using a V12, so track 1 is a Ferrari 412 T1. (The Dutch text on the Internet Archive page is only the uploader's description of the CD.) I use them without permission in a non-commercial educational project, credit them, and will remove them on request.
+- **Paid alternative (I didn't buy it):** Sound Ideas, *Formula 1 and Vintage Race Cars Sound Effects* (royalty-free license, about US$75), which lists 1990s Ferrari F1 engine sounds.
 
 ## Searched but not used
 
-- The same CD's track 3 ("F1 V10", 1994): the CD doesn't say which team, so it was dropped.
+- The same CD's track 3 ("F1 V10", 1994): the CD doesn't say which team, so I dropped it.
 - *F1 Practice Montreal, 9 June 1995* (Internet Archive, CC BY-NC-ND 4.0): includes Ferrari V12s, but the cars are hidden behind fences and crowds, so the V12 can't be identified.
 - *Alonsos car tested in garage.ogv* (Commons, CC BY 3.0, 2009 Renault R29 V8): overloaded (distorted) throughout.
 - Freesound "V12 Formula One Engine" (Sampling+ license, car not named); unlicensed V12 uploads on the Internet Archive (car or source unknown, or TV footage); YouTube (downloading breaks its terms).

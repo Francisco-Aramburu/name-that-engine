@@ -1,7 +1,7 @@
 # Name That Engine
 
-A browser game that **teaches you to recognise Formula 1 engines by ear, then quizzes you.**
-Learn mode first (what to listen for, compare engines back to back), then Easy / Medium / Hard quizzes with an info card after every answer.
+I built this browser game to **teach myself, and anyone else, to recognise Formula 1 engines by ear**. It's made first for people who know nothing about F1 engines, and second for fans who want to test their ear.
+You start in Learn (what to listen for, engines compared back to back), then play Easy / Medium / Hard quizzes with an info card after every answer.
 
 **Play:** https://francisco-aramburu.github.io/name-that-engine/
 
@@ -26,6 +26,11 @@ The five V12 clips are **not licensed**: no freely licensed F1 V12 recording exi
 - **After a wrong answer:** *Hear the difference* plays the engine you picked, then the one you heard.
 - **Learn → Go deeper:** turbo or not, what makes the pitch (and why a V8 can sound higher than a V10), from clutch pedal to paddles, why F1 kept changing engines, and engines that raced outside their era.
 - **Keyboard:** everything works by keyboard (P play, 1–4 answer, N next).
+
+## How I built it
+
+- **My decisions:** the audience (non-fans first), teaching before testing, the three levels and what makes each one harder, the tone and humour of the descriptions, which engines and recordings to keep or cut, and how to handle licensing.
+- **Claude Code** (Anthropic's AI coding assistant) helped me write the code, search for and process the recordings (trimming, loudness, clean-up), and fact-check the content. I checked every fact in the game against sources and played every level myself, changing the game after each round of play.
 
 ## Editing the content
 

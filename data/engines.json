@@ -507,7 +507,7 @@
         "status": "OK"
       },
       "cardNote": {
-        "text": "V12 recordings are rare. The ones we found are older and lower quality, so the V12 can be harder to pick out.",
+        "text": "V12 recordings are rare. The ones I found are older and lower quality, so the V12 can be harder to pick out.",
         "status": "OK"
       },
       "recordings": [
@@ -1850,7 +1850,7 @@
       ],
       "years": "2014–2025",
       "inOneLine": {
-        "text": "Is it really an engine?",
+        "text": "Is it really an engine, compared to the others?",
         "status": "OK"
       },
       "photo": {
@@ -1875,7 +1875,7 @@
     }
   ],
   "credits": {
-    "intro": "Every sound in this game is a real recording. Most are shared under open licenses; the five V12 clips are not licensed (explained below).",
+    "intro": "Every sound in this game is a real recording I found and checked. Most are shared under open licenses; the five V12 clips are not licensed (explained below).",
     "whyTitle": {
       "text": "Why licenses matter",
       "status": "OK"
@@ -1890,12 +1890,12 @@
         "status": "OK"
       },
       {
-        "text": "This game uses licensed recordings wherever they exist. No licensed recording of a 1989–1995 F1 V12 could be found, so the V12 clips come from a 1995 sound-effects CD marked “all rights reserved”. They were identified from the CD's English back cover (“F1 V12 … F1 sounds of '94”) and the fact that in 1994 Ferrari was the only team with a V12. They are used for education, credited, and removable on request. The legitimate alternative is a paid license: Sound Ideas sells a “Formula 1 and Vintage Race Cars” library that includes 1990s Ferrari F1 engines (about US$75). This project did not buy it.",
+        "text": "I used licensed recordings wherever they exist. I couldn't find a licensed recording of a 1989–1995 F1 V12, so the V12 clips come from a 1995 sound-effects CD marked “all rights reserved”. I identified them from the CD's English back cover (“F1 V12 … F1 sounds of '94”) and the fact that in 1994 Ferrari was the only team with a V12. I use them for education, credit them, and will remove them on request. The legitimate alternative is a paid license: Sound Ideas sells a “Formula 1 and Vintage Race Cars” library that includes 1990s Ferrari F1 engines (about US$75). I didn't buy it.",
         "status": "OK"
       }
     ],
-    "changes": "Changes to the clips: trimmed, loudness-normalised (EBU R128, -16 LUFS) and re-encoded to MP3; the V12 clips also got a gentle clean-up filter (rumble cut, a little more treble) to make them clearer. Clips adapted from CC BY-SA recordings are shared under that same license; CC0 recordings are public domain. Engine photos were cropped and resized.",
+    "changes": "Changes I made to the clips: trimmed, loudness-normalised (EBU R128, -16 LUFS) and re-encoded to MP3; the V12 clips also got a gentle clean-up filter (rumble cut, a little more treble) to make them clearer. Clips adapted from CC BY-SA recordings are shared under that same license; CC0 recordings are public domain. I cropped and resized the engine photos.",
     "graphics": "The hero car and icons are original (CSS and inline SVG). Engine photos come from Wikimedia Commons under the licenses listed above. Formula 1 and F1 are trademarks of Formula One Licensing B.V.",
-    "code": "Game code: MIT License."
+    "code": "I built this game with Claude Code (Anthropic's AI coding assistant), which helped me write the code, find and process the recordings, and fact-check the content. Game code: MIT License."
   }
 }
