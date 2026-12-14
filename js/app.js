@@ -27,7 +27,6 @@
     data: null,
     engines: [],      // all engines from JSON, in display order
     playable: [],     // engines with at least one recording
-    textMode: store.get('textMode2', false), // new key: Text mode starts off for everyone
     round: null
   };
 
@@ -50,13 +49,6 @@
     const st = (rec.credit && rec.credit.status) || 'open';
     const label = (S.data.meta.licenseLabels || {})[st] || st;
     return h('span', { class: 'lic lic-' + st, title: factText((S.data.meta.licenseHelp || {})[st]) }, label);
-  }
-  function credit(rec) {
-    const c = rec.credit;
-    return h('span', { class: 'credit-line' },
-      licenseTag(rec), ' Recording: ', h('a', { href: c.sourceUrl, target: '_blank', rel: 'noopener' }, c.title), ' by ',
-      c.authorUrl ? h('a', { href: c.authorUrl, target: '_blank', rel: 'noopener' }, c.author) : c.author, ', ',
-      c.licenseUrl ? h('a', { href: c.licenseUrl, target: '_blank', rel: 'noopener' }, c.license) : c.license);
   }
 
   // ---------- routing ----------
@@ -86,14 +78,6 @@
     else { updateHome(); show('home'); }
   }
 
-  // ---------- text mode ----------
-  function applyTextMode() {
-    const btn = $('#text-mode-toggle');
-    btn.setAttribute('aria-pressed', String(S.textMode));
-    document.body.classList.toggle('text-mode', S.textMode);
-    if (!$('#screen-quiz').hidden && S.round) renderDesc();
-  }
-
   // ---------- home ----------
   function updateHome() {
     const visited = store.get('visitedLearn', false);
@@ -121,54 +105,49 @@
     wrap.textContent = '';
     S.playable.forEach((eng, i) => {
       const rec = learnRec(eng);
-      const others = eng.recordings.length - 1;
       const lf = eng.listenFor || {};
+      const ph = eng.photo;
       const card = h('article', { class: 'card engine-card', 'aria-labelledby': `card-${eng.id}` },
+        ph ? h('figure', { class: 'engine-photo' },
+          h('img', { src: ph.file, alt: factText(ph.alt), loading: 'lazy', width: '640', height: '480' }),
+          h('figcaption', null, factText(ph.caption))) : null,
         h('div', { class: 'card-top' },
           h('div', { class: 'card-badge', 'aria-hidden': 'true' }, eng.shortName),
-          h('h2', { id: `card-${eng.id}`, class: 'card-title' }, eng.name)),
-        fact(eng.eraText, 'p', 'card-era'),
+          h('div', null, h('h2', { id: `card-${eng.id}`, class: 'card-title' }, eng.name), h('p', { class: 'card-years' }, eng.years || ''))),
         fact(eng.oneLiner, 'p', 'card-oneliner'),
         h('div', { class: 'card-play' },
           h('button', { type: 'button', class: 'btn btn-play-sm', 'data-rec': rec.id, 'aria-label': `Play ${eng.name}` }, '▶ Play'),
           h('div', { class: 'meter', 'aria-hidden': 'true' }, h('div', { class: 'meter-fill', 'data-meter': rec.id }))),
-        h('p', { class: 'fineprint heard-line' }, 'You hear: ', factText(rec.heard)),
+        h('p', { class: 'fineprint heard-line' }, 'You hear: ', `${rec.car} (${rec.year})`),
+        eng.inOneLine ? h('p', { class: 'one-line' }, h('span', { class: 'one-line-label' }, 'In one line: '), h('q', null, factText(eng.inOneLine))) : null,
         h('h3', { class: 'listen-title' }, 'What to listen for'),
         h('dl', { class: 'listen-list' },
           ['pitch', 'smoothness', 'revRange', 'turbo'].filter((k) => lf[k]).flatMap((k) => [h('dt', null, labels[k] || k), h('dd', null, fact(lf[k]))])),
-        h('details', { class: 'desc-details', open: S.textMode || null },
-          h('summary', null, 'Describe this sound in words'),
-          fact(rec.description, 'p')),
-        eng.cardNote ? fact(eng.cardNote, 'p', 'card-note') : null,
-        h('p', { class: 'fineprint' }, credit(rec)),
-        others > 0 ? h('p', { class: 'fineprint other-cars' }, `The quiz has ${others} more ${eng.shortName} recording${others > 1 ? 's' : ''} you haven't heard here.`) : null
+        eng.cardNote ? fact(eng.cardNote, 'p', 'card-note') : null
       );
       card.style.setProperty('--i', i);
       wrap.append(card);
     });
 
-    const tb = $('#learn-turbo');
-    tb.textContent = '';
-    if (L.turbo) {
-      tb.append(h('h2', null, factText(L.turbo.title)), fact(L.turbo.intro, 'p', 'lede'),
-        h('div', { class: 'turbo-grid' }, (L.turbo.columns || []).map((c) =>
-          h('div', { class: 'turbo-col' }, h('h3', null, c.heading), h('ul', null, (c.points || []).map((pt) => h('li', null, fact(pt))))))));
-    }
-    const tl = $('#learn-timeline');
-    tl.textContent = '';
-    if (L.timeline) {
-      tl.append(h('h2', null, factText(L.timeline.title)), fact(L.timeline.intro, 'p', 'lede'),
-        h('ol', { class: 'timeline' }, (L.timeline.steps || []).map((st) =>
-          h('li', { class: 'tl-step' + (st.inGame ? ' in-game' : '') },
-            h('span', { class: 'tl-year' }, st.year),
-            h('div', null, h('p', { class: 'tl-change' }, factText(st.change)), fact(st.why, 'p', 'tl-why'))))));
-    }
-    const mm = $('#learn-mismatch');
-    mm.textContent = '';
-    if (L.mismatch) {
-      mm.append(h('h2', null, factText(L.mismatch.title)), fact(L.mismatch.intro, 'p', 'lede'),
-        h('ul', { class: 'mismatch-list' }, (L.mismatch.points || []).map((pt) => h('li', null, fact(pt)))));
-    }
+    // Go deeper: optional topics, all collapsed so the page stays calm
+    const deep = $('#learn-deeper');
+    deep.textContent = '';
+    (L.deeper || []).forEach((sec) => {
+      const body = [];
+      if (sec.intro) body.push(fact(sec.intro, 'p', 'lede'));
+      if (sec.columns) body.push(h('div', { class: 'turbo-grid' }, sec.columns.map((c) =>
+        h('div', { class: 'turbo-col' }, h('h3', null, c.heading), h('ul', null, (c.points || []).map((pt) => h('li', null, fact(pt))))))));
+      if (sec.steps) body.push(h('ol', { class: 'timeline' }, sec.steps.map((st) =>
+        h('li', { class: 'tl-step' + (st.inGame ? ' in-game' : '') },
+          h('span', { class: 'tl-year' }, st.year),
+          h('div', null, h('p', { class: 'tl-change' }, factText(st.change)), fact(st.why, 'p', 'tl-why'))))));
+      if (sec.table) body.push(h('div', { class: 'scroll' }, h('table', { class: 'pitch-table' },
+        h('thead', null, h('tr', null, sec.table.head.map((c) => h('th', { scope: 'col' }, c)))),
+        h('tbody', null, sec.table.rows.map((r) => h('tr', null, r.map((c) => h('td', null, c))))))));
+      if (sec.points) body.push(h('ul', { class: 'mismatch-list' }, sec.points.map((pt) => h('li', null, fact(pt)))));
+      if (sec.outro) body.push(fact(sec.outro, 'p', 'fineprint'));
+      deep.append(h('details', { class: 'panel deeper-item', id: 'deeper-' + sec.id }, h('summary', null, factText(sec.title)), ...body));
+    });
 
     const a = $('#cmp-a'), b = $('#cmp-b');
     [a, b].forEach((sel) => { sel.textContent = ''; S.playable.forEach((e) => sel.append(h('option', { value: e.id }, e.name))); });
@@ -249,7 +228,7 @@
       qs = shuffle(qs);
       if (!qs.some((q, i) => i > 1 && q.engineId === qs[i - 1].engineId && q.engineId === qs[i - 2].engineId)) break;
     }
-    S.round = { diffKey, diff, questions: qs, idx: 0, score: 0, max: qs.length, answers: [], stage: 'engine', pending: null, finished: false, playsLeft: null, factsUsed: {} };
+    S.round = { diffKey, diff, questions: qs, idx: 0, score: 0, max: qs.length * (diff.pickEra ? 2 : 1), answers: [], stage: 'engine', pending: null, finished: false, playsLeft: null, factsUsed: {} };
     audio.unlock();
     preloadAll();
   }
@@ -301,18 +280,9 @@
     $('#feedback').hidden = true;
     $('#feedback').textContent = '';
     renderEngineChoices();
-    renderDesc();
     updatePlayButton();
     const nEra = R.diff.pickEra ? S.data.eras.length : 0;
     $('#keys-hint').textContent = `Keys: P = play · 1–${Math.max(S.playable.length, nEra)} = answer · N = next`;
-  }
-
-  function renderDesc() {
-    const box = $('#quiz-desc');
-    const q = S.round && S.round.questions[S.round.idx];
-    box.hidden = !S.textMode || !q;
-    box.textContent = '';
-    if (S.textMode && q) box.append(h('strong', null, 'Text mode, what it sounds like: '), fact(q.rec.description));
   }
 
   function renderEngineChoices() {
@@ -369,9 +339,11 @@
     const eng = engineById(q.engineId);
     const engineOk = R.pending.engineId === q.engineId;
     const eraOk = R.diff.pickEra ? R.pending.eraId === q.rec.eraId : null;
-    // One point per question. On Hard the point needs both the engine and its era.
-    const point = engineOk && (eraOk === null || eraOk);
-    R.score += point ? 1 : 0;
+    // One point for the engine; on Hard, one more point for the era (partial credit, out of 20).
+    const pts = (engineOk ? 1 : 0) + (eraOk ? 1 : 0);
+    const full = R.diff.pickEra ? 2 : 1;
+    const point = pts === full;
+    R.score += pts;
     R.answers.push({ engineId: q.engineId, chosen: R.pending.engineId, engineOk, eraOk, eraChosen: R.pending.eraId });
     R.stage = 'feedback';
     $('#quiz-score').textContent = R.score;
@@ -380,7 +352,7 @@
 
     const grid = $('#answer-buttons');
     grid.textContent = '';
-    $('#answers-q').textContent = point ? 'Correct!' : 'Not quite.';
+    $('#answers-q').textContent = point ? 'Correct!' : (pts > 0 ? 'Half right.' : 'Not quite.');
     S.playable.forEach((e) => {
       const cls = e.id === q.engineId ? ' is-correct' : (e.id === R.pending.engineId ? ' is-wrong' : '');
       grid.append(h('button', { type: 'button', class: 'btn btn-answer' + cls, disabled: true }, h('span', null, e.name), cls === ' is-correct' ? h('span', { class: 'mark' }, ' ✓') : (cls ? h('span', { class: 'mark' }, ' ✗') : null)));
@@ -388,7 +360,7 @@
 
     const fb = $('#feedback');
     fb.textContent = '';
-    fb.className = 'feedback ' + (point ? 'ok' : 'bad');
+    fb.className = 'feedback ' + (point ? 'ok' : (pts > 0 ? 'partial' : 'bad'));
     const era = eraById(q.rec.eraId);
     const verdict = engineOk
       ? `Yes, that was a ${eng.name}.`
@@ -399,15 +371,16 @@
     const funFact = nextFrom(eng, 'facts');
     const fanFact = nextFrom(eng, 'fans');
     fb.append(
-      h('p', { class: 'fb-verdict' }, h('span', { class: 'fb-icon', 'aria-hidden': 'true' }, point ? '✓' : '✗'),
-        h('span', null, verdict + eraVerdict + ' ', h('span', { class: 'fb-points' }, point ? '+1 point' : '0 points'))),
+      h('p', { class: 'fb-verdict' }, h('span', { class: 'fb-icon', 'aria-hidden': 'true' }, point ? '✓' : (pts > 0 ? '½' : '✗')),
+        h('span', null, verdict + eraVerdict + ' ', h('span', { class: 'fb-points' }, pts === 0 ? '0 points' : (pts === 1 ? '+1 point' : `+${pts} points`)))),
       h('article', { class: 'info-card' },
         h('section', { class: 'heard' },
           h('h3', null, 'What you just heard'),
           fact(q.rec.heard, 'p', 'heard-text'),
           q.rec.about ? fact(q.rec.about, 'p', 'about-car') : null,
           q.rec.offEra ? h('p', { class: 'offera-note' }, h('strong', null, 'Off-era engine: '), factText(q.rec.offEraNote)) : null,
-          h('p', { class: 'fineprint' }, credit(q.rec))),
+          !engineOk ? h('button', { type: 'button', class: 'btn btn-ghost btn-diff-play', id: 'hear-diff', onclick: () => hearDifference(engineById(R.pending.engineId), q) },
+            `▶ Hear the difference: ${engineById(R.pending.engineId).shortName} (your pick), then this ${eng.shortName}`) : null),
         h('header', { class: 'info-head' },
           h('div', { class: 'card-badge', 'aria-hidden': 'true' }, eng.shortName),
           h('h2', null, `About the ${eng.name}`)),
@@ -428,6 +401,29 @@
     announce(verdict + eraVerdict);
     $('#next-btn').focus({ preventScroll: false });
     fb.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  }
+
+  // Contrastive listening after a mistake: the engine you picked (its Learn clip), then the clip you just heard.
+  let diffToken = 0;
+  async function hearDifference(picked, q) {
+    const btn = $('#hear-diff');
+    if (btn.dataset.playing === '1') { diffToken++; audio.stop(); return; } // the button is a Stop while its own comparison plays
+    audio.stop();                                                          // anything else playing is replaced
+    try { audio.unlock(); } catch (e) { showError(e); return; }
+    const token = ++diffToken;
+    const label = btn.textContent;
+    btn.dataset.playing = '1';
+    try {
+      activeMeter = 'quiz';
+      const a = learnRec(picked);
+      btn.textContent = `■ Now: ${picked.shortName} (your pick)`;
+      if (await audio.play(a.file, { offset: a.highlight || 0, duration: 3.5, gain: a.gain }) === 'stopped' || token !== diffToken) return;
+      await new Promise((r) => setTimeout(r, 350));
+      if (token !== diffToken) return;
+      btn.textContent = `■ Now: ${engineById(q.engineId).shortName} (the answer)`;
+      await audio.play(q.rec.file, { offset: q.rec.highlight || 0, duration: 3.5, gain: q.rec.gain });
+    } catch (err) { showError(err); }
+    finally { if (token === diffToken || btn.dataset.playing === '1') { activeMeter = null; btn.dataset.playing = '0'; btn.textContent = label; } }
   }
 
   function next() {
@@ -481,7 +477,7 @@
     if (R.diff.pickEra) {
       const eraRight = R.answers.filter((a) => a.eraOk).length;
       const engRight = R.answers.filter((a) => a.engineOk).length;
-      eraNote.textContent = `Engines named: ${engRight}/${R.answers.length}. Eras named: ${eraRight}/${R.answers.length}. On Hard a point needs both.`;
+      eraNote.textContent = `Engines: ${engRight}/${R.answers.length} points. Eras: ${eraRight}/${R.answers.length} points.`;
     } else eraNote.textContent = '';
     $('#end-again').setAttribute('href', '#quiz-' + R.diffKey);
   }
@@ -507,6 +503,16 @@
         h('td', { 'data-l': 'Source' }, h('a', { href: c.sourceUrl, target: '_blank', rel: 'noopener' }, c.title), h('br'), h('small', null, 'by ', c.authorUrl ? h('a', { href: c.authorUrl, target: '_blank', rel: 'noopener' }, c.author) : c.author)),
         h('td', { 'data-l': 'License' }, c.licenseUrl ? h('a', { href: c.licenseUrl, target: '_blank', rel: 'noopener' }, c.license) : c.license, h('br'), licenseTag(rec))));
     }));
+    const prow = $('#photo-rows');
+    prow.textContent = '';
+    S.engines.forEach((eng) => {
+      const ph = eng.photo; if (!ph) return; const c = ph.credit;
+      prow.append(h('tr', null,
+        h('td', { 'data-l': 'Engine' }, eng.shortName),
+        h('td', { 'data-l': 'Photo' }, factText(ph.caption)),
+        h('td', { 'data-l': 'Source' }, h('a', { href: c.sourceUrl, target: '_blank', rel: 'noopener' }, c.title), h('br'), h('small', null, 'by ', c.authorUrl ? h('a', { href: c.authorUrl, target: '_blank', rel: 'noopener' }, c.author) : c.author)),
+        h('td', { 'data-l': 'License' }, c.licenseUrl ? h('a', { href: c.licenseUrl, target: '_blank', rel: 'noopener' }, c.license) : c.license)));
+    });
     const labels = S.data.meta.licenseLabels || {};
     $('#credit-summary').textContent = Object.entries(counts).map(([k, v]) => `${v} ${labels[k] || k}`).join(' · ');
   }
@@ -563,12 +569,6 @@
   // ---------- events ----------
   function wireEvents() {
     window.addEventListener('hashchange', route);
-
-    $('#text-mode-toggle').addEventListener('click', () => {
-      S.textMode = !S.textMode; store.set('textMode2', S.textMode); applyTextMode();
-      document.querySelectorAll('.desc-details').forEach((d) => { d.open = S.textMode; });
-      announce(S.textMode ? 'Text mode on, for players who cannot hear the audio: a written description of each sound is shown.' : 'Text mode off.');
-    });
 
     $('#quiz-play').addEventListener('click', () => replay());
 
@@ -639,7 +639,6 @@
     document.title = S.data.meta.title;
     buildTachTicks();
     wireEvents();
-    applyTextMode();
     route();
   }
 

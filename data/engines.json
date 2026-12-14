@@ -5,11 +5,11 @@
     "tagline": "Learn to hear the difference between F1 engines, then prove it.",
     "howToPlay": [
       "Start in Learn: play each engine and read what to listen for. No F1 knowledge needed.",
-      "Then pick a level. Each round is ten different recordings; name the engine for one point each.",
-      "Easy: full clips, unlimited replays. Medium: 5 seconds, 3 plays. Hard: 3 seconds, 2 plays, and you also name the era."
+      "Pick a level. Each round is ten different recordings: name the engine.",
+      "Easy and Medium are out of 10. Hard is out of 20: one point for the engine, one for the era."
     ],
     "homeNote": {
-      "text": "Four engines to learn: V12, V10, V8 and V6 turbo hybrid, with 34 real recordings.",
+      "text": "Four engines to learn: V12, V10, V8 and V6 turbo hybrid, with 32 real recordings.",
       "status": "OK"
     },
     "showVerifyBadges": false,
@@ -68,7 +68,7 @@
     },
     "hard": {
       "label": "Hard",
-      "blurb": "3-second clips, 2 plays. Name the engine and the rule era; some engines raced outside their usual era.",
+      "blurb": "3-second clips, 2 plays. One point for the engine, one for the rule era: out of 20.",
       "clipSeconds": 3,
       "maxPlays": 2,
       "pool": "all",
@@ -103,6 +103,11 @@
   ],
   "ranks": [
     {
+      "minPercent": 100,
+      "title": "F1 Engineer",
+      "line": "A perfect score. The pit wall wants your number."
+    },
+    {
       "minPercent": 90,
       "title": "Engine Whisperer",
       "line": "You can name an F1 engine by ear. Seriously impressive."
@@ -131,7 +136,7 @@
   "learn": {
     "glossary": {
       "title": {
-        "text": "New to engines? Six words, explained",
+        "text": "New to engines? A few words, explained",
         "status": "OK"
       },
       "items": [
@@ -143,23 +148,30 @@
           }
         },
         {
-          "term": "V10, V8, V6",
+          "term": "V12, V10, V8, V6",
           "plain": {
-            "text": "The number of cylinders (10, 8 or 6), set in two rows that form a V shape.",
+            "text": "The number of cylinders (12, 10, 8 or 6), set in two rows that form a V shape. You can see the two rows in the engine photos.",
             "status": "OK"
           }
         },
         {
-          "term": "rpm",
+          "term": "RPM",
           "plain": {
-            "text": "Revolutions per minute: how fast the engine spins. The faster it spins, the higher the sound.",
+            "text": "Revolutions per minute: how many times the engine turns each minute. The faster it turns, the higher the sound.",
+            "status": "OK"
+          }
+        },
+        {
+          "term": "Gear change",
+          "plain": {
+            "text": "Like the gears on a bike: each change up drops the engine's speed so the car can keep accelerating. You hear the note fall, then climb again.",
             "status": "OK"
           }
         },
         {
           "term": "No turbo",
           "plain": {
-            "text": "The engine simply breathes in air (engineers say “naturally aspirated”). The V10 and V8 in this game work this way.",
+            "text": "The engine simply breathes in air (engineers say “naturally aspirated”). The V12, V10 and V8 in this game work this way.",
             "status": "OK"
           }
         },
@@ -179,164 +191,245 @@
         }
       ]
     },
-    "turbo": {
-      "title": {
-        "text": "Turbo or not? How to tell by ear",
-        "status": "OK"
+    "deeper": [
+      {
+        "id": "turbo",
+        "title": {
+          "text": "Turbo or not? How to tell by ear",
+          "status": "OK"
+        },
+        "intro": {
+          "text": "The V12, V10 and V8 in this game have no turbo; the V6 hybrid does. That one difference changes the sound more than anything else.",
+          "status": "OK"
+        },
+        "columns": [
+          {
+            "heading": "No turbo: V12, V10 and V8",
+            "points": [
+              {
+                "text": "The exhaust shoots straight out of the pipes, so the sound is loud, sharp and piercing.",
+                "status": "OK"
+              },
+              {
+                "text": "They spin very fast, so the note is high: a wail or a scream.",
+                "status": "OK"
+              },
+              {
+                "text": "Clue: if it makes you want to cover your ears, it's probably one of these.",
+                "status": "OK"
+              }
+            ]
+          },
+          {
+            "heading": "Turbo hybrid: V6",
+            "points": [
+              {
+                "text": "The turbo sits in the exhaust and soaks up part of the sound, so the note is duller and more muffled.",
+                "status": "OK"
+              },
+              {
+                "text": "They are limited to 15,000 RPM and the fuel rules keep them lower most of the time, so the pitch is clearly lower: a growl.",
+                "status": "OK"
+              },
+              {
+                "text": "Clue: listen for a whoosh or whistle from the turbo as the car speeds up.",
+                "status": "OK"
+              }
+            ]
+          }
+        ]
       },
-      "intro": {
-        "text": "The V10 and V8 in this game have no turbo; the V6 hybrid does. That one difference changes the sound more than anything else.",
-        "status": "OK"
-      },
-      "columns": [
-        {
-          "heading": "No turbo: V10 and V8",
-          "points": [
-            {
-              "text": "The exhaust shoots straight out of the pipes, so the sound is loud, sharp and piercing.",
-              "status": "OK"
-            },
-            {
-              "text": "They spin extremely fast, around 18,000 to 19,000 rpm, so the note is high: a scream.",
-              "status": "OK"
-            },
-            {
-              "text": "Clue: if it makes you want to cover your ears, it's probably one of these.",
-              "status": "OK"
-            }
+      {
+        "id": "pitch",
+        "title": {
+          "text": "What makes the pitch? (and why a V8 can sound higher than a V10)",
+          "status": "OK"
+        },
+        "intro": {
+          "text": "The pitch you hear is mostly how many little explosions the engine makes each second. Each cylinder fires once every two turns, so: explosions per second = RPM × cylinders ÷ 120.",
+          "status": "OK"
+        },
+        "table": {
+          "head": [
+            "Worked example",
+            "Explosions per second"
+          ],
+          "rows": [
+            [
+              "V10 at 19,000 RPM",
+              "≈ 1,580"
+            ],
+            [
+              "V12 at 14,000 RPM",
+              "1,400"
+            ],
+            [
+              "V8 at 19,000 RPM",
+              "≈ 1,270"
+            ],
+            [
+              "V8 at 18,000 RPM",
+              "1,200"
+            ],
+            [
+              "V10 at 14,000 RPM",
+              "≈ 1,170"
+            ],
+            [
+              "V6 at 11,000 RPM",
+              "550"
+            ]
           ]
         },
-        {
-          "heading": "Turbo hybrid: V6",
-          "points": [
-            {
-              "text": "The turbo sits in the exhaust and soaks up part of the sound, so the note is duller and more muffled.",
+        "outro": {
+          "text": "So a V8 near its limit can sound as high as a V10 that isn't, especially at a demo launch. The recording matters too: a car coming towards you sounds higher, and lower once it has passed (the Doppler effect). That's why texture (silky, raw, buzzy, muffled) is often a better clue than pitch alone. These are worked examples, not measurements of the clips.",
+          "status": "OK"
+        }
+      },
+      {
+        "id": "gears",
+        "title": {
+          "text": "From clutch pedal to paddles",
+          "status": "OK"
+        },
+        "points": [
+          {
+            "text": "For decades F1 drivers changed gear like in an old road car: a clutch pedal and a gear stick.",
+            "status": "OK"
+          },
+          {
+            "text": "In 1989 Ferrari's 640 brought paddles behind the steering wheel instead: no gear stick. It won its very first race, in Brazil.",
+            "status": "OK"
+          },
+          {
+            "text": "By the mid-1990s every car on the grid used paddle-style gearboxes.",
+            "status": "OK"
+          },
+          {
+            "text": "Michael Schumacher's first win, at Spa in 1992 in a Benetton B192 (heard in this game), was the last Grand Prix won with a manual gear stick.",
+            "status": "OK"
+          },
+          {
+            "text": "Listen for the gear changes in the V12 clips: the note drops at each change, then climbs again.",
+            "status": "OK"
+          }
+        ]
+      },
+      {
+        "title": {
+          "text": "Why F1 kept changing engines",
+          "status": "OK"
+        },
+        "intro": {
+          "text": "Every few years the people who write F1's rules changed which engines were allowed, usually to make the cars slower, cheaper or cleaner. Each change also changed the sound. The red-edged steps are the ones you can hear in this game.",
+          "status": "OK"
+        },
+        "steps": [
+          {
+            "year": "1989",
+            "inGame": true,
+            "change": {
+              "text": "Turbos are banned.",
               "status": "OK"
             },
-            {
-              "text": "They are limited to 15,000 rpm and the fuel rules keep them lower most of the time, so the pitch is clearly lower: a growl.",
-              "status": "OK"
-            },
-            {
-              "text": "Clue: listen for a whoosh or whistle from the turbo as the car speeds up.",
+            "why": {
+              "text": "Turbo engines had become extremely powerful. Engines now had to breathe naturally, up to 3.5 litres, and teams chose V8s, V10s or V12s.",
               "status": "OK"
             }
-          ]
-        }
-      ]
-    },
-    "timeline": {
-      "title": {
-        "text": "Why F1 kept changing engines",
-        "status": "OK"
+          },
+          {
+            "year": "1995",
+            "inGame": true,
+            "change": {
+              "text": "Engines are cut to 3.0 litres.",
+              "status": "OK"
+            },
+            "why": {
+              "text": "To rein in rising power, partly in response to the fatal crashes of 1994. That year the Ferrari 412 T2 became the last V12 to race in F1.",
+              "status": "OK"
+            }
+          },
+          {
+            "year": "2000",
+            "inGame": true,
+            "change": {
+              "text": "The V10 becomes the only engine allowed.",
+              "status": "OK"
+            },
+            "why": {
+              "text": "Most teams had already settled on ten cylinders. The rule made it official and helped rein in an expensive engine race.",
+              "status": "OK"
+            }
+          },
+          {
+            "year": "2006",
+            "inGame": true,
+            "change": {
+              "text": "Smaller 2.4-litre V8s replace the V10s.",
+              "status": "OK"
+            },
+            "why": {
+              "text": "Making engines a fifth smaller cut power and slowed the cars down. From 2007 the designs were frozen and engine speed capped, to save money.",
+              "status": "OK"
+            }
+          },
+          {
+            "year": "2014",
+            "inGame": true,
+            "change": {
+              "text": "1.6-litre V6 turbo hybrids arrive.",
+              "status": "OK"
+            },
+            "why": {
+              "text": "Each car may now use only 100 kg of fuel in a race, about a third less than before, so efficiency wins. Energy from braking and from the exhaust is stored and reused. The aim: cleaner technology that matters for road cars too.",
+              "status": "OK"
+            }
+          },
+          {
+            "year": "2026",
+            "inGame": false,
+            "change": {
+              "text": "The next step (not in this game).",
+              "status": "OK"
+            },
+            "why": {
+              "text": "Still a V6 turbo, but roughly half the power now comes from electricity, and the fuel must be 100% sustainable.",
+              "status": "OK"
+            }
+          }
+        ],
+        "id": "timeline"
       },
-      "intro": {
-        "text": "Every few years the people who write F1's rules changed which engines were allowed, usually to make the cars slower, cheaper or cleaner. Each change also changed the sound. The red-edged steps are the ones you can hear in this game.",
-        "status": "OK"
-      },
-      "steps": [
-        {
-          "year": "1989",
-          "inGame": true,
-          "change": {
-            "text": "Turbos are banned.",
-            "status": "OK"
-          },
-          "why": {
-            "text": "Turbo engines had become extremely powerful. Engines now had to breathe naturally, up to 3.5 litres, and teams chose V8s, V10s or V12s.",
-            "status": "OK"
-          }
-        },
-        {
-          "year": "1995",
-          "inGame": true,
-          "change": {
-            "text": "Engines are cut to 3.0 litres.",
-            "status": "OK"
-          },
-          "why": {
-            "text": "To rein in rising power, partly in response to the fatal crashes of 1994. That year the Ferrari 412 T2 became the last V12 to race in F1.",
-            "status": "OK"
-          }
-        },
-        {
-          "year": "2000",
-          "inGame": true,
-          "change": {
-            "text": "The V10 becomes the only engine allowed.",
-            "status": "OK"
-          },
-          "why": {
-            "text": "Most teams had already settled on ten cylinders. The rule made it official and helped rein in an expensive engine race.",
-            "status": "OK"
-          }
-        },
-        {
-          "year": "2006",
-          "inGame": true,
-          "change": {
-            "text": "Smaller 2.4-litre V8s replace the V10s.",
-            "status": "OK"
-          },
-          "why": {
-            "text": "Making engines a fifth smaller cut power and slowed the cars down. From 2007 the designs were frozen and the revs capped, to save money.",
-            "status": "OK"
-          }
-        },
-        {
-          "year": "2014",
-          "inGame": true,
-          "change": {
-            "text": "1.6-litre V6 turbo hybrids arrive.",
-            "status": "OK"
-          },
-          "why": {
-            "text": "Each car may now use only 100 kg of fuel in a race, about a third less than before, so efficiency wins. Energy from braking and from the exhaust is stored and reused. The aim: cleaner technology that matters for road cars too.",
-            "status": "OK"
-          }
-        },
-        {
-          "year": "2026",
-          "inGame": false,
-          "change": {
-            "text": "The next step (not in this game).",
-            "status": "OK"
-          },
-          "why": {
-            "text": "Still a V6 turbo, but roughly half the power now comes from electricity, and the fuel must be 100% sustainable.",
-            "status": "OK"
-          }
-        }
-      ]
-    },
-    "mismatch": {
-      "title": {
-        "text": "Engines and eras don't always match",
-        "status": "OK"
-      },
-      "intro": {
-        "text": "The game's eras follow F1's engine rules, but not every car used the main engine of its time. On Hard you name the engine and the era, and these are the tricky ones:",
-        "status": "OK"
-      },
-      "points": [
-        {
-          "text": "1989–1994: no single engine ruled. V8s, V10s and V12s raced side by side; in 1994 Ferrari's V12 faced Ford V8s and Renault V10s.",
+      {
+        "title": {
+          "text": "Engines and eras don't always match",
           "status": "OK"
         },
-        {
-          "text": "1992: Michael Schumacher's first win came in a Benetton with a Ford V8, long before the V8 era.",
+        "intro": {
+          "text": "The game's eras follow F1's engine rules, but not every car used the main engine of its time. On Hard you name the engine and the era, and these are the tricky ones:",
           "status": "OK"
         },
-        {
-          "text": "1995: Ferrari's V12 raced one last season, in the 3.0-litre era.",
-          "status": "OK"
-        },
-        {
-          "text": "2006: Toro Rosso was allowed a rev-limited V10 while everyone else switched to V8s.",
-          "status": "OK"
-        }
-      ]
-    }
+        "points": [
+          {
+            "text": "1989–1994: no single engine ruled. V8s, V10s and V12s raced side by side; in 1994 Ferrari's V12 faced Ford V8s and Renault V10s.",
+            "status": "OK"
+          },
+          {
+            "text": "1992: Michael Schumacher's first win came in a Benetton with a Ford V8, long before the V8 era.",
+            "status": "OK"
+          },
+          {
+            "text": "1995: Ferrari's V12 raced one last season, in the 3.0-litre era.",
+            "status": "OK"
+          },
+          {
+            "text": "2006: Toro Rosso was allowed a speed-limited V10 while everyone else switched to V8s.",
+            "status": "OK"
+          }
+        ],
+        "id": "mismatch"
+      }
+    ]
   },
   "engines": [
     {
@@ -361,11 +454,11 @@
           "status": "OK"
         },
         "revRange": {
-          "text": "High revs, though below the later V10s.",
+          "text": "High engine speed, though below the later V10s.",
           "status": "OK"
         },
         "turbo": {
-          "text": "None. No turbo, nothing muffles it.",
+          "text": "None: nothing muffles it.",
           "status": "OK"
         }
       },
@@ -374,7 +467,7 @@
         "status": "OK"
       },
       "recognise": {
-        "text": "High and silky. If it sounds like one smooth, singing note rather than a raw scream, think V12.",
+        "text": "High and silky, with the note dropping and climbing again at each gear change. If it sounds like one smooth, singing note rather than a raw scream, think V12.",
         "status": "OK"
       },
       "whyChanged": {
@@ -405,7 +498,7 @@
           "status": "OK"
         },
         {
-          "text": "These V12 clips come from a 1995 sound-effects CD, “Formula 1 Sounds – 17,500 RPM”. It is not licensed for reuse (see Credits).",
+          "text": "You can hear the paddle-shift gear changes in these clips: Ferrari introduced paddles to F1 in 1989, with the V12-engined 640.",
           "status": "OK"
         }
       ],
@@ -414,13 +507,13 @@
         "status": "OK"
       },
       "cardNote": {
-        "text": "Not licensed: these V12 clips come from a 1995 sound-effects CD (all rights reserved), used here for education only. A licensed 1990s Ferrari F1 recording is sold by Sound Ideas (“Formula 1 and Vintage Race Cars”, about US$75); this project did not buy it.",
+        "text": "V12 recordings are rare. The ones we found are older and lower quality, so the V12 can be harder to pick out.",
         "status": "OK"
       },
       "recordings": [
         {
-          "id": "v12-cd94-c",
-          "file": "sounds/v12-cd94-c.mp3",
+          "id": "v12-ferrari94-b",
+          "file": "sounds/v12-ferrari94-b.mp3",
           "source": "v12-cd94",
           "role": "learn",
           "eraId": "early90s",
@@ -428,11 +521,11 @@
           "car": "Ferrari 412 T1",
           "year": 1994,
           "heard": {
-            "text": "A 1994 Ferrari 412 T1 V12 (the only V12 in F1 that year) at speed, from the 1995 sound-effects CD “Formula 1 Sounds – 17,500 RPM”.",
+            "text": "A 1994 Ferrari 412 T1 V12 at speed, the only V12 in F1 that year. Listen for the gear changes.",
             "status": "OK"
           },
-          "description": {
-            "text": "A single, very smooth, high and singing engine note that rises and falls as the driver accelerates and changes gear.",
+          "about": {
+            "text": "In 1994 Ferrari was the only team in F1 still using a V12.",
             "status": "OK"
           },
           "credit": {
@@ -446,18 +539,14 @@
           },
           "active": [
             0.0,
-            9.0
+            8.75
           ],
           "highlight": 0.0,
-          "sourceWindow": "174–183 s of the original",
-          "about": {
-            "text": "In 1994 Ferrari was the only team in F1 still using a V12.",
-            "status": "OK"
-          }
+          "sourceWindow": "94–103 s of track 1, with a light clean-up filter"
         },
         {
-          "id": "v12-cd94-a",
-          "file": "sounds/v12-cd94-a.mp3",
+          "id": "v12-ferrari94-a",
+          "file": "sounds/v12-ferrari94-a.mp3",
           "source": "v12-cd94",
           "role": "quiz",
           "eraId": "early90s",
@@ -465,49 +554,12 @@
           "car": "Ferrari 412 T1",
           "year": 1994,
           "heard": {
-            "text": "A 1994 Ferrari 412 T1 V12 on the move, from the same 1995 sound-effects CD.",
+            "text": "A 1994 Ferrari 412 T1 V12 accelerating through the gears.",
             "status": "OK"
           },
-          "description": {
-            "text": "A smooth, singing high note that climbs, drops at each gear change and climbs again.",
-            "status": "OK"
-          },
-          "credit": {
-            "title": "“Formula 1 Sounds – 17,500 RPM” (1995 CD), track 1 “F1 V12”",
-            "author": "SoundsRight Productions / World Of Sounds",
-            "authorUrl": null,
-            "sourceUrl": "https://archive.org/details/formula-1-sounds-17.500-rpm-1995-geluidseffecten",
-            "license": "None (all rights reserved)",
-            "licenseUrl": null,
-            "status": "none"
-          },
-          "active": [
-            0.0,
-            9.0
-          ],
-          "highlight": 0.0,
-          "sourceWindow": "24–33 s of the original",
           "about": {
             "text": "Gerhard Berger won the 1994 German Grand Prix in this model: Ferrari's first win since 1990.",
             "status": "OK"
-          }
-        },
-        {
-          "id": "v12-cd94-b",
-          "file": "sounds/v12-cd94-b.mp3",
-          "source": "v12-cd94",
-          "role": "quiz",
-          "eraId": "early90s",
-          "offEra": false,
-          "car": "Ferrari 412 T1",
-          "year": 1994,
-          "heard": {
-            "text": "Another stretch of the 1994 Ferrari 412 T1 V12 recording from the 1995 sound-effects CD.",
-            "status": "OK"
-          },
-          "description": {
-            "text": "A creamy, high wail with a regular rise-and-fall rhythm as the gears change.",
-            "status": "OK"
           },
           "credit": {
             "title": "“Formula 1 Sounds – 17,500 RPM” (1995 CD), track 1 “F1 V12”",
@@ -523,28 +575,24 @@
             9.0
           ],
           "highlight": 0.0,
-          "sourceWindow": "111–120 s of the original",
+          "sourceWindow": "19–28 s of track 1, with a light clean-up filter"
+        },
+        {
+          "id": "v12-ferrari94-c",
+          "file": "sounds/v12-ferrari94-c.mp3",
+          "source": "v12-cd94",
+          "role": "quiz",
+          "eraId": "early90s",
+          "offEra": false,
+          "car": "Ferrari 412 T1",
+          "year": 1994,
+          "heard": {
+            "text": "A 1994 Ferrari 412 T1 V12 on the move: the note climbs, drops at a gear change, and climbs again.",
+            "status": "OK"
+          },
           "about": {
             "text": "The next year's version, the 412 T2, was the last V12 car to race and win in F1.",
             "status": "OK"
-          }
-        },
-        {
-          "id": "v12-cd94-d",
-          "file": "sounds/v12-cd94-d.mp3",
-          "source": "v12-cd94",
-          "role": "quiz",
-          "eraId": "early90s",
-          "offEra": false,
-          "car": "Ferrari 412 T1",
-          "year": 1994,
-          "heard": {
-            "text": "A later stretch of the 1994 Ferrari 412 T1 V12 recording from the 1995 sound-effects CD.",
-            "status": "OK"
-          },
-          "description": {
-            "text": "A smooth high engine note that swells and fades, softer than the clips at full speed.",
-            "status": "OK"
           },
           "credit": {
             "title": "“Formula 1 Sounds – 17,500 RPM” (1995 CD), track 1 “F1 V12”",
@@ -560,15 +608,44 @@
             9.0
           ],
           "highlight": 0.0,
-          "sourceWindow": "270–279 s of the original",
+          "sourceWindow": "172–181 s of track 1, with a light clean-up filter"
+        },
+        {
+          "id": "v12-ferrari94-d",
+          "file": "sounds/v12-ferrari94-d.mp3",
+          "source": "v12-cd94",
+          "role": "quiz",
+          "eraId": "early90s",
+          "offEra": false,
+          "car": "Ferrari 412 T1",
+          "year": 1994,
+          "heard": {
+            "text": "A 1994 Ferrari 412 T1 V12 at speed.",
+            "status": "OK"
+          },
           "about": {
             "text": "Ferrari switched from the V12 to a V10 for 1996.",
             "status": "OK"
-          }
+          },
+          "credit": {
+            "title": "“Formula 1 Sounds – 17,500 RPM” (1995 CD), track 1 “F1 V12”",
+            "author": "SoundsRight Productions / World Of Sounds",
+            "authorUrl": null,
+            "sourceUrl": "https://archive.org/details/formula-1-sounds-17.500-rpm-1995-geluidseffecten",
+            "license": "None (all rights reserved)",
+            "licenseUrl": null,
+            "status": "none"
+          },
+          "active": [
+            0.0,
+            8.75
+          ],
+          "highlight": 0.0,
+          "sourceWindow": "206–215 s of track 1, with a light clean-up filter"
         },
         {
-          "id": "v12-cd94-rev",
-          "file": "sounds/v12-cd94-rev.mp3",
+          "id": "v12-ferrari94-e",
+          "file": "sounds/v12-ferrari94-e.mp3",
           "source": "v12-cd94",
           "role": "quiz",
           "eraId": "early90s",
@@ -576,11 +653,11 @@
           "car": "Ferrari 412 T1",
           "year": 1994,
           "heard": {
-            "text": "The 1994 Ferrari 412 T1 V12 holding a steady engine note, from the end of the CD's V12 recording.",
+            "text": "A 1994 Ferrari 412 T1 V12, going up and down through the gears.",
             "status": "OK"
           },
-          "description": {
-            "text": "A steady, smooth, humming note that hardly changes pitch.",
+          "about": {
+            "text": "Like every car by then, it changed gear with paddles behind the steering wheel, an idea Ferrari brought to F1 in 1989.",
             "status": "OK"
           },
           "credit": {
@@ -594,16 +671,36 @@
           },
           "active": [
             0.0,
-            9.0
+            8.75
           ],
           "highlight": 0.0,
-          "sourceWindow": "405–414 s of the original",
-          "about": {
-            "text": "In 1994 Ferrari was the only team in F1 still using a V12.",
-            "status": "OK"
-          }
+          "sourceWindow": "337–346 s of track 1, with a light clean-up filter"
         }
-      ]
+      ],
+      "years": "1989–1995",
+      "inOneLine": {
+        "text": "A musical melody.",
+        "status": "OK"
+      },
+      "photo": {
+        "file": "img/engine-v12.jpg",
+        "caption": {
+          "text": "Honda RA121E V12 (1991): two rows of six cylinders.",
+          "status": "OK"
+        },
+        "alt": {
+          "text": "A 1991 Honda V12 Formula 1 engine on a stand, with its exhaust pipes and a row of air intakes on top.",
+          "status": "OK"
+        },
+        "credit": {
+          "title": "Honda RA121E engine Honda Collection Hall.jpg",
+          "author": "Morio",
+          "authorUrl": "https://commons.wikimedia.org/wiki/User:Morio",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_RA121E_engine_Honda_Collection_Hall.jpg",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+        }
+      }
     },
     {
       "id": "v10",
@@ -627,7 +724,7 @@
           "status": "OK"
         },
         "revRange": {
-          "text": "Extremely fast: around 19,000 rpm by 2005.",
+          "text": "Extremely fast: around 19,000 RPM by 2005.",
           "status": "OK"
         },
         "turbo": {
@@ -671,7 +768,7 @@
           "status": "OK"
         },
         {
-          "text": "In 2006 Toro Rosso kept a V10, limited to about 16,700 rpm, while everyone else switched to V8s.",
+          "text": "In 2006 Toro Rosso kept a V10, limited to about 16,700 RPM, while everyone else switched to V8s.",
           "status": "OK"
         },
         {
@@ -695,10 +792,6 @@
           "year": 1996,
           "heard": {
             "text": "A 1996 Williams FW18 with a Renault V10 launching up the hill at the Goodwood Festival of Speed in England (2010). Demo speed, not race speed.",
-            "status": "OK"
-          },
-          "description": {
-            "text": "Engine ticking over at the start line, then a hard launch: the note leaps to a sharp, piercing shriek for a few seconds, then fades as the car drives away.",
             "status": "OK"
           },
           "credit": {
@@ -734,10 +827,6 @@
             "text": "A 2005 Red Bull RB1 with a Cosworth V10, driven by Mark Webber at the Goodwood Festival of Speed in England (2010).",
             "status": "OK"
           },
-          "description": {
-            "text": "Revving at the start line, then a launch: a piercing, very high howl that hangs at the top for several seconds before fading away.",
-            "status": "OK"
-          },
           "credit": {
             "title": "Red Bull-Cosworth RB1 (2005).ogg",
             "author": "Edvvc",
@@ -769,10 +858,6 @@
           "year": 2003,
           "heard": {
             "text": "Michael Schumacher's 2003 Ferrari F2003-GA on the back straight at Suzuka, Japan, during the 2003 Japanese Grand Prix weekend, at full speed.",
-            "status": "OK"
-          },
-          "description": {
-            "text": "One car approaching fast on a long straight: a high, piercing scream that drops in pitch as it rushes past (the Doppler effect), then fades.",
             "status": "OK"
           },
           "credit": {
@@ -808,10 +893,6 @@
             "text": "Kimi Räikkönen's 2003 McLaren MP4-17D on the back straight at Suzuka, Japan, during the 2003 Japanese Grand Prix weekend, at full speed.",
             "status": "OK"
           },
-          "description": {
-            "text": "One car approaching fast on a long straight: a high, piercing scream that drops in pitch as it rushes past (the Doppler effect), then fades.",
-            "status": "OK"
-          },
           "credit": {
             "title": "KimiMcl.aif",
             "author": "Heigh-hoo",
@@ -843,10 +924,6 @@
           "year": 2003,
           "heard": {
             "text": "Takuma Sato's 2003 BAR 005 (Honda) on the back straight at Suzuka, Japan, during the 2003 Japanese Grand Prix weekend, at full speed.",
-            "status": "OK"
-          },
-          "description": {
-            "text": "One car approaching fast on a long straight: a high, piercing scream that drops in pitch as it rushes past (the Doppler effect), then fades.",
             "status": "OK"
           },
           "credit": {
@@ -882,10 +959,6 @@
             "text": "Jos Verstappen's 2003 Minardi PS03 (Cosworth) on the back straight at Suzuka, Japan, during the 2003 Japanese Grand Prix weekend, at full speed.",
             "status": "OK"
           },
-          "description": {
-            "text": "One car approaching fast on a long straight: a high, piercing scream that drops in pitch as it rushes past (the Doppler effect), then fades.",
-            "status": "OK"
-          },
           "credit": {
             "title": "JosVtpMin.aif",
             "author": "Heigh-hoo",
@@ -919,10 +992,6 @@
             "text": "One of several 2003 F1 cars passing the back straight at Suzuka during practice for the 2003 Japanese Grand Prix.",
             "status": "OK"
           },
-          "description": {
-            "text": "A single car flying past: a high, raw scream with a quick drop in pitch as it passes.",
-            "status": "OK"
-          },
           "credit": {
             "title": "backstraight.aif",
             "author": "Heigh-hoo",
@@ -952,10 +1021,6 @@
             "text": "Another 2003 F1 car passing the same spot at Suzuka during practice.",
             "status": "OK"
           },
-          "description": {
-            "text": "A high, edgy shriek that rushes in and drops away as the car passes.",
-            "status": "OK"
-          },
           "credit": {
             "title": "backstraight.aif",
             "author": "Heigh-hoo",
@@ -982,11 +1047,7 @@
           "car": "Toro Rosso STR1",
           "year": 2006,
           "heard": {
-            "text": "A 2006 Toro Rosso STR1 with a rev-limited Cosworth V10, doing a burnout driven by David Coulthard at the Goodwood Festival of Speed in England (2009).",
-            "status": "OK"
-          },
-          "description": {
-            "text": "A short, very loud burst of high, rasping engine noise with tyre squeal, then quiet.",
+            "text": "A 2006 Toro Rosso STR1 with a speed-limited Cosworth V10, doing a burnout driven by David Coulthard at the Goodwood Festival of Speed in England (2009).",
             "status": "OK"
           },
           "credit": {
@@ -1005,97 +1066,47 @@
           "highlight": 3.0,
           "sourceWindow": "15–24 s of the original",
           "offEraNote": {
-            "text": "A V10 in the V8 era: in 2006 Toro Rosso was allowed to keep a V10, limited to about 16,700 rpm, because it had no V8.",
+            "text": "A V10 in the V8 era: in 2006 Toro Rosso was allowed to keep a V10, limited to about 16,700 RPM, because it had no V8.",
             "status": "OK"
           },
           "gain": 0.7
-        },
-        {
-          "id": "v10-cd94-a",
-          "file": "sounds/v10-cd94-a.mp3",
-          "source": "v10-cd94",
-          "role": "quiz",
-          "eraId": "early90s",
-          "offEra": true,
-          "car": "1994 F1 car (V10)",
-          "year": 1994,
-          "heard": {
-            "text": "A 1994 F1 V10 from the 1995 sound-effects CD “Formula 1 Sounds – 17,500 RPM”. The CD doesn't say which team.",
-            "status": "OK"
-          },
-          "description": {
-            "text": "Raw, high engine notes rising and falling as a car revs and passes.",
-            "status": "OK"
-          },
-          "credit": {
-            "title": "“Formula 1 Sounds – 17,500 RPM” (1995 CD), track 3 “F1 V10”",
-            "author": "SoundsRight Productions / World Of Sounds",
-            "authorUrl": null,
-            "sourceUrl": "https://archive.org/details/formula-1-sounds-17.500-rpm-1995-geluidseffecten",
-            "license": "None (all rights reserved)",
-            "licenseUrl": null,
-            "status": "none"
-          },
-          "active": [
-            0.0,
-            9.0
-          ],
-          "highlight": 0.0,
-          "sourceWindow": "3–12 s of the original",
-          "offEraNote": {
-            "text": "A V10 before the V10 era: in 1994 V10s raced alongside Ford V8s and Ferrari's V12.",
-            "status": "OK"
-          }
-        },
-        {
-          "id": "v10-cd94-b",
-          "file": "sounds/v10-cd94-b.mp3",
-          "source": "v10-cd94",
-          "role": "quiz",
-          "eraId": "early90s",
-          "offEra": true,
-          "car": "1994 F1 car (V10)",
-          "year": 1994,
-          "heard": {
-            "text": "Another 1994 F1 V10 moment from the same 1995 sound-effects CD.",
-            "status": "OK"
-          },
-          "description": {
-            "text": "A sharp, high engine note that swells, peaks and fades.",
-            "status": "OK"
-          },
-          "credit": {
-            "title": "“Formula 1 Sounds – 17,500 RPM” (1995 CD), track 3 “F1 V10”",
-            "author": "SoundsRight Productions / World Of Sounds",
-            "authorUrl": null,
-            "sourceUrl": "https://archive.org/details/formula-1-sounds-17.500-rpm-1995-geluidseffecten",
-            "license": "None (all rights reserved)",
-            "licenseUrl": null,
-            "status": "none"
-          },
-          "active": [
-            0.0,
-            8.75
-          ],
-          "highlight": 0.0,
-          "sourceWindow": "186–195 s of the original",
-          "offEraNote": {
-            "text": "A V10 before the V10 era: in 1994 V10s raced alongside Ford V8s and Ferrari's V12.",
-            "status": "OK"
-          }
         }
-      ]
+      ],
+      "years": "1989–2006",
+      "inOneLine": {
+        "text": "My sister screaming.",
+        "status": "OK"
+      },
+      "photo": {
+        "file": "img/engine-v10.jpg",
+        "caption": {
+          "text": "Ferrari Tipo 046 V10 (1996): two rows of five.",
+          "status": "OK"
+        },
+        "alt": {
+          "text": "A 1996 Ferrari V10 Formula 1 engine on display, with chrome exhaust pipes curling underneath.",
+          "status": "OK"
+        },
+        "credit": {
+          "title": "Ferrari V10 - Galleria Ferrari di Maranello.jpg",
+          "author": "Etienne (Li)",
+          "authorUrl": null,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ferrari_V10_-_Galleria_Ferrari_di_Maranello.jpg",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+        }
+      }
     },
     {
       "id": "v8",
       "name": "V8",
       "shortName": "V8",
       "eraText": {
-        "text": "The main F1 engine from 2006 to 2013: 2.4 litres, no turbo, revs capped at 19,000 rpm from 2007 and later 18,000. Earlier, bigger V8s also raced in the early 1990s.",
+        "text": "The main F1 engine from 2006 to 2013: 2.4 litres, no turbo, engine speed capped at 19,000 RPM from 2007 and later 18,000. Earlier, bigger V8s also raced in the early 1990s.",
         "status": "OK"
       },
       "oneLiner": {
-        "text": "Two fewer cylinders than the V10 and capped revs: still a scream, but a little lower and buzzier.",
+        "text": "Two fewer cylinders than the V10 and a capped engine speed: still a scream, but a little lower and buzzier.",
         "status": "OK"
       },
       "listenFor": {
@@ -1108,7 +1119,7 @@
           "status": "OK"
         },
         "revRange": {
-          "text": "Capped by the rules at 18,000 to 19,000 rpm, so the note stops rising sooner.",
+          "text": "Capped by the rules at 18,000 to 19,000 RPM, so the note stops rising sooner.",
           "status": "OK"
         },
         "turbo": {
@@ -1152,11 +1163,11 @@
           "status": "OK"
         },
         {
-          "text": "From 2007 the engine designs were frozen and the revs capped, to save money.",
+          "text": "From 2007 the engine designs were frozen and engine speed was capped, to save money.",
           "status": "OK"
         },
         {
-          "text": "Michael Schumacher's first win (Spa, 1992) came in a Benetton with a Ford V8, years before the V8 era.",
+          "text": "Michael Schumacher's first win (Spa, 1992) came in a Benetton with a Ford V8, years before the V8 era. It was also the last Grand Prix won with a manual gear stick.",
           "status": "OK"
         }
       ],
@@ -1176,10 +1187,6 @@
           "year": 2010,
           "heard": {
             "text": "A 2010 Williams FW32 with a Cosworth V8, driven by test driver Sam Bird, launching up the hill at the Goodwood Festival of Speed in England (2010). Demo speed, not race speed.",
-            "status": "OK"
-          },
-          "description": {
-            "text": "Engine ticking over at the start line, then a hard launch into a high, buzzing wail that fades as the car drives away.",
             "status": "OK"
           },
           "credit": {
@@ -1215,10 +1222,6 @@
             "text": "A 2009 Ferrari F60 with a Ferrari V8, launching up the hill at the Goodwood Festival of Speed in England (2010). Demo speed, not race speed.",
             "status": "OK"
           },
-          "description": {
-            "text": "Engine ticking over at the start line, then a hard launch into a high, buzzing wail that fades as the car drives away.",
-            "status": "OK"
-          },
           "credit": {
             "title": "Ferrari F60 (2009).ogg",
             "author": "Edvvc",
@@ -1246,10 +1249,6 @@
           "year": 2009,
           "heard": {
             "text": "A 2009 Brawn BGP 001 with a Mercedes V8, launching up the hill at the Goodwood Festival of Speed in England (2010). Demo speed, not race speed.",
-            "status": "OK"
-          },
-          "description": {
-            "text": "Engine ticking over at the start line, then a hard launch into a high, buzzing wail that fades as the car drives away.",
             "status": "OK"
           },
           "credit": {
@@ -1285,10 +1284,6 @@
             "text": "A 2009 Red Bull RB5 with a Renault V8, driven by its designer Adrian Newey, launching up the hill at the Goodwood Festival of Speed in England (2010). Demo speed, not race speed.",
             "status": "OK"
           },
-          "description": {
-            "text": "Engine ticking over at the start line, then a hard launch into a high, buzzing wail that fades as the car drives away.",
-            "status": "OK"
-          },
           "credit": {
             "title": "Red Bull-Renault RB5 (2009).ogg",
             "author": "Edvvc",
@@ -1322,10 +1317,6 @@
             "text": "A 2008 McLaren MP4-23 with a Mercedes V8, launching up the hill at the Goodwood Festival of Speed in England (2010). Demo speed, not race speed.",
             "status": "OK"
           },
-          "description": {
-            "text": "Engine ticking over at the start line, then a hard launch into a high, buzzing wail that fades as the car drives away.",
-            "status": "OK"
-          },
           "credit": {
             "title": "McLaren-Mercedes MP4 23 (2008).ogg",
             "author": "Edvvc",
@@ -1356,11 +1347,7 @@
           "car": "Red Bull (2012)",
           "year": 2012,
           "heard": {
-            "text": "A 2012 Red Bull with a Renault V8 idling at about 6,700 rpm, then launching hard as the revs shoot up to around 17,000 to 18,000 rpm. Demo start at Sydney Motorsport Park, 2013.",
-            "status": "OK"
-          },
-          "description": {
-            "text": "A quiet, steady idle, then an almighty high scream with wheelspin as the car launches and disappears.",
+            "text": "A 2012 Red Bull with a Renault V8 idling at about 6,700 RPM, then launching hard as the engine speed shoots up to around 17,000 to 18,000 RPM. Demo start at Sydney Motorsport Park, 2013.",
             "status": "OK"
           },
           "credit": {
@@ -1396,10 +1383,6 @@
             "text": "David Coulthard driving a 2009 Red Bull (Renault V8) on a demonstration lap through the streets of Rotterdam, 2009.",
             "status": "OK"
           },
-          "description": {
-            "text": "A high, buzzing engine revving and pulling away between city buildings, with echoes.",
-            "status": "OK"
-          },
           "credit": {
             "title": "BCR F1 Car 07.wav",
             "author": "LG",
@@ -1429,10 +1412,6 @@
             "text": "The start of the 2012 Japanese Grand Prix at Suzuka, heard from the grandstand: a whole pack of V8s accelerating at once.",
             "status": "OK"
           },
-          "description": {
-            "text": "A wall of high, buzzing engine noise as many cars accelerate together, with crowd noise around it.",
-            "status": "OK"
-          },
           "credit": {
             "title": "2012opening_lap.mp3",
             "author": "Heigh-hoo",
@@ -1460,10 +1439,6 @@
           "year": 1992,
           "heard": {
             "text": "A 1992 Benetton B192 with a Ford V8 launching up the hill at the Goodwood Festival of Speed in England (2010).",
-            "status": "OK"
-          },
-          "description": {
-            "text": "A lower, rougher launch than the later V8s, rising into a hard, buzzing note that fades as the car drives away.",
             "status": "OK"
           },
           "credit": {
@@ -1500,11 +1475,7 @@
           "car": "Benetton B192",
           "year": 1992,
           "heard": {
-            "text": "A 1992 Benetton B192 with a Ford V8 revving at the start line and launching at the Goodwood Festival of Speed in England (2009).",
-            "status": "OK"
-          },
-          "description": {
-            "text": "Throttle blips at the start line, then a hard, buzzing launch that fades away.",
+            "text": "A 1992 Benetton B192 with a Ford V8 blipping the throttle at the start line, then launching at the Goodwood Festival of Speed in England (2009).",
             "status": "OK"
           },
           "credit": {
@@ -1531,7 +1502,31 @@
             "status": "OK"
           }
         }
-      ]
+      ],
+      "years": "2006–2013 (plus early-1990s V8s)",
+      "inOneLine": {
+        "text": "A wannabe V10 (and sometimes it out-screams one).",
+        "status": "OK"
+      },
+      "photo": {
+        "file": "img/engine-v8.jpg",
+        "caption": {
+          "text": "Ferrari Tipo 056 V8 (2007 version), the engine family in the F60 clip.",
+          "status": "OK"
+        },
+        "alt": {
+          "text": "A Ferrari V8 Formula 1 engine from 2007 on a red stand, with polished exhaust pipes.",
+          "status": "OK"
+        },
+        "credit": {
+          "title": "Ferrari 056 engine 2011 Tokyo Motor Show.jpg",
+          "author": "Morio",
+          "authorUrl": "https://commons.wikimedia.org/wiki/User:Morio",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ferrari_056_engine_2011_Tokyo_Motor_Show.jpg",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+        }
+      }
     },
     {
       "id": "v6h",
@@ -1542,7 +1537,7 @@
         "status": "OK"
       },
       "oneLiner": {
-        "text": "Fewer cylinders, lower revs and a turbo in the exhaust: a lower, deeper growl instead of a scream.",
+        "text": "Fewer cylinders, lower engine speed and a turbo in the exhaust: a lower, deeper growl instead of a scream.",
         "status": "OK"
       },
       "listenFor": {
@@ -1555,7 +1550,7 @@
           "status": "OK"
         },
         "revRange": {
-          "text": "Limited to 15,000 rpm, and the fuel rules keep them lower most of the time.",
+          "text": "Limited to 15,000 RPM, and the fuel rules keep them lower most of the time.",
           "status": "OK"
         },
         "turbo": {
@@ -1599,7 +1594,7 @@
           "status": "OK"
         },
         {
-          "text": "The rules limit fuel flow to 100 kg per hour and revs to 15,000 rpm.",
+          "text": "The rules limit fuel flow to 100 kg per hour and engine speed to 15,000 RPM.",
           "status": "OK"
         }
       ],
@@ -1619,10 +1614,6 @@
           "year": 2021,
           "heard": {
             "text": "2021 F1 cars (V6 turbo hybrids) between turns 4 and 5 at Istanbul Park during the 2021 Turkish Grand Prix weekend. Real race-weekend speed.",
-            "status": "OK"
-          },
-          "description": {
-            "text": "Cars passing at a circuit: a deep, muffled, growling engine note with turbo whoosh, lower and less piercing than the older engines.",
             "status": "OK"
           },
           "credit": {
@@ -1654,10 +1645,6 @@
             "text": "More 2021 F1 cars at the same corner of Istanbul Park, a little later in the same recording.",
             "status": "OK"
           },
-          "description": {
-            "text": "A low, gravelly growl that swells and fades as cars pass one after another.",
-            "status": "OK"
-          },
           "credit": {
             "title": "Formula 1 Turkish GP 2021.ogg",
             "author": "SAİT71",
@@ -1685,10 +1672,6 @@
           "year": 2021,
           "heard": {
             "text": "2021 F1 cars at Istanbul Park, near the end of the same recording.",
-            "status": "OK"
-          },
-          "description": {
-            "text": "A rumbling, muffled engine sound with a whoosh, rising and falling as cars go by.",
             "status": "OK"
           },
           "credit": {
@@ -1720,10 +1703,6 @@
             "text": "2021 F1 cars at the same corner of Istanbul Park, from a second recording.",
             "status": "OK"
           },
-          "description": {
-            "text": "A deep growl with turbo whoosh, lower and duller than a scream.",
-            "status": "OK"
-          },
           "credit": {
             "title": "Formula 1 Turkish GP 2021 - 2.ogg",
             "author": "SAİT71",
@@ -1753,10 +1732,6 @@
             "text": "More cars later in the second Istanbul Park recording, Turkish Grand Prix weekend 2021.",
             "status": "OK"
           },
-          "description": {
-            "text": "A low, rough engine note that rises and falls as each car passes.",
-            "status": "OK"
-          },
           "credit": {
             "title": "Formula 1 Turkish GP 2021 - 2.ogg",
             "author": "SAİT71",
@@ -1784,10 +1759,6 @@
           "year": 2014,
           "heard": {
             "text": "F1 cars approaching trackside at Monza during the 2014 Italian Grand Prix weekend, the first year of the V6 turbo hybrids.",
-            "status": "OK"
-          },
-          "description": {
-            "text": "A deep, buzzy growl building as a car approaches, muffled rather than screaming.",
             "status": "OK"
           },
           "credit": {
@@ -1823,10 +1794,6 @@
             "text": "More 2014 F1 cars at Monza, Italian Grand Prix weekend, later in the same recording.",
             "status": "OK"
           },
-          "description": {
-            "text": "A low, rumbling engine note with a whoosh as cars come past.",
-            "status": "OK"
-          },
           "credit": {
             "title": "Monza track side.wav",
             "author": "wandererscapes",
@@ -1860,10 +1827,6 @@
             "text": "2021 Russian Grand Prix: cars pulling away from the grid to start the formation (warm-up) lap.",
             "status": "OK"
           },
-          "description": {
-            "text": "Many cars pulling away slowly: a low, grumbly, muffled engine sound, nothing like a scream.",
-            "status": "OK"
-          },
           "credit": {
             "title": "2021 Russian Grand Prix - start for warm-up.webm",
             "author": "rubin16",
@@ -1884,11 +1847,35 @@
             "status": "OK"
           }
         }
-      ]
+      ],
+      "years": "2014–2025",
+      "inOneLine": {
+        "text": "Is it really an engine?",
+        "status": "OK"
+      },
+      "photo": {
+        "file": "img/engine-v6h.jpg",
+        "caption": {
+          "text": "Honda RA616H V6 turbo hybrid (2016): note the big turbo plumbing.",
+          "status": "OK"
+        },
+        "alt": {
+          "text": "A 2016 Honda V6 turbo hybrid power unit, packed with pipes, a turbocharger and electrical parts.",
+          "status": "OK"
+        },
+        "credit": {
+          "title": "Honda RA616H engine rear-left 2017 Tokyo Auto Salon.jpg",
+          "author": "Morio",
+          "authorUrl": "https://commons.wikimedia.org/wiki/User:Morio",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_RA616H_engine_rear-left_2017_Tokyo_Auto_Salon.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      }
     }
   ],
   "credits": {
-    "intro": "Every sound in this game is a real recording. Most are shared under open licenses; the V12 clips and the 1994 V10 clips are not licensed (explained below).",
+    "intro": "Every sound in this game is a real recording. Most are shared under open licenses; the five V12 clips are not licensed (explained below).",
     "whyTitle": {
       "text": "Why licenses matter",
       "status": "OK"
@@ -1903,12 +1890,12 @@
         "status": "OK"
       },
       {
-        "text": "This game uses licensed recordings wherever they exist. No licensed recording of a 1989–1995 F1 V12 could be found, so the V12 clips (and two 1994 V10 clips) come from a 1995 sound-effects CD marked “all rights reserved”: used for education, credited, and removable on request. The legitimate alternative is a paid license: Sound Ideas sells a “Formula 1 and Vintage Race Cars” library that includes 1990s Ferrari F1 engines (about US$75). This project did not buy it.",
+        "text": "This game uses licensed recordings wherever they exist. No licensed recording of a 1989–1995 F1 V12 could be found, so the V12 clips come from a 1995 sound-effects CD marked “all rights reserved”. They were identified from the CD's English back cover (“F1 V12 … F1 sounds of '94”) and the fact that in 1994 Ferrari was the only team with a V12. They are used for education, credited, and removable on request. The legitimate alternative is a paid license: Sound Ideas sells a “Formula 1 and Vintage Race Cars” library that includes 1990s Ferrari F1 engines (about US$75). This project did not buy it.",
         "status": "OK"
       }
     ],
-    "changes": "Changes to licensed clips: trimmed, loudness-normalised (EBU R128, -16 LUFS) and re-encoded to MP3. Clips adapted from CC BY-SA recordings are shared under that same license; CC0 recordings are public domain.",
-    "graphics": "All graphics are original (CSS and inline SVG); no team logos, liveries or trademarks are used. Formula 1 and F1 are trademarks of Formula One Licensing B.V.",
+    "changes": "Changes to the clips: trimmed, loudness-normalised (EBU R128, -16 LUFS) and re-encoded to MP3; the V12 clips also got a gentle clean-up filter (rumble cut, a little more treble) to make them clearer. Clips adapted from CC BY-SA recordings are shared under that same license; CC0 recordings are public domain. Engine photos were cropped and resized.",
+    "graphics": "The hero car and icons are original (CSS and inline SVG). Engine photos come from Wikimedia Commons under the licenses listed above. Formula 1 and F1 are trademarks of Formula One Licensing B.V.",
     "code": "Game code: MIT License."
   }
 }

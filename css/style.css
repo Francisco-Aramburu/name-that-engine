@@ -309,3 +309,29 @@ summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; al
   .stack td { display: flow-root; border: 0; padding: 3px 0 3px 7.5em; }
   .stack td::before { content: attr(data-l); float: left; width: 7em; margin-left: -7.5em; color: var(--ink-2); font: 600 .8rem var(--font-body); }
 }
+
+/* ---------- final polish ---------- */
+.engine-photo { margin: -18px -18px 12px; position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #0b0c0e; }
+.engine-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.engine-photo figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 10px 6px; font-size: .75rem; color: #e9ebee; background: linear-gradient(transparent, rgba(0,0,0,.78)); }
+.card::before { z-index: 1; }
+.card-top { align-items: center; }
+.card-years { margin: 2px 0 0; color: var(--ink-2); font-size: .9rem; font-weight: 600; }
+.one-line { margin: 10px 0 4px; padding: 10px 12px; border-radius: 10px; background: var(--asphalt); border: 1px dashed var(--line); font-size: 1.05rem; }
+.one-line-label { color: var(--yellow); font: italic 800 .85rem var(--font-display); text-transform: uppercase; letter-spacing: .06em; }
+.one-line q { font-style: italic; font-weight: 700; quotes: "“" "”"; }
+.deeper { margin-top: 24px; }
+.deeper-title { margin: 0; font: italic 800 1.6rem/1.1 var(--font-display); text-transform: uppercase; }
+.deeper-sub { margin: 4px 0 10px; }
+.deeper-item { margin: 10px 0; padding: 4px 18px; }
+.deeper-item > summary { font: italic 800 1.15rem var(--font-display); text-transform: uppercase; letter-spacing: .02em; min-height: 52px; }
+.deeper-item[open] { padding-bottom: 16px; }
+.deeper-item > summary::marker { color: var(--red); }
+.pitch-table { border-collapse: collapse; margin: 10px 0; min-width: 300px; }
+.pitch-table th, .pitch-table td { padding: 8px 14px 8px 0; border-bottom: 1px solid var(--line); text-align: left; }
+.pitch-table td:last-child, .pitch-table th:last-child { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pitch-table thead th { color: var(--ink-2); font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; }
+.feedback.partial .fb-icon { background: var(--yellow); color: #000; }
+.feedback.partial .info-card { border-left: 6px solid var(--yellow); }
+.btn-diff-play { margin-top: 10px; font-size: .95rem; min-height: 44px; text-transform: none; letter-spacing: 0; font-style: normal; font-family: var(--font-body); font-weight: 700; }
+.credits-sub { margin: 18px 0 4px; font: italic 800 1.3rem var(--font-display); text-transform: uppercase; }

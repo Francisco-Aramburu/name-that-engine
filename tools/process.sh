@@ -46,17 +46,16 @@ v8-rb5-rotterdam|https://cdn.freesound.org/previews/77/77667_36188-hq.mp3
 v8-suzuka12-start|https://cdn.freesound.org/previews/167/167101_21830-hq.mp3
 v6h-monza14|https://cdn.freesound.org/previews/410/410894_7987814-hq.mp3
 v12-cd94|https://archive.org/download/formula-1-sounds-17.500-rpm-1995-geluidseffecten/01.%20Unknown%20Artist%20-%20Track01.flac
-v10-cd94|https://archive.org/download/formula-1-sounds-17.500-rpm-1995-geluidseffecten/03.%20Unknown%20Artist%20-%20Track03.flac
 EOF
 )
 
-# clip id | source key | start (s) | duration (s)
+# clip id | source key | start (s) | duration (s) | optional extra ffmpeg filter (applied before loudness normalisation)
 CLIPS=$(cat <<'EOF'
-v12-cd94-a|v12-cd94|24|9
-v12-cd94-b|v12-cd94|111|9
-v12-cd94-c|v12-cd94|174|9
-v12-cd94-d|v12-cd94|270|9
-v12-cd94-rev|v12-cd94|405|9
+v12-ferrari94-a|v12-cd94|19|9|highpass=f=100,treble=g=4:f=2500
+v12-ferrari94-b|v12-cd94|94|9|highpass=f=100,treble=g=4:f=2500
+v12-ferrari94-c|v12-cd94|172|9|highpass=f=100,treble=g=4:f=2500
+v12-ferrari94-d|v12-cd94|206|9|highpass=f=100,treble=g=4:f=2500
+v12-ferrari94-e|v12-cd94|337|9|highpass=f=100,treble=g=4:f=2500
 v10-fw18|v10-fw18|1.5|9
 v10-rb1|v10-rb1|13.5|9
 v10-suzuka03-ferrari|v10-suzuka03-ferrari|0|5.7
@@ -66,8 +65,6 @@ v10-suzuka03-minardi|v10-suzuka03-minardi|0|5.4
 v10-suzuka03-practice-a|v10-suzuka03-practice|7.5|5.5
 v10-suzuka03-practice-b|v10-suzuka03-practice|17.5|5.5
 v10-str1-2006|v10-str1-2006|15|9
-v10-cd94-a|v10-cd94|3|9
-v10-cd94-b|v10-cd94|186|9
 v8-fw32|v8-fw32|12.0|9
 v8-f60|v8-f60|2.5|9
 v8-bgp001|v8-bgp001|0.5|9
@@ -116,13 +113,13 @@ from_branch() {
 
 build() {
   mkdir -p "$OUT"
-  while IFS='|' read -r id key start dur; do
+  while IFS='|' read -r id key start dur extra; do
     [ -z "$id" ] && continue
     src=$(ls "$RAW/$key".* 2>/dev/null | grep -v '\.part$' | head -1 || true)
     if [ -z "$src" ]; then echo "MISSING source $key for $id" >&2; continue; fi
     out="$OUT/$id.mp3"
     fade_out_start=$(python3 -c "print(max(0, $dur - 0.3))")
-    pre="atrim=start=$start:duration=$dur,asetpts=PTS-STARTPTS,aformat=channel_layouts=stereo"
+    pre="atrim=start=$start:duration=$dur,asetpts=PTS-STARTPTS,aformat=channel_layouts=stereo${extra:+,$extra}"
     # pass 1: measure
     stats=$(ffmpeg -nostdin -hide_banner -nostats -i "$src" -vn -af "$pre,loudnorm=I=$TARGET_I:TP=$TARGET_TP:LRA=$TARGET_LRA:print_format=json" -f null - 2>&1 | sed -n '/^{/,/^}/p')
     get() { echo "$stats" | python3 -c "import sys,json; print(json.load(sys.stdin)['$1'])"; }

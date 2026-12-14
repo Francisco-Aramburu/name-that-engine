@@ -24,9 +24,6 @@
     <nav class="topnav" aria-label="Main">
       <a href="#learn">Learn</a>
       <a href="#credits">Credits</a>
-      <button type="button" id="text-mode-toggle" class="chip" aria-pressed="false" title="For players who can't hear the audio: shows a written description of every sound">
-        <span aria-hidden="true">Aa</span> Text mode
-      </button>
     </nav>
   </header>
   <div class="kerb" aria-hidden="true"></div>
@@ -84,7 +81,7 @@
     <!-- LEARN -->
     <section id="screen-learn" class="screen" aria-labelledby="learn-title" hidden>
       <h1 id="learn-title" tabindex="-1" class="screen-title">Learn the engines</h1>
-      <p class="lede">Play each engine, read what to listen for, then compare two back to back. The short version: older engines scream high, the newest one growls low.</p>
+      <p class="lede">Play each engine, read what to listen for, then compare two back to back. The short version: the old engines scream high, the newest one growls low.</p>
       <details class="panel glossary-panel" id="learn-glossary"></details>
 
       <div class="panel compare" aria-labelledby="compare-title">
@@ -104,9 +101,11 @@
 
       <div id="engine-cards" class="cards"></div>
 
-      <section class="panel explainer" id="learn-turbo" aria-label="Turbo or not"></section>
-      <section class="panel explainer" id="learn-timeline" aria-label="Why F1 kept changing engines"></section>
-      <section class="panel explainer" id="learn-mismatch" aria-label="Engines and eras don't always match"></section>
+      <section class="deeper" aria-labelledby="deeper-title">
+        <h2 id="deeper-title" class="deeper-title">Go deeper</h2>
+        <p class="fineprint deeper-sub">Optional: open any topic.</p>
+        <div id="learn-deeper"></div>
+      </section>
 
       <div class="learn-footer">
         <p>Ready? Start with Easy, where you hear the same cars you just learned.</p>
@@ -135,7 +134,6 @@
           </button>
           <p class="hint" id="quiz-play-hint"></p>
           <p class="newcar" id="quiz-newcar" hidden>New car: not one from Learn</p>
-          <div class="text-desc" id="quiz-desc" hidden></div>
         </div>
 
         <div class="answers">
@@ -181,6 +179,13 @@
         <table class="credit-table stack">
           <thead><tr><th scope="col">Engine</th><th scope="col">What you hear</th><th scope="col">Source</th><th scope="col">License</th></tr></thead>
           <tbody id="credit-rows"></tbody>
+        </table>
+      </div>
+      <h2 class="credits-sub">Engine photos</h2>
+      <div class="scroll">
+        <table class="credit-table stack">
+          <thead><tr><th scope="col">Engine</th><th scope="col">Photo</th><th scope="col">Source</th><th scope="col">License</th></tr></thead>
+          <tbody id="photo-rows"></tbody>
         </table>
       </div>
       <section class="panel" id="credits-why"></section>
