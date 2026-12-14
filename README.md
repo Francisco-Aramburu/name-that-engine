@@ -54,6 +54,4 @@ Recordings come from Wikimedia Commons and Freesound; authors, links and license
 The game clips are trimmed, loudness-normalised (EBU R128, −16 LUFS) and re-encoded to MP3 by [`tools/process.sh`](tools/process.sh); clips adapted from CC BY-SA works are licensed **CC BY-SA** like their sources, and the CC0 ones are public domain.
 The original audio tracks are kept on the `raw-audio` branch, fetched by `.github/workflows/fetch-sounds.yml`.
 
-All graphics are original CSS/SVG: no team logos, liveries or trademarks. Formula 1 and F1 are trademarks of Formula One Licensing B.V.
-
-Code: [MIT](LICENSE).
+The hero car and icons are original CSS/SVG; the engine photos come from Wikimedia Commons (credited in-game and in [`sounds/SOURCES.md`](sounds/SOURCES.md)). Formula 1 and F1 are trademarks of Formula One Licensing B.V.

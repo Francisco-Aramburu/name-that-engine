@@ -1896,6 +1896,6 @@
     ],
     "changes": "Changes I made to the clips: trimmed, loudness-normalised (EBU R128, -16 LUFS) and re-encoded to MP3; the V12 clips also got a gentle clean-up filter (rumble cut, a little more treble) to make them clearer. Clips adapted from CC BY-SA recordings are shared under that same license; CC0 recordings are public domain. I cropped and resized the engine photos.",
     "graphics": "The hero car and icons are original (CSS and inline SVG). Engine photos come from Wikimedia Commons under the licenses listed above. Formula 1 and F1 are trademarks of Formula One Licensing B.V.",
-    "code": "I built this game with Claude Code (Anthropic's AI coding assistant), which helped me write the code, find and process the recordings, and fact-check the content. Game code: MIT License."
+    "code": "I built this game with Claude Code (Anthropic's AI coding assistant), which helped me write the code, find and process the recordings, and fact-check the content."
   }
 }
