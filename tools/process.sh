@@ -31,6 +31,8 @@ v8-fw32|https://upload.wikimedia.org/wikipedia/commons/f/f5/Williams-Cosworth_FW
 v8-mp423|https://upload.wikimedia.org/wikipedia/commons/c/cf/McLaren-Mercedes_MP4_23_%282008%29.ogg|2.0|9
 v6h-turkey21a|https://upload.wikimedia.org/wikipedia/commons/0/0e/Formula_1_Turkish_GP_2021.ogg|2.0|9
 v6h-turkey21b|https://upload.wikimedia.org/wikipedia/commons/c/c1/Formula_1_Turkish_GP_2021_-_2.ogg|1.0|9
+v10-suzuka03-ferrari|https://cdn.freesound.org/previews/14/14830_21830-hq.mp3|0|5.7
+v10-suzuka03-mclaren|https://cdn.freesound.org/previews/14/14829_21830-hq.mp3|0|4.4
 EOF
 )
 

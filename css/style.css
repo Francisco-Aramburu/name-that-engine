@@ -127,14 +127,20 @@ select {
 }
 .compare-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
 .now-playing { min-height: 1.5em; margin: 10px 0 0; color: var(--yellow); font-weight: 700; }
-.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, .5fr); gap: 16px; align-items: stretch; }
+@media (max-width: 1100px) { .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } .card-placeholder { grid-column: 1 / -1; } }
+@media (max-width: 900px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .cards { grid-template-columns: minmax(0, 1fr); } }
 .card {
   position: relative; background: var(--asphalt-2); border: 1px solid var(--line); border-radius: var(--radius);
   padding: 18px; overflow: hidden; animation: enter .4s ease-out both; animation-delay: calc(var(--i, 0) * 60ms);
 }
 .card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 6px; background: repeating-linear-gradient(90deg, var(--red) 0 16px, var(--ink) 16px 32px); }
-.card-missing { opacity: .8; }
-.card-missing::before { background: repeating-linear-gradient(90deg, var(--line) 0 16px, var(--asphalt-3) 16px 32px); }
+.card-placeholder { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 6px; opacity: .78; border-style: dashed; }
+.card-placeholder::before { background: repeating-linear-gradient(90deg, var(--line) 0 16px, var(--asphalt-3) 16px 32px); }
+.card-placeholder .card-title { font-size: 1.4rem; }
+.card-placeholder .missing-note { margin: 4px 0 0; padding: 0; border: 0; font-size: .92rem; }
+.card-badge.muted { border-color: var(--line); color: var(--ink-2); }
 .card-top, .info-head { display: flex; gap: 12px; align-items: center; margin-top: 4px; }
 .card-badge {
   flex: none; display: grid; place-items: center; min-width: 64px; height: 64px; padding: 0 8px; border-radius: 12px;
@@ -149,7 +155,34 @@ select {
 .btn-play-sm.is-playing { background: var(--yellow); border-color: var(--yellow); color: #000; }
 .meter { flex: 1; height: 12px; border-radius: 999px; background: var(--asphalt); overflow: hidden; border: 1px solid var(--line); }
 .meter-fill { height: 100%; width: 100%; transform-origin: left; transform: scaleX(0); background: linear-gradient(90deg, var(--green), var(--yellow) 60%, var(--red)); }
-.missing-note { padding: 12px; border: 2px dashed var(--line); border-radius: 12px; color: var(--ink-2); }
+.missing-note { color: var(--ink-2); }
+.heard-line { margin: 0 0 4px; }
+/* Learn explainers */
+.glossary-panel summary { font: italic 800 1.15rem var(--font-display); text-transform: uppercase; letter-spacing: .02em; color: var(--yellow); }
+.glossary { display: grid; grid-template-columns: max-content 1fr; gap: 8px 16px; margin: 12px 0 0; }
+.glossary dt { font-weight: 800; }
+.glossary dd { margin: 0; color: var(--ink-2); }
+.explainer h2 { margin: 0 0 6px; }
+.turbo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 10px; }
+.turbo-col { background: var(--asphalt); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.turbo-col h3 { margin: 0 0 6px; font: italic 800 1.1rem var(--font-display); text-transform: uppercase; color: var(--yellow); }
+.turbo-col ul { margin: 0; padding-left: 1.1em; }
+.turbo-col li { margin: 4px 0; }
+.timeline { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; }
+.tl-step { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 12px; align-items: start; padding: 12px; border-radius: 12px; background: var(--asphalt); border: 1px solid var(--line); }
+.tl-step.in-game { border-left: 5px solid var(--red); }
+.tl-year { font: italic 900 1.5rem/1 var(--font-display); color: var(--yellow); }
+.tl-change { margin: 0; font-weight: 700; }
+.tl-why { margin: 4px 0 0; color: var(--ink-2); }
+.missing-credit { color: var(--ink-2); }
+/* answer card: what you just heard */
+.heard { background: var(--asphalt); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; }
+.heard h3 { margin: 0 0 4px; font: italic 800 1rem var(--font-display); text-transform: uppercase; letter-spacing: .06em; color: var(--yellow); }
+.heard-text { margin: 0 0 4px; font-size: 1.05rem; }
+.fb-points { font-weight: 800; color: var(--yellow); white-space: nowrap; }
+/* Inside the narrow engine cards, put each label above its text */
+.engine-card .listen-list { grid-template-columns: minmax(0, 1fr); gap: 0; }
+.engine-card .listen-list dt { margin-top: 8px; }
 .listen-title { margin: 14px 0 6px; font: italic 800 1rem var(--font-display); text-transform: uppercase; letter-spacing: .08em; color: var(--yellow); }
 .listen-list, .info-list { display: grid; grid-template-columns: max-content 1fr; gap: 6px 12px; margin: 0; }
 .listen-list dt, .info-list dt { font-weight: 700; color: var(--ink-2); }
@@ -229,7 +262,7 @@ summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; al
 .credit-title { font-weight: 700; }
 
 /* ---------- footer ---------- */
-.footer { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 14px 16px; color: var(--ink-2); font-size: .85rem; border-top: 1px solid var(--line); background: #0b0c0e; }
+.footer { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; padding: 14px 16px; color: var(--ink-2); font-size: .85rem; border-top: 1px solid var(--line); background: #0b0c0e; }
 
 /* ---------- responsive ---------- */
 @media (max-width: 760px) {
@@ -240,7 +273,9 @@ summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; al
   .stage { grid-template-columns: 1fr; }
   .brand span { font-size: 1.05rem; }
   .topnav a { padding: 10px 8px; }
-  .listen-list, .info-list { grid-template-columns: 1fr; gap: 2px; }
+  .listen-list, .info-list, .glossary { grid-template-columns: 1fr; gap: 2px; }
+  .turbo-grid { grid-template-columns: minmax(0, 1fr); }
+  .tl-step { grid-template-columns: 60px minmax(0, 1fr); }
   .listen-list dd, .info-list dd { margin-bottom: 8px; }
 }
 @media (max-width: 420px) {

@@ -84,7 +84,8 @@
     <!-- LEARN -->
     <section id="screen-learn" class="screen" aria-labelledby="learn-title" hidden>
       <h1 id="learn-title" tabindex="-1" class="screen-title">Learn the engines</h1>
-      <p class="lede">Listen to each engine, read what to listen for, then compare two back to back. Older engines scream higher; newer ones growl lower.</p>
+      <p class="lede">Play each engine, read what to listen for, then compare two back to back. The short version: older engines scream high, the newest one growls low.</p>
+      <details class="panel glossary-panel" id="learn-glossary"></details>
 
       <div class="panel compare" aria-labelledby="compare-title">
         <h2 id="compare-title">Compare back to back</h2>
@@ -102,6 +103,9 @@
       </div>
 
       <div id="engine-cards" class="cards"></div>
+
+      <section class="panel explainer" id="learn-turbo" aria-label="Turbo or not"></section>
+      <section class="panel explainer" id="learn-timeline" aria-label="Why F1 kept changing engines"></section>
 
       <div class="learn-footer">
         <p>Ready? Start with Easy, where you hear the same cars you just learned.</p>
@@ -172,6 +176,7 @@
       <h1 id="credits-title" tabindex="-1" class="screen-title">Credits</h1>
       <p class="lede" data-text="credits.intro"></p>
       <ul id="credit-list" class="credit-list"></ul>
+      <p class="panel missing-credit" id="credits-missing"></p>
       <div class="panel">
         <p data-text="credits.changes"></p>
         <p data-text="credits.graphics"></p>
@@ -184,7 +189,6 @@
   <div id="sr-live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
   <footer class="footer">
-    <span>Unofficial fan/educational project. Sounds from Wikimedia Commons (CC BY-SA).</span>
     <a href="#credits">Credits</a>
   </footer>
 

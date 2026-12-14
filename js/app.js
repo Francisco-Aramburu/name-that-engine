@@ -95,10 +95,7 @@
     const visited = store.get('visitedLearn', false);
     $('#learn-kicker').textContent = visited ? 'Refresh your ears' : 'Start here';
     $('#learn-cta').classList.toggle('pulse', !visited);
-    const missing = S.engines.filter((e) => !e.recordings.length).map((e) => e.name);
-    $('#home-note').textContent = missing.length
-      ? `Now playing: ${S.playable.map((e) => e.shortName).join(', ')}. Not in the quiz yet (no verified recording): ${missing.join(', ')}.`
-      : '';
+    $('#home-note').textContent = factText(S.data.meta.homeNote);
   }
 
   // ---------- learn ----------
@@ -106,38 +103,73 @@
   function renderLearn() {
     if (learnBuilt) return;
     learnBuilt = true;
+    const L = S.data.learn || {};
+    const labels = S.data.meta.listenLabels || {};
+
+    // Engine words, explained (collapsible, near the top)
+    const gl = $('#learn-glossary');
+    gl.textContent = '';
+    if (L.glossary) {
+      gl.append(h('summary', null, factText(L.glossary.title)),
+        h('dl', { class: 'glossary' }, (L.glossary.items || []).flatMap((it) => [h('dt', null, it.term), h('dd', null, fact(it.plain))])));
+    }
+
     const wrap = $('#engine-cards');
     wrap.textContent = '';
-    // Playable engines first (in JSON order), engines still waiting for a recording last.
-    const ordered = S.playable.concat(S.engines.filter((e) => !e.recordings.length));
-    ordered.forEach((eng, i) => {
-      const rec = eng.recordings.length ? learnRec(eng) : null;
+    S.playable.forEach((eng, i) => {
+      const rec = learnRec(eng);
       const others = eng.recordings.length - 1;
       const lf = eng.listenFor || {};
-      const playBtn = rec ? h('button', { type: 'button', class: 'btn btn-play-sm', 'data-rec': rec.id, 'aria-label': `Play ${eng.name}` }, '▶ Play') : null;
-      const card = h('article', { class: 'card engine-card' + (rec ? '' : ' card-missing'), 'aria-labelledby': `card-${eng.id}` },
+      const card = h('article', { class: 'card engine-card', 'aria-labelledby': `card-${eng.id}` },
         h('div', { class: 'card-top' },
           h('div', { class: 'card-badge', 'aria-hidden': 'true' }, eng.shortName),
           h('h2', { id: `card-${eng.id}`, class: 'card-title' }, eng.name)),
         fact(eng.eraText, 'p', 'card-era'),
         fact(eng.oneLiner, 'p', 'card-oneliner'),
-        rec ? h('div', { class: 'card-play' }, playBtn, h('div', { class: 'meter', 'aria-hidden': 'true' }, h('div', { class: 'meter-fill', 'data-meter': rec.id }))) : h('p', { class: 'missing-note' }, eng.missingNote || 'No recording yet.'),
+        h('div', { class: 'card-play' },
+          h('button', { type: 'button', class: 'btn btn-play-sm', 'data-rec': rec.id, 'aria-label': `Play ${eng.name}` }, '▶ Play'),
+          h('div', { class: 'meter', 'aria-hidden': 'true' }, h('div', { class: 'meter-fill', 'data-meter': rec.id }))),
+        h('p', { class: 'fineprint heard-line' }, 'You hear: ', factText(rec.heard)),
         h('h3', { class: 'listen-title' }, 'What to listen for'),
         h('dl', { class: 'listen-list' },
-          h('dt', null, 'Pitch'), h('dd', null, fact(lf.pitch)),
-          h('dt', null, 'Smoothness'), h('dd', null, fact(lf.smoothness)),
-          h('dt', null, 'Rev range'), h('dd', null, fact(lf.revRange)),
-          h('dt', null, 'Turbo whistle'), h('dd', null, fact(lf.turboWhistle))),
-        rec ? h('details', { class: 'desc-details', open: S.textMode || null },
+          ['pitch', 'smoothness', 'revRange', 'turbo'].filter((k) => lf[k]).flatMap((k) => [h('dt', null, labels[k] || k), h('dd', null, fact(lf[k]))])),
+        h('details', { class: 'desc-details', open: S.textMode || null },
           h('summary', null, 'Describe this sound in words'),
-          fact(rec.description, 'p'),
-          h('p', { class: 'fineprint' }, `${rec.car} (${rec.year}), `, factText(rec.engineModel), `. ${rec.context}`)) : null,
-        rec ? h('p', { class: 'fineprint' }, credit(rec)) : null,
+          fact(rec.description, 'p')),
+        h('p', { class: 'fineprint' }, credit(rec)),
         others > 0 ? h('p', { class: 'fineprint other-cars' }, `The quiz also has ${others} other ${eng.shortName} recording${others > 1 ? 's' : ''} you haven't heard here.`) : null
       );
       card.style.setProperty('--i', i);
       wrap.append(card);
     });
+    // Engines with no usable recording get a slim, greyed column: named, but not taught or tested.
+    S.engines.filter((e) => !(e.recordings && e.recordings.length)).forEach((eng, i) => {
+      const card = h('article', { class: 'card card-placeholder', 'aria-labelledby': `card-${eng.id}` },
+        h('div', { class: 'card-badge muted', 'aria-hidden': 'true' }, eng.shortName),
+        h('h2', { id: `card-${eng.id}`, class: 'card-title' }, eng.name),
+        h('p', { class: 'card-era' }, factText(eng.eraLabel)),
+        h('p', { class: 'missing-note' }, factText(eng.placeholderNote)));
+      card.style.setProperty('--i', S.playable.length + i);
+      wrap.append(card);
+    });
+
+    // Turbo or not? + Why F1 kept changing engines
+    const tb = $('#learn-turbo');
+    tb.textContent = '';
+    if (L.turbo) {
+      tb.append(h('h2', null, factText(L.turbo.title)), fact(L.turbo.intro, 'p', 'lede'),
+        h('div', { class: 'turbo-grid' }, (L.turbo.columns || []).map((c) =>
+          h('div', { class: 'turbo-col' }, h('h3', null, c.heading), h('ul', null, (c.points || []).map((pt) => h('li', null, fact(pt))))))));
+    }
+    const tl = $('#learn-timeline');
+    tl.textContent = '';
+    if (L.timeline) {
+      tl.append(h('h2', null, factText(L.timeline.title)), fact(L.timeline.intro, 'p', 'lede'),
+        h('ol', { class: 'timeline' }, (L.timeline.steps || []).map((st) =>
+          h('li', { class: 'tl-step' + (st.inGame ? ' in-game' : '') },
+            h('span', { class: 'tl-year' }, st.year),
+            h('div', null, h('p', { class: 'tl-change' }, factText(st.change)), fact(st.why, 'p', 'tl-why'))))));
+    }
 
     // compare selects
     const a = $('#cmp-a'), b = $('#cmp-b');
@@ -210,7 +242,7 @@
       qs = shuffle(qs);
       if (!qs.some((q, i) => i > 1 && q.engineId === qs[i - 1].engineId && q.engineId === qs[i - 2].engineId)) break;
     }
-    S.round = { diffKey, diff, questions: qs, idx: 0, score: 0, max: n * (diff.pickEra ? 2 : 1), answers: [], stage: 'engine', pending: null, finished: false, plays: 0 };
+    S.round = { diffKey, diff, questions: qs, idx: 0, score: 0, max: n, answers: [], stage: 'engine', pending: null, finished: false, plays: 0 };
     audio.unlock();
     preloadAll();
   }
@@ -248,7 +280,7 @@
     $('#feedback').textContent = '';
     renderEngineChoices();
     renderDesc();
-    $('#keys-hint').textContent = S.data.meta.keyboardHint;
+    $('#keys-hint').textContent = `Keys: P = play/replay · 1–${S.playable.length} = answer · N = next`;
   }
 
   function renderDesc() {
@@ -273,7 +305,7 @@
     const grid = $('#answer-buttons');
     grid.textContent = '';
     $('#answers-q').textContent = 'And which era?';
-    S.data.eras.forEach((era, i) => {
+    S.eras.forEach((era, i) => {
       grid.append(h('button', { type: 'button', class: 'btn btn-answer btn-era', 'data-era': era.id, onclick: () => chooseEra(era.id) },
         h('span', { class: 'key', 'aria-hidden': 'true' }, String(i + 1)), h('span', null, era.label)));
     });
@@ -301,7 +333,9 @@
     const eng = engineById(q.engineId);
     const engineOk = R.pending.engineId === q.engineId;
     const eraOk = R.diff.pickEra ? R.pending.eraId === eng.eraId : null;
-    R.score += (engineOk ? 1 : 0) + (eraOk ? 1 : 0);
+    // One point per question. On Hard the point needs both the engine and its era.
+    const point = engineOk && (eraOk === null || eraOk);
+    R.score += point ? 1 : 0;
     R.answers.push({ engineId: q.engineId, chosen: R.pending.engineId, engineOk, eraOk, eraChosen: R.pending.eraId });
     R.stage = 'feedback';
     $('#quiz-score').textContent = R.score;
@@ -327,19 +361,24 @@
       ? (eraOk ? ` Era ${era.label}: correct.` : ` Era: it raced ${era.label}; you said ${eraById(R.pending.eraId).label}.`)
       : '';
     fb.append(
-      h('p', { class: 'fb-verdict' }, h('span', { class: 'fb-icon', 'aria-hidden': 'true' }, engineOk ? '✓' : '✗'), verdict + eraVerdict),
+      h('p', { class: 'fb-verdict' }, h('span', { class: 'fb-icon', 'aria-hidden': 'true' }, point ? '✓' : '✗'),
+        h('span', null, verdict + eraVerdict + ' ', h('span', { class: 'fb-points' }, point ? '+1 point' : '0 points'))),
       h('article', { class: 'info-card' },
+        h('section', { class: 'heard' },
+          h('h3', null, 'What you just heard'),
+          fact(q.rec.heard, 'p', 'heard-text'),
+          h('p', { class: 'fineprint' }, credit(q.rec))),
         h('header', { class: 'info-head' },
           h('div', { class: 'card-badge', 'aria-hidden': 'true' }, eng.shortName),
-          h('h2', null, eng.name)),
+          h('h2', null, `The ${eng.name} era`)),
         fact(eng.eraText, 'p', 'card-era'),
         fact(eng.hook, 'p', 'info-hook'),
         h('dl', { class: 'info-list' },
-          h('dt', null, 'Famous cars'), h('dd', null, fact(eng.famousCars)),
+          h('dt', null, 'Recognise it next time'), h('dd', null, fact(eng.recognise)),
+          h('dt', null, 'Why F1 moved on'), h('dd', null, fact(eng.whyChanged)),
           h('dt', null, 'Fun fact'), h('dd', null, fact(eng.funFact)),
-          h('dt', null, 'This clip'), h('dd', null, `${q.rec.car} (${q.rec.year}), `, factText(q.rec.engineModel), `. ${q.rec.context}`)),
-        h('details', { class: 'fans' }, h('summary', null, 'For the fans'), fact(eng.forTheFans, 'p')),
-        h('p', { class: 'fineprint' }, credit(q.rec))
+          h('dt', null, 'Other famous cars from this era'), h('dd', null, fact(eng.famousCars))),
+        h('details', { class: 'fans' }, h('summary', null, 'For the fans'), fact(eng.forTheFans, 'p'))
       ),
       h('div', { class: 'fb-actions' },
         h('button', { type: 'button', class: 'btn btn-ghost', onclick: () => replay() }, '↻ Hear it again'),
@@ -362,6 +401,7 @@
     const R = S.round;
     const q = R.questions[R.idx];
     if (audio.playing) { audio.stop(); return; }
+    try { audio.unlock(); } catch (e) { showError(e); return; } // inside the tap/click itself, before any await
     try {
       await audio.load(q.rec.file);
       const clip = clipFor(q);
@@ -397,7 +437,7 @@
     if (R.diff.pickEra) {
       const eraRight = R.answers.filter((a) => a.eraOk).length;
       const engRight = R.answers.filter((a) => a.engineOk).length;
-      eraNote.textContent = `Engines named: ${engRight}/${R.answers.length}. Eras named: ${eraRight}/${R.answers.length}. ${R.diff.eraNote || ''}`;
+      eraNote.textContent = `Engines named: ${engRight}/${R.answers.length}. Eras named: ${eraRight}/${R.answers.length}. On Hard a point needs both.`;
     } else eraNote.textContent = '';
     $('#end-again').setAttribute('href', '#quiz-' + R.diffKey);
   }
@@ -408,6 +448,8 @@
     if (creditsBuilt) return;
     creditsBuilt = true;
     const ul = $('#credit-list');
+    const note = $('#credits-missing');
+    if (note) note.textContent = factText(S.data.credits.missing);
     S.engines.forEach((eng) => eng.recordings.forEach((rec) => {
       const c = rec.credit;
       ul.append(h('li', { class: 'credit-item' },
@@ -415,7 +457,7 @@
         h('div', null,
           h('p', { class: 'credit-title' }, h('a', { href: c.sourceUrl, target: '_blank', rel: 'noopener' }, c.title)),
           h('p', null, 'By ', h('a', { href: c.authorUrl, target: '_blank', rel: 'noopener' }, c.author), ' · License: ', h('a', { href: c.licenseUrl, target: '_blank', rel: 'noopener' }, c.license)),
-          h('p', { class: 'fineprint' }, `${rec.car} (${rec.year}). ${rec.context} Used as ${eng.name}${rec.role === 'learn' ? ' (Learn clip)' : ' (quiz clip)'}.`))));
+          h('p', { class: 'fineprint' }, `${factText(rec.heard)} Used as ${eng.name}${rec.role === 'learn' ? ' (Learn and quiz)' : ' (quiz only)'}.`))));
     }));
   }
 
@@ -511,8 +553,8 @@
 
     // Global unlock on first interaction (needed for iOS)
     const unlockOnce = () => { try { audio.unlock(); } catch (e) { showError(e); } };
-    window.addEventListener('pointerdown', unlockOnce, { once: true });
-    window.addEventListener('keydown', unlockOnce, { once: true });
+    // touchend/click/keydown count as a user gesture on iPhone; pointerdown from a finger does not.
+    ['touchend', 'click', 'keydown'].forEach((ev) => window.addEventListener(ev, unlockOnce, { once: true, capture: true }));
 
     // Keyboard shortcuts in the quiz
     document.addEventListener('keydown', (e) => {
@@ -525,7 +567,7 @@
       else if (/^[1-9]$/.test(k)) {
         const i = Number(k) - 1;
         if (R.stage === 'engine' && S.playable[i]) { e.preventDefault(); chooseEngine(S.playable[i].id); }
-        else if (R.stage === 'era' && S.data.eras[i]) { e.preventDefault(); chooseEra(S.data.eras[i].id); }
+        else if (R.stage === 'era' && S.eras[i]) { e.preventDefault(); chooseEra(S.eras[i].id); }
       } else if (k === 'n' && R.stage === 'feedback') { e.preventDefault(); next(); }
     });
   }
@@ -543,6 +585,7 @@
     }
     S.engines = S.data.engines;
     S.playable = S.engines.filter((e) => e.recordings && e.recordings.length);
+    S.eras = S.data.eras.filter((era) => S.playable.some((e) => e.eraId === era.id));
 
     document.querySelectorAll('[data-text]').forEach((el) => { el.textContent = factText(getPath(S.data, el.getAttribute('data-text'))); });
     const ol = $('#how-to-play');

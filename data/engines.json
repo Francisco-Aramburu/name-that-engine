@@ -1,18 +1,25 @@
 {
-  "_readme": "All game text lives here. Edit freely; no code changes needed. Every fact is {\"text\": ..., \"status\": \"VERIFY\"}. Change status to \"OK\" once you've checked it; set meta.showVerifyBadges to false to hide the badges. To add a recording, drop an 8-10 s MP3 in /sounds and add it to that engine's recordings list. An engine joins the quiz as soon as it has at least one recording. Each recording's 'active' range (seconds within the clip) is where Medium/Hard take their short random slices; 'highlight' is where Learn's compare buttons start playing.",
+  "_readme": "All game text lives here; edit freely, no code changes needed. Facts are stored as {\"text\": ..., \"status\": ...}; every fact was checked against sources in December 2026 and marked OK. Set meta.showVerifyBadges to true to show a small badge on any fact whose status is VERIFY. An engine with recordings appears in Learn and in the quiz; an engine with none shows only as a slim placeholder column. Each recording's 'active' range (seconds within the clip) is where Medium/Hard take their short slices; 'highlight' is where Learn's compare buttons start.",
   "meta": {
     "title": "Name That Engine",
     "tagline": "Learn to hear the difference between F1 engines, then prove it.",
     "howToPlay": [
-      "Start in Learn: listen to each engine and read what to listen for.",
-      "Then pick a difficulty. You hear a clip and pick the engine.",
-      "After every answer you get a short story about that engine."
+      "Start in Learn: play each engine and read what to listen for. No F1 knowledge needed.",
+      "Then pick a level. You hear a clip and choose the engine. One point per question, ten questions.",
+      "After every answer you learn what you just heard and why that engine sounds the way it does."
     ],
-    "showVerifyBadges": true,
+    "homeNote": {
+      "text": "Three engines to learn: the V10, the V8 and the V6 turbo hybrid.",
+      "status": "OK"
+    },
+    "showVerifyBadges": false,
     "questionsPerRound": 10,
-    "keyboardHint": "Keys: P = play/replay, 1-4 = answer, N = next",
-    "noAudioHint": "Can't hear the audio? Turn on written descriptions and play with your eyes.",
-    "iosHint": "No sound on iPhone? Check the silent switch and volume."
+    "listenLabels": {
+      "pitch": "Pitch (how high)",
+      "smoothness": "Texture",
+      "revRange": "Engine speed",
+      "turbo": "Turbo sound"
+    }
   },
   "difficulties": {
     "easy": {
@@ -26,7 +33,7 @@
     },
     "medium": {
       "label": "Medium",
-      "blurb": "5-second clips, cars you haven't heard yet, and more of the look-alike pair (V10 vs V8).",
+      "blurb": "5-second clips of cars you haven't heard yet, with more V10-vs-V8 questions (the closest pair).",
       "clipSeconds": 5,
       "pool": "quiz-first",
       "randomOffset": true,
@@ -38,157 +45,296 @@
     },
     "hard": {
       "label": "Hard",
-      "blurb": "3-second clips from any car, and you also name the era.",
+      "blurb": "3-second clips from any car. Name the engine and its era: a point needs both.",
       "clipSeconds": 3,
       "pool": "all",
       "randomOffset": true,
       "pickEra": true,
-      "weights": {},
-      "eraNote": "Honest note: the era follows from the engine type (each type raced in one era), so the era point tests whether you learned the timeline, not your ear."
+      "weights": {}
     }
   },
   "eras": [
     {
       "id": "early90s",
-      "label": "1989-1995"
+      "label": "1989–1995"
     },
     {
       "id": "v10era",
-      "label": "1995-2005"
+      "label": "1995–2005"
     },
     {
       "id": "v8era",
-      "label": "2006-2013"
+      "label": "2006–2013"
     },
     {
       "id": "hybrid",
-      "label": "2014-2025"
+      "label": "2014–2025"
     }
   ],
   "ranks": [
     {
-      "minPercent": 95,
+      "minPercent": 90,
       "title": "Engine Whisperer",
-      "line": "You could name the engine from the car park."
+      "line": "You can name an F1 engine by ear. Seriously impressive."
     },
     {
-      "minPercent": 80,
+      "minPercent": 70,
       "title": "Race Engineer",
       "line": "The pit wall would trust your ears."
     },
     {
-      "minPercent": 60,
+      "minPercent": 50,
       "title": "Pit Crew",
-      "line": "Solid. A few more laps in Learn and you're there."
+      "line": "Solid. A few more listens in Learn and you're there."
     },
     {
-      "minPercent": 40,
+      "minPercent": 30,
       "title": "Track Marshal",
-      "line": "You're hearing the differences. Keep going."
+      "line": "You're starting to hear the differences. Keep going."
     },
     {
       "minPercent": 0,
       "title": "Grandstand Tourist",
-      "line": "Everyone starts here. Head back to Learn and compare engines side by side."
+      "line": "Everyone starts here. Go back to Learn and compare the engines side by side."
     }
   ],
-  "engines": [
-    {
-      "id": "v12",
-      "name": "V12",
-      "shortName": "V12",
-      "eraId": "early90s",
-      "eraText": {
-        "text": "Raced in F1 from 1989 to 1995 (3.5 litres until 1994, 3.0 litres in 1995). Ferrari ran V12s right to the end; Honda, Lamborghini and Yamaha also built them.",
-        "status": "VERIFY"
+  "learn": {
+    "glossary": {
+      "title": {
+        "text": "New to engines? Six words, explained",
+        "status": "OK"
       },
-      "oneLiner": {
-        "text": "Twelve cylinders firing in quick turns: the smoothest, most singing sound F1 has made.",
-        "status": "VERIFY"
-      },
-      "listenFor": {
-        "pitch": {
-          "text": "High and pure, like a held note.",
-          "status": "VERIFY"
+      "items": [
+        {
+          "term": "Cylinder",
+          "plain": {
+            "text": "A chamber where fuel burns and pushes the engine round. More cylinders means more, smaller bursts per turn, which sounds smoother and higher.",
+            "status": "OK"
+          }
         },
-        "smoothness": {
-          "text": "Very smooth and creamy: the individual pulses blur together.",
-          "status": "VERIFY"
+        {
+          "term": "V10, V8, V6",
+          "plain": {
+            "text": "The number of cylinders (10, 8 or 6), set in two rows that form a V shape.",
+            "status": "OK"
+          }
         },
-        "revRange": {
-          "text": "Around 13,000-17,000 rpm at the top.",
-          "status": "VERIFY"
+        {
+          "term": "rpm",
+          "plain": {
+            "text": "Revolutions per minute: how fast the engine spins. The faster it spins, the higher the sound.",
+            "status": "OK"
+          }
         },
-        "turboWhistle": {
-          "text": "None: no turbo.",
-          "status": "VERIFY"
+        {
+          "term": "No turbo",
+          "plain": {
+            "text": "The engine simply breathes in air (engineers say “naturally aspirated”). The V10 and V8 in this game work this way.",
+            "status": "OK"
+          }
+        },
+        {
+          "term": "Turbo",
+          "plain": {
+            "text": "A small wheel in the exhaust, spun by the hot exhaust gas, that pumps extra air into the engine for more power.",
+            "status": "OK"
+          }
+        },
+        {
+          "term": "Hybrid",
+          "plain": {
+            "text": "An engine plus electric motors and a battery. The car stores energy, for example when braking, and reuses it as extra power.",
+            "status": "OK"
+          }
         }
-      },
-      "hook": {
-        "text": "If an F1 engine could sing opera, it would be this one.",
-        "status": "VERIFY"
-      },
-      "forTheFans": {
-        "text": "The last V12 to win a Grand Prix was Jean Alesi's Ferrari 412 T2 in Canada, 1995: his only F1 win.",
-        "status": "VERIFY"
-      },
-      "famousCars": {
-        "text": "McLaren MP4/6 (Honda, 1991), Ferrari 641 (1990), Ferrari 412 T2 (1995)",
-        "status": "VERIFY"
-      },
-      "funFact": {
-        "text": "Ayrton Senna won his third and final world title in 1991 with a Honda V12.",
-        "status": "VERIFY"
-      },
-      "missingNote": "No freely licensed recording of a 1989-1995 F1 V12 has been verified yet, so this engine is not in the quiz. Add one to engines.json and it joins automatically.",
-      "recordings": []
+      ]
     },
+    "turbo": {
+      "title": {
+        "text": "Turbo or not? How to tell by ear",
+        "status": "OK"
+      },
+      "intro": {
+        "text": "The V10 and V8 in this game have no turbo; the V6 hybrid does. That one difference changes the sound more than anything else.",
+        "status": "OK"
+      },
+      "columns": [
+        {
+          "heading": "No turbo: V10 and V8",
+          "points": [
+            {
+              "text": "The exhaust shoots straight out of the pipes, so the sound is loud, sharp and piercing.",
+              "status": "OK"
+            },
+            {
+              "text": "They spin extremely fast, around 18,000 to 19,000 rpm, so the note is high: a scream.",
+              "status": "OK"
+            },
+            {
+              "text": "Clue: if it makes you want to cover your ears, it's probably one of these.",
+              "status": "OK"
+            }
+          ]
+        },
+        {
+          "heading": "Turbo hybrid: V6",
+          "points": [
+            {
+              "text": "The turbo sits in the exhaust and soaks up part of the sound, so the note is duller and more muffled.",
+              "status": "OK"
+            },
+            {
+              "text": "They are limited to 15,000 rpm and the fuel rules keep them lower most of the time, so the pitch is clearly lower: a growl.",
+              "status": "OK"
+            },
+            {
+              "text": "Clue: listen for a whoosh or whistle from the turbo as the car speeds up.",
+              "status": "OK"
+            }
+          ]
+        }
+      ]
+    },
+    "timeline": {
+      "title": {
+        "text": "Why F1 kept changing engines",
+        "status": "OK"
+      },
+      "intro": {
+        "text": "Every few years the people who write F1's rules changed which engines were allowed, usually to make the cars slower, cheaper or cleaner. Each change also changed the sound. The red-edged steps are the ones you can hear in this game.",
+        "status": "OK"
+      },
+      "steps": [
+        {
+          "year": "1989",
+          "inGame": false,
+          "change": {
+            "text": "Turbos are banned.",
+            "status": "OK"
+          },
+          "why": {
+            "text": "Turbo engines had become extremely powerful. Engines now had to breathe naturally, up to 3.5 litres, and teams chose V8s, V10s or V12s.",
+            "status": "OK"
+          }
+        },
+        {
+          "year": "1995",
+          "inGame": false,
+          "change": {
+            "text": "Engines are cut to 3.0 litres.",
+            "status": "OK"
+          },
+          "why": {
+            "text": "To rein in rising power, partly in response to the fatal crashes of 1994. That year the Ferrari 412 T2 became the last V12 to race in F1.",
+            "status": "OK"
+          }
+        },
+        {
+          "year": "2000",
+          "inGame": true,
+          "change": {
+            "text": "The V10 becomes the only engine allowed.",
+            "status": "OK"
+          },
+          "why": {
+            "text": "Most teams had already settled on ten cylinders. The rule made it official and helped rein in an expensive engine race.",
+            "status": "OK"
+          }
+        },
+        {
+          "year": "2006",
+          "inGame": true,
+          "change": {
+            "text": "Smaller 2.4-litre V8s replace the V10s.",
+            "status": "OK"
+          },
+          "why": {
+            "text": "Making engines a fifth smaller cut power and slowed the cars down. From 2007 the designs were frozen and the revs capped, to save money.",
+            "status": "OK"
+          }
+        },
+        {
+          "year": "2014",
+          "inGame": true,
+          "change": {
+            "text": "1.6-litre V6 turbo hybrids arrive.",
+            "status": "OK"
+          },
+          "why": {
+            "text": "Each car may now use only 100 kg of fuel in a race, about a third less than before, so efficiency wins. Energy from braking and from the exhaust is stored and reused. The aim: cleaner technology that matters for road cars too.",
+            "status": "OK"
+          }
+        },
+        {
+          "year": "2026",
+          "inGame": false,
+          "change": {
+            "text": "The next step (not in this game).",
+            "status": "OK"
+          },
+          "why": {
+            "text": "Still a V6 turbo, but roughly half the power now comes from electricity, and the fuel must be 100% sustainable.",
+            "status": "OK"
+          }
+        }
+      ]
+    }
+  },
+  "engines": [
     {
       "id": "v10",
       "name": "V10",
       "shortName": "V10",
       "eraId": "v10era",
       "eraText": {
-        "text": "Raced from 1989, dominant from about 1995, and the only engine allowed from 2000 to 2005 (3.0 litres).",
-        "status": "VERIFY"
+        "text": "Raced in F1 from 1989; 3.0 litres from 1995, and the only engine allowed from 2000 to 2005. No turbo.",
+        "status": "OK"
       },
       "oneLiner": {
-        "text": "The famous F1 'scream': the highest-revving engines the sport has ever used.",
-        "status": "VERIFY"
+        "text": "The famous F1 “scream”: ten cylinders spinning extremely fast.",
+        "status": "OK"
       },
       "listenFor": {
         "pitch": {
-          "text": "Very high and piercing, the highest of all.",
-          "status": "VERIFY"
+          "text": "The highest of the three: a piercing scream.",
+          "status": "OK"
         },
         "smoothness": {
-          "text": "Raw and edgy: a shriek with a rasp in it, less silky than a V12.",
-          "status": "VERIFY"
+          "text": "Raw and edgy, a shriek with a rasp in it.",
+          "status": "OK"
         },
         "revRange": {
-          "text": "Up to about 19,000-20,000 rpm by 2005.",
-          "status": "VERIFY"
+          "text": "Extremely fast: around 19,000 rpm by 2005.",
+          "status": "OK"
         },
-        "turboWhistle": {
-          "text": "None: no turbo.",
-          "status": "VERIFY"
+        "turbo": {
+          "text": "None. Nothing muffles the sound.",
+          "status": "OK"
         }
       },
       "hook": {
-        "text": "This is the sound people mean when they say 'F1 used to be louder'.",
-        "status": "VERIFY"
+        "text": "This is the sound people mean when they say F1 used to be louder.",
+        "status": "OK"
       },
-      "forTheFans": {
-        "text": "In 2000 the rules made 3.0-litre V10s mandatory; by the end of 2005 several manufacturers were claiming more than 19,000 rpm.",
-        "status": "VERIFY"
+      "recognise": {
+        "text": "The highest, most piercing scream of the three. If it sounds like a shriek rather than a buzz, think V10.",
+        "status": "OK"
       },
-      "famousCars": {
-        "text": "Williams FW18 (Renault, 1996), McLaren MP4-13 (Mercedes, 1998), Ferrari F2004 (2004), Renault R25 (2005)",
-        "status": "VERIFY"
+      "whyChanged": {
+        "text": "In 2006 the rules replaced the V10 with smaller V8s, to cut power and slow the cars down.",
+        "status": "OK"
       },
       "funFact": {
-        "text": "The Ferrari F2004 won 15 of the 18 races in 2004.",
-        "status": "VERIFY"
+        "text": "In 2004 the Ferrari F2004, with a V10, won 15 of the 18 races.",
+        "status": "OK"
+      },
+      "famousCars": {
+        "text": "Williams FW18 (1996), Ferrari F2004 (2004), Renault R25 (2005)",
+        "status": "OK"
+      },
+      "forTheFans": {
+        "text": "Damon Hill won the 1996 title with the Williams FW18 you hear in Learn. Its engine was the Renault RS8 V10.",
+        "status": "OK"
       },
       "recordings": [
         {
@@ -197,14 +343,9 @@
           "role": "learn",
           "car": "Williams-Renault FW18",
           "year": 1996,
-          "engineModel": {
-            "text": "Renault RS8 V10",
-            "status": "VERIFY"
-          },
-          "context": "Pulling away from the hillclimb start, Goodwood Festival of Speed 2010 (demo run, not race pace).",
           "description": {
             "text": "Engine ticking over at the start line, then a hard launch: the note leaps up into a high sharp, piercing shriek for a few seconds, then fades as the car drives away up the hill.",
-            "status": "VERIFY"
+            "status": "OK"
           },
           "credit": {
             "title": "Williams-Renault FW18 (1996).ogg",
@@ -219,7 +360,11 @@
             6.0
           ],
           "highlight": 1.0,
-          "sourceWindow": "1.5-10.5 s of the original"
+          "sourceWindow": "1.5-10.5 s of the original",
+          "heard": {
+            "text": "A 1996 Williams FW18 with a Renault V10 (the model Damon Hill won the 1996 title with), launching up the hill at the Goodwood Festival of Speed in England (2010). Demo speed, not race speed.",
+            "status": "OK"
+          }
         },
         {
           "id": "v10-rb1",
@@ -227,14 +372,9 @@
           "role": "quiz",
           "car": "Red Bull-Cosworth RB1",
           "year": 2005,
-          "engineModel": {
-            "text": "Cosworth TJ2005 V10",
-            "status": "VERIFY"
-          },
-          "context": "Mark Webber pulling away from the hillclimb start, Goodwood Festival of Speed 2010.",
           "description": {
             "text": "Revving at the start line, then a launch: a piercing, very high howl that hangs at the top for several seconds before fading away.",
-            "status": "VERIFY"
+            "status": "OK"
           },
           "credit": {
             "title": "Red Bull-Cosworth RB1 (2005).ogg",
@@ -249,7 +389,69 @@
             8.0
           ],
           "highlight": 1.0,
-          "sourceWindow": "13.5-22.5 s of the original"
+          "sourceWindow": "13.5-22.5 s of the original",
+          "heard": {
+            "text": "A 2005 Red Bull RB1 with a Cosworth V10, Red Bull's very first F1 car, driven by Mark Webber at the Goodwood Festival of Speed in England (2010). Demo speed, not race speed.",
+            "status": "OK"
+          }
+        },
+        {
+          "id": "v10-suzuka03-ferrari",
+          "file": "sounds/v10-suzuka03-ferrari.mp3",
+          "role": "quiz",
+          "car": "Ferrari F2003-GA",
+          "year": 2003,
+          "active": [
+            0.8,
+            4.0
+          ],
+          "highlight": 0.8,
+          "sourceWindow": "the full recording (Freesound high-quality preview)",
+          "credit": {
+            "title": "MSchFerr.aif",
+            "author": "Heigh-hoo",
+            "authorUrl": "https://freesound.org/people/Heigh-hoo/",
+            "sourceUrl": "https://freesound.org/people/Heigh-hoo/sounds/14830/",
+            "license": "CC0 1.0",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+          },
+          "heard": {
+            "text": "Michael Schumacher's 2003 Ferrari F2003-GA (Ferrari V10) on the back straight at Suzuka, Japan, in 2003, at full speed.",
+            "status": "OK"
+          },
+          "description": {
+            "text": "One car approaching fast on a long straight: a high, piercing scream that drops in pitch as it rushes past (the Doppler effect), then fades away.",
+            "status": "OK"
+          }
+        },
+        {
+          "id": "v10-suzuka03-mclaren",
+          "file": "sounds/v10-suzuka03-mclaren.mp3",
+          "role": "quiz",
+          "car": "McLaren MP4-17D",
+          "year": 2003,
+          "active": [
+            0.4,
+            3.2
+          ],
+          "highlight": 0.4,
+          "sourceWindow": "the full recording (Freesound high-quality preview)",
+          "credit": {
+            "title": "KimiMcl.aif",
+            "author": "Heigh-hoo",
+            "authorUrl": "https://freesound.org/people/Heigh-hoo/",
+            "sourceUrl": "https://freesound.org/people/Heigh-hoo/sounds/14829/",
+            "license": "CC0 1.0",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+          },
+          "heard": {
+            "text": "Kimi Räikkönen's 2003 McLaren MP4-17D (Mercedes V10) on the back straight at Suzuka, Japan, in 2003, at full speed.",
+            "status": "OK"
+          },
+          "description": {
+            "text": "One car flying past on a long straight: a sharp, very high scream that drops in pitch as it passes (the Doppler effect) and fades quickly.",
+            "status": "OK"
+          }
         }
       ]
     },
@@ -259,46 +461,54 @@
       "shortName": "V8",
       "eraId": "v8era",
       "eraText": {
-        "text": "2006 to 2013: 2.4-litre V8s, rev-limited to 19,000 rpm in 2007-2008 and 18,000 rpm from 2009.",
-        "status": "VERIFY"
+        "text": "2006 to 2013: 2.4-litre V8s, no turbo. Revs were capped at 19,000 rpm from 2007, and later at 18,000.",
+        "status": "OK"
       },
       "oneLiner": {
         "text": "Two fewer cylinders than the V10 and capped revs: still a scream, but a little lower and buzzier.",
-        "status": "VERIFY"
+        "status": "OK"
       },
       "listenFor": {
         "pitch": {
-          "text": "High, but a touch lower than a V10.",
-          "status": "VERIFY"
+          "text": "High, but a touch lower than the V10.",
+          "status": "OK"
         },
         "smoothness": {
-          "text": "Harder-edged and buzzier, with a crackly bark on the throttle.",
-          "status": "VERIFY"
+          "text": "Harder-edged and buzzier.",
+          "status": "OK"
         },
         "revRange": {
-          "text": "Capped at 18,000 rpm from 2009, so the top note stops rising earlier.",
-          "status": "VERIFY"
+          "text": "Capped by the rules at 18,000 to 19,000 rpm, so the note stops rising sooner.",
+          "status": "OK"
         },
-        "turboWhistle": {
-          "text": "None: no turbo (KERS batteries arrived in 2009 but are hard to hear).",
-          "status": "VERIFY"
+        "turbo": {
+          "text": "None. Still loud and sharp.",
+          "status": "OK"
         }
       },
       "hook": {
-        "text": "The soundtrack of the Vettel and Red Bull years.",
-        "status": "VERIFY"
+        "text": "The sound of the Sebastian Vettel years: he won four titles in a row (2010 to 2013) in a Red Bull powered by a Renault V8.",
+        "status": "OK"
       },
-      "forTheFans": {
-        "text": "Engine development was largely frozen from 2007, so teams competed mostly on aerodynamics, including the 2009 double diffusers.",
-        "status": "VERIFY"
+      "recognise": {
+        "text": "Still a scream, but slightly lower and buzzier than the V10. If it screams but sounds a bit rougher, think V8.",
+        "status": "OK"
       },
-      "famousCars": {
-        "text": "Brawn BGP 001 (Mercedes, 2009), Red Bull RB7 (Renault, 2011), Red Bull RB9 (Renault, 2013)",
-        "status": "VERIFY"
+      "whyChanged": {
+        "text": "In 2014 F1 switched to smaller turbo hybrid engines, to make the sport more fuel-efficient and more relevant to road cars.",
+        "status": "OK"
       },
       "funFact": {
         "text": "Brawn GP won both world championships in 2009, the only season the team ever raced.",
-        "status": "VERIFY"
+        "status": "OK"
+      },
+      "famousCars": {
+        "text": "McLaren MP4-23 (2008), Brawn BGP 001 (2009), Red Bull RB9 (2013)",
+        "status": "OK"
+      },
+      "forTheFans": {
+        "text": "The Williams FW32 you hear in Learn (2010) marked Cosworth's return to F1 as an engine maker after three years away.",
+        "status": "OK"
       },
       "recordings": [
         {
@@ -307,14 +517,9 @@
           "role": "learn",
           "car": "Williams-Cosworth FW32",
           "year": 2010,
-          "engineModel": {
-            "text": "Cosworth CA2010 V8",
-            "status": "VERIFY"
-          },
-          "context": "Test driver Sam Bird pulling away from the hillclimb start, Goodwood Festival of Speed 2010.",
           "description": {
             "text": "A short idle, then a long full-throttle pull: a high, gritty, buzzing note climbing through the gears for about seven seconds before it fades.",
-            "status": "VERIFY"
+            "status": "OK"
           },
           "credit": {
             "title": "Williams-Cosworth FW32 (2010).ogg",
@@ -329,7 +534,11 @@
             8.5
           ],
           "highlight": 1.0,
-          "sourceWindow": "12-21 s of the original"
+          "sourceWindow": "12-21 s of the original",
+          "heard": {
+            "text": "A 2010 Williams FW32 with a Cosworth V8, driven by test driver Sam Bird, launching up the hill at the Goodwood Festival of Speed in England (2010). Demo speed, not race speed.",
+            "status": "OK"
+          }
         },
         {
           "id": "v8-f60",
@@ -337,14 +546,9 @@
           "role": "quiz",
           "car": "Ferrari F60",
           "year": 2009,
-          "engineModel": {
-            "text": "Ferrari Tipo 056 V8",
-            "status": "VERIFY"
-          },
-          "context": "Pulling away from the hillclimb start, Goodwood Festival of Speed 2010.",
           "description": {
             "text": "Engine ticking over at the start line, then a hard launch: the note leaps up into a high hard, buzzing wail for a few seconds, then fades as the car drives away up the hill.",
-            "status": "VERIFY"
+            "status": "OK"
           },
           "credit": {
             "title": "Ferrari F60 (2009).ogg",
@@ -359,7 +563,11 @@
             7.0
           ],
           "highlight": 1.0,
-          "sourceWindow": "2.5-11.5 s of the original"
+          "sourceWindow": "2.5-11.5 s of the original",
+          "heard": {
+            "text": "A 2009 Ferrari F60 with a Ferrari V8, launching up the hill at the Goodwood Festival of Speed in England (2010). Demo speed, not race speed.",
+            "status": "OK"
+          }
         },
         {
           "id": "v8-bgp001",
@@ -367,14 +575,9 @@
           "role": "quiz",
           "car": "Brawn-Mercedes BGP 001",
           "year": 2009,
-          "engineModel": {
-            "text": "Mercedes-Benz FO 108W V8",
-            "status": "VERIFY"
-          },
-          "context": "Pulling away from the hillclimb start, Goodwood Festival of Speed 2010.",
           "description": {
             "text": "A few blips of the throttle at the line, then a launch into a high, buzzing scream that fades as the car pulls away.",
-            "status": "VERIFY"
+            "status": "OK"
           },
           "credit": {
             "title": "Brawn-Mercedes BGP 001 (2009).ogg",
@@ -389,7 +592,11 @@
             7.0
           ],
           "highlight": 2.0,
-          "sourceWindow": "0.5-9.5 s of the original"
+          "sourceWindow": "0.5-9.5 s of the original",
+          "heard": {
+            "text": "A 2009 Brawn BGP 001 with a Mercedes V8 (the model that won both 2009 titles), launching up the hill at the Goodwood Festival of Speed in England (2010). Demo speed, not race speed.",
+            "status": "OK"
+          }
         },
         {
           "id": "v8-rb5",
@@ -397,14 +604,9 @@
           "role": "quiz",
           "car": "Red Bull-Renault RB5",
           "year": 2009,
-          "engineModel": {
-            "text": "Renault RS27 V8",
-            "status": "VERIFY"
-          },
-          "context": "Adrian Newey driving his own RB5 at the hillclimb start line, Goodwood Festival of Speed 2010.",
           "description": {
             "text": "Engine ticking over at the start line, then a hard launch: the note leaps up into a high harsh, buzzy scream for a few seconds, then fades as the car drives away up the hill.",
-            "status": "VERIFY"
+            "status": "OK"
           },
           "credit": {
             "title": "Red Bull-Renault RB5 (2009).ogg",
@@ -419,7 +621,11 @@
             7.5
           ],
           "highlight": 1.0,
-          "sourceWindow": "10-19 s of the original"
+          "sourceWindow": "10-19 s of the original",
+          "heard": {
+            "text": "A 2009 Red Bull RB5 with a Renault V8, driven by its designer Adrian Newey at the Goodwood Festival of Speed in England (2010). Demo speed, not race speed.",
+            "status": "OK"
+          }
         },
         {
           "id": "v8-mp423",
@@ -427,14 +633,9 @@
           "role": "quiz",
           "car": "McLaren-Mercedes MP4-23",
           "year": 2008,
-          "engineModel": {
-            "text": "Mercedes-Benz FO 108V V8",
-            "status": "VERIFY"
-          },
-          "context": "Chris Goodwin pulling away from the hillclimb start, Goodwood Festival of Speed 2010.",
           "description": {
             "text": "Engine ticking over at the start line, then a hard launch: the note leaps up into a high buzzy, crackling scream (the original recording distorts slightly at its loudest) for a few seconds, then fades as the car drives away up the hill.",
-            "status": "VERIFY"
+            "status": "OK"
           },
           "credit": {
             "title": "McLaren-Mercedes MP4 23 (2008).ogg",
@@ -449,7 +650,11 @@
             7.5
           ],
           "highlight": 0.8,
-          "sourceWindow": "2-11 s of the original"
+          "sourceWindow": "2-11 s of the original",
+          "heard": {
+            "text": "A 2008 McLaren MP4-23 with a Mercedes V8 (the model Lewis Hamilton won his first title with), launching up the hill at the Goodwood Festival of Speed in England (2010). Demo speed, not race speed.",
+            "status": "OK"
+          }
         }
       ]
     },
@@ -459,46 +664,54 @@
       "shortName": "V6 hybrid",
       "eraId": "hybrid",
       "eraText": {
-        "text": "2014 to 2025: 1.6-litre V6 with one turbo and two electric motor-generators (MGU-K and MGU-H). New rules from 2026 dropped the MGU-H and made the electric share much bigger.",
-        "status": "VERIFY"
+        "text": "2014 to 2025: 1.6-litre V6 engines with a turbo, plus a hybrid system that recovers energy from braking and from the exhaust.",
+        "status": "OK"
       },
       "oneLiner": {
-        "text": "Half the cylinders of a V12 plus a turbo and batteries: lower, deeper and quieter.",
-        "status": "VERIFY"
+        "text": "Fewer cylinders, lower revs and a turbo in the exhaust: a lower, deeper growl instead of a scream.",
+        "status": "OK"
       },
       "listenFor": {
         "pitch": {
-          "text": "Clearly the lowest: a deep, muffled growl rather than a scream.",
-          "status": "VERIFY"
+          "text": "Clearly the lowest of the three: a growl, not a scream.",
+          "status": "OK"
         },
         "smoothness": {
-          "text": "Rough and grumbly, with a chattering, popping sound on downshifts.",
-          "status": "VERIFY"
+          "text": "Rougher and more rumbling.",
+          "status": "OK"
         },
         "revRange": {
-          "text": "Limit of 15,000 rpm, but fuel-flow rules keep them mostly around 10,500-12,000 rpm.",
-          "status": "VERIFY"
+          "text": "Limited to 15,000 rpm, and the fuel rules keep them lower most of the time.",
+          "status": "OK"
         },
-        "turboWhistle": {
-          "text": "Yes: listen for a whoosh or whistle, and an electric whine under braking.",
-          "status": "VERIFY"
+        "turbo": {
+          "text": "Yes: a duller, muffled sound, sometimes with a whoosh or whistle.",
+          "status": "OK"
         }
       },
       "hook": {
-        "text": "The turbo and the energy-recovery system eat part of the exhaust noise, which is why modern F1 is quieter.",
-        "status": "VERIFY"
+        "text": "A car may use only 100 kg of fuel in a race, about a third less than in the V8 years, so these engines had to become very efficient.",
+        "status": "OK"
       },
-      "forTheFans": {
-        "text": "The MGU-H sits on the turbo shaft and turns exhaust heat into electricity, taking energy (and sound) out of the exhaust; 2026 rules dropped it.",
-        "status": "VERIFY"
+      "recognise": {
+        "text": "The lowest and most muffled of the three. If it growls instead of screaming, it's the V6 hybrid.",
+        "status": "OK"
       },
-      "famousCars": {
-        "text": "Mercedes F1 W07 Hybrid (2016), Mercedes W11 (2020), Red Bull RB19 (Honda RBPT, 2023)",
-        "status": "VERIFY"
+      "whyChanged": {
+        "text": "From 2026 F1 moves on again: still a V6 turbo, but about half the power comes from electricity, and the fuel must be 100% sustainable.",
+        "status": "OK"
       },
       "funFact": {
-        "text": "The Red Bull RB19 won 21 of the 22 races in 2023.",
-        "status": "VERIFY"
+        "text": "The Red Bull RB19 won 21 of the 22 races in 2023, the best win rate of any F1 car.",
+        "status": "OK"
+      },
+      "famousCars": {
+        "text": "Mercedes W07 Hybrid (2016), Mercedes W11 (2020), Red Bull RB19 (2023)",
+        "status": "OK"
+      },
+      "forTheFans": {
+        "text": "The hybrid system has two motor-generators: one recovers energy when braking, the other sits on the turbo and recovers energy from the hot exhaust. The 2026 rules drop the exhaust one.",
+        "status": "OK"
       },
       "recordings": [
         {
@@ -507,14 +720,9 @@
           "role": "learn",
           "car": "2021 F1 cars (several passing)",
           "year": 2021,
-          "engineModel": {
-            "text": "1.6 L V6 turbo hybrid",
-            "status": "VERIFY"
-          },
-          "context": "Trackside at Istanbul Park, Turkish GP 2021, cars going from Turn 4 to Turn 5, recorded on the Saturday (practice/qualifying day). Real race-weekend pace, unlike the demo-run clips.",
           "description": {
             "text": "A steady stream of cars at a corner: a lower, deeper, rumbling engine note with turbo whoosh, never as shrill as the older engines. Slightly distorted in places (the recorder was close to the track).",
-            "status": "VERIFY"
+            "status": "OK"
           },
           "credit": {
             "title": "Formula 1 Turkish GP 2021.ogg",
@@ -529,7 +737,11 @@
             8.8
           ],
           "highlight": 0.2,
-          "sourceWindow": "2-11 s of the original"
+          "sourceWindow": "2-11 s of the original",
+          "heard": {
+            "text": "Several 2021 F1 cars with V6 turbo hybrids, passing between turns 4 and 5 at Istanbul Park during the 2021 Turkish Grand Prix weekend. Real race-weekend speed.",
+            "status": "OK"
+          }
         },
         {
           "id": "v6h-turkey21b",
@@ -537,14 +749,9 @@
           "role": "quiz",
           "car": "2021 F1 cars (several passing)",
           "year": 2021,
-          "engineModel": {
-            "text": "1.6 L V6 turbo hybrid",
-            "status": "VERIFY"
-          },
-          "context": "Trackside at Istanbul Park, Turkish GP 2021, Turn 4 to Turn 5 (second recording from the same spot).",
           "description": {
             "text": "Cars at the same corner: a low, gravelly growl that swells and fades as each car passes. Slightly distorted in places.",
-            "status": "VERIFY"
+            "status": "OK"
           },
           "credit": {
             "title": "Formula 1 Turkish GP 2021 - 2.ogg",
@@ -559,15 +766,35 @@
             8.8
           ],
           "highlight": 0.2,
-          "sourceWindow": "1-10 s of the original"
+          "sourceWindow": "1-10 s of the original",
+          "heard": {
+            "text": "More 2021 F1 cars at the same corner of Istanbul Park, Turkish Grand Prix weekend 2021. Real race-weekend speed.",
+            "status": "OK"
+          }
         }
       ]
+    },
+    {
+      "id": "v12",
+      "name": "V12",
+      "shortName": "V12",
+      "eraId": "early90s",
+      "eraLabel": {
+        "text": "1989–1995",
+        "status": "OK"
+      },
+      "placeholderNote": {
+        "text": "No licensed recording found, so the V12 isn't in this game.",
+        "status": "OK"
+      },
+      "recordings": []
     }
   ],
   "credits": {
-    "intro": "Every sound in this game is a real recording from Wikimedia Commons under a Creative Commons license. Thank you to the recordists.",
-    "changes": "Changes made to every clip: trimmed to 8-10 seconds, loudness-normalised (EBU R128, -16 LUFS), re-encoded to MP3. As adaptations of CC BY-SA works, the clips are shared under the same license as their source.",
-    "graphics": "All graphics are original (CSS and inline SVG). No team logos, liveries or trademarks are used. Formula 1 and F1 are trademarks of Formula One Licensing B.V.; this is an unofficial fan/educational project.",
+    "intro": "Every sound in this game is a real recording shared under a Creative Commons license (or placed in the public domain). Thank you to the recordists.",
+    "changes": "Changes made to every clip: trimmed, loudness-normalised (EBU R128, -16 LUFS) and re-encoded to MP3. Clips adapted from CC BY-SA recordings are shared under that same license; the two CC0 recordings are in the public domain.",
+    "missing": "Why there's no V12: this game only uses recordings whose license allows reuse, and no such recording of a 1989–1995 F1 V12 could be found.",
+    "graphics": "All graphics are original (CSS and inline SVG); no team logos, liveries or trademarks are used. Formula 1 and F1 are trademarks of Formula One Licensing B.V.",
     "code": "Game code: MIT License."
   }
 }
